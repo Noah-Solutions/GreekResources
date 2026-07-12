@@ -3,9 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Geology Lab — Stone, Soil &amp; Silver</title>
+<title>Geology — Stone, Soil &amp; Silver</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🌋</text></svg>">
+<style>
+  .scene-label { font: 700 16px var(--sans); fill: #4a4234; }
+  .scene-label.sm { font-size: 13px; font-weight: 600; fill: #6b6250; }
+  .big-cap { font-size: 1.15rem; }
+</style>
 </head>
 <body>
 
@@ -13,14 +18,15 @@
   <div class="bar">
     <a class="brand" href="index.html">Stone, Soil <span class="amp">&amp;</span> Silver</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="unit-plan.html">Unit Plan</a>
-      <a href="map.html">Resource Map</a>
-      <a href="geology.html">Geology Lab</a>
-      <a href="empires.html">Two Empires</a>
-      <a href="quiz.html">Review Game</a>
-      <a href="activities.html">Printables</a>
-      <a href="standards.html">Standards</a>
+      <a href="map.html">🗺️ Map</a>
+      <a href="geology.html">🌋 Geology</a>
+      <a href="empires.html">🏛️ Empires</a>
+      <a href="quiz.html">🎯 Game</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <span class="nav-label">Teacher</span>
+      <a class="t-link" href="unit-plan.html">Unit Plan</a>
+      <a class="t-link" href="activities.html">Printables</a>
+      <a class="t-link" href="standards.html">Standards</a>
     </nav>
   </div>
   <div class="meander" aria-hidden="true"></div>
@@ -29,118 +35,127 @@
 <main class="container">
 
   <div class="page-title">
-    <h1>🌋 The Geology Lab</h1>
-    <p class="lede">Three interactive models that explain <em>how the treasure got there</em>: a slow-motion plate collision, the rock cycle with Mediterranean examples, and 250 million years squeezed onto a football field.</p>
+    <h1>🌋 How the Treasure Got There</h1>
+    <p class="lede">Three models. One story: <strong>a 250-million-year slow-motion collision</strong> made everything on the map.</p>
   </div>
 
   <!-- ==================== 1. THE GREAT COLLISION ==================== -->
   <section class="section" id="collision">
-    <div class="section-title"><h2>1 · The Great Collision</h2><span class="kicker">Africa vs. Europe, in five steps · <span class="chip std">MS-ESS-2.2</span> <span class="chip std">MS-ESS-2.3</span></span></div>
-    <p><strong>Teacher move:</strong> before each “Next,” ask the class to predict what happens. The cross-section below cuts down through the Earth — left is the African side, right is the European side.</p>
+    <div class="section-title"><h2>1 · The Great Collision</h2><span class="kicker">Africa vs. Europe, in 5 steps</span></div>
 
     <div class="stage">
-      <svg viewBox="0 0 900 400" role="img" aria-label="Cross-section animation of Africa colliding with Europe in five steps" id="collision-svg">
+      <svg viewBox="0 0 900 430" role="img" aria-label="Cross-section of Africa colliding with Europe, five steps" id="collision-svg">
         <defs>
           <linearGradient id="mantleG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e0a066"/><stop offset="1" stop-color="#c26a2e"/>
+            <stop offset="0" stop-color="#e8a76c"/><stop offset="1" stop-color="#c26a2e"/>
           </linearGradient>
-          <marker id="arrowR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 Z" fill="#8c1d18"/>
+          <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#bcdaea"/><stop offset="1" stop-color="#8fb9d4"/>
+          </linearGradient>
+          <marker id="pushArrow" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+            <path d="M0,1 L11,6 L0,11 Z" fill="#b1441e"/>
           </marker>
         </defs>
 
-        <!-- constant background: sky + mantle -->
-        <rect x="0" y="0" width="900" height="400" fill="#eef4f7"/>
-        <rect x="0" y="300" width="900" height="100" fill="url(#mantleG)"/>
-        <text x="450" y="382" text-anchor="middle" font-size="15" fill="#7a3c12" font-style="italic">hot, slowly flowing mantle — the engine under the plates</text>
+        <rect x="0" y="0" width="900" height="430" fill="#eef5f8"/>
+        <rect x="0" y="330" width="900" height="100" fill="url(#mantleG)"/>
+        <text x="450" y="412" text-anchor="middle" font-size="15" fill="#6d3410" font-style="italic">hot, slowly-flowing rock — the engine underneath</text>
 
-        <!-- SCENE 1: wide Tethys ocean -->
+        <!-- SCENE 1 -->
         <g class="scene" id="scene1">
-          <rect x="150" y="180" width="600" height="60" fill="#a8cede"/>
-          <path d="M0,150 L150,150 L170,240 L150,280 L0,280 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2"/>
-          <path d="M900,150 L750,150 L730,240 L750,280 L900,280 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2"/>
-          <rect x="170" y="240" width="560" height="18" fill="#6b7f8f"/>
-          <g>
-            <rect x="200" y="228" width="500" height="5" fill="#efe6cd"/>
-            <rect x="220" y="234" width="460" height="6" fill="#ddcda6"/>
-            <text x="450" y="222" text-anchor="middle" font-size="14" fill="#3c5a6e">🐚 seashells &amp; skeletons pile up → layers of future <tspan font-weight="700">limestone</tspan></text>
-          </g>
-          <text x="75" y="205" text-anchor="middle" font-size="16" font-weight="700" fill="#6d5b32">AFRICA</text>
-          <text x="825" y="205" text-anchor="middle" font-size="16" font-weight="700" fill="#6d5b32">EUROPE</text>
-          <text x="450" y="172" text-anchor="middle" font-size="15" font-style="italic" fill="#33607e">the wide Tethys Ocean</text>
+          <path d="M0,155 L170,155 L190,185 L190,330 L0,330 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2.5"/>
+          <path d="M900,155 L730,155 L710,185 L710,330 L900,330 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2.5"/>
+          <rect x="190" y="185" width="520" height="75" fill="url(#seaG)"/>
+          <rect x="190" y="260" width="520" height="22" fill="#5f7482"/>
+          <rect x="190" y="282" width="520" height="48" fill="#7d8a94"/>
+          <rect x="210" y="238" width="480" height="7" fill="#f0e7cf"/>
+          <rect x="220" y="247" width="460" height="7" fill="#ddcda6"/>
+          <rect x="230" y="255" width="440" height="5" fill="#cbb989"/>
+          <text x="300" y="215" font-size="18">🐚</text><text x="450" y="205" font-size="18">🐚</text><text x="600" y="220" font-size="18">🐚</text>
+          <text x="85" y="140" text-anchor="middle" class="scene-label">AFRICA</text>
+          <text x="815" y="140" text-anchor="middle" class="scene-label">EUROPE</text>
+          <text x="450" y="172" text-anchor="middle" class="scene-label" fill="#2f627f" font-style="italic">the Tethys Ocean</text>
+          <text x="450" y="300" text-anchor="middle" class="scene-label sm" fill="#f3ead2">shell layers → future LIMESTONE</text>
         </g>
 
-        <!-- SCENE 2: closing -->
+        <!-- SCENE 2 -->
         <g class="scene hidden" id="scene2">
-          <rect x="280" y="180" width="340" height="60" fill="#a8cede"/>
-          <path d="M0,150 L280,150 L300,240 L280,280 L0,280 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2"/>
-          <path d="M900,150 L620,150 L600,240 L620,280 L900,280 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2"/>
-          <rect x="300" y="240" width="300" height="18" fill="#6b7f8f"/>
-          <path d="M330,233 q40,-14 80,0 q40,14 80,0 q30,-10 60,-2" fill="none" stroke="#ddcda6" stroke-width="7"/>
-          <line x1="120" y1="205" x2="235" y2="205" stroke="#8c1d18" stroke-width="6" marker-end="url(#arrowR)"/>
-          <line x1="780" y1="205" x2="665" y2="205" stroke="#8c1d18" stroke-width="6" marker-end="url(#arrowR)"/>
-          <text x="140" y="190" font-size="14" font-weight="700" fill="#8c1d18">AFRICA moves north</text>
-          <text x="450" y="172" text-anchor="middle" font-size="15" font-style="italic" fill="#33607e">the ocean shrinks… sediment layers start to wrinkle</text>
+          <path d="M0,155 L300,155 L320,185 L320,330 L0,330 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2.5"/>
+          <path d="M900,155 L600,155 L580,185 L580,330 L900,330 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2.5"/>
+          <rect x="320" y="185" width="260" height="75" fill="url(#seaG)"/>
+          <rect x="320" y="260" width="260" height="22" fill="#5f7482"/>
+          <rect x="320" y="282" width="260" height="48" fill="#7d8a94"/>
+          <path d="M335,242 q35,-14 70,0 q35,14 70,0 q35,-14 70,0 q18,7 20,6" fill="none" stroke="#e6d7ae" stroke-width="9"/>
+          <line x1="110" y1="120" x2="265" y2="120" stroke="#b1441e" stroke-width="10" marker-end="url(#pushArrow)"/>
+          <line x1="790" y1="120" x2="635" y2="120" stroke="#b1441e" stroke-width="10" marker-end="url(#pushArrow)"/>
+          <text x="85" y="145" text-anchor="middle" class="scene-label">AFRICA</text>
+          <text x="815" y="145" text-anchor="middle" class="scene-label">EUROPE</text>
+          <text x="450" y="105" text-anchor="middle" class="scene-label" fill="#b1441e">fingernail speed: 2–5 cm a year</text>
+          <text x="450" y="172" text-anchor="middle" class="scene-label sm" fill="#2f627f" font-style="italic">the ocean shrinks… layers wrinkle</text>
         </g>
 
-        <!-- SCENE 3: collision & subduction -->
+        <!-- SCENE 3 -->
         <g class="scene hidden" id="scene3">
-          <rect x="380" y="185" width="150" height="45" fill="#a8cede"/>
-          <path d="M0,150 L380,150 L400,230 L380,280 L0,280 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2"/>
-          <path d="M400,230 L530,232 L600,268 L680,330 L640,352 L560,300 L470,262 Z" fill="#6b7f8f"/>
-          <path d="M900,140 L560,140 q-30,45 0,90 L620,280 L900,280 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2"/>
-          <path d="M545,140 q-45,26 -80,10 q-35,-16 -70,4 q-30,18 -60,6" fill="none" stroke="#c9b483" stroke-width="10"/>
-          <path d="M560,120 q30,-26 60,0 q30,26 60,0 q30,-24 60,-4 L740,140 L560,140 Z" fill="#bfa76f" stroke="#a5905f" stroke-width="2"/>
-          <text x="655" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#6d5b32">⛰️ crust crumples → mountains rise</text>
-          <text x="452" y="212" text-anchor="middle" font-size="13" font-style="italic" fill="#33607e">shrinking sea</text>
-          <text x="705" y="300" font-size="14" fill="#2f2a22" font-weight="700">ocean floor dives down =</text>
-          <text x="705" y="318" font-size="14" fill="#2f2a22" font-weight="700">SUBDUCTION</text>
-          <g>
-            <text x="610" y="238" font-size="16">✨</text>
-            <text x="628" y="242" font-size="13.5" fill="#8a4fa8" font-weight="700">heat + squeeze: limestone → MARBLE</text>
-          </g>
-          <line x1="150" y1="200" x2="300" y2="200" stroke="#8c1d18" stroke-width="6" marker-end="url(#arrowR)"/>
+          <path d="M0,155 L360,155 L385,190 L385,330 L0,330 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2.5"/>
+          <rect x="385" y="190" width="120" height="55" fill="url(#seaG)"/>
+          <path d="M385,245 L505,247 L575,285 L650,345 L700,392 L662,410 L600,360 L520,300 L440,262 Z" fill="#5f7482"/>
+          <path d="M900,150 L560,150 q-40,45 -8,95 L600,330 L900,330 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2.5"/>
+          <path d="M540,150 L580,88 L622,150 Z" fill="#c9b078" stroke="#a5905f" stroke-width="2"/>
+          <path d="M600,150 L648,72 L698,150 Z" fill="#bfa76f" stroke="#a5905f" stroke-width="2"/>
+          <path d="M676,150 L720,96 L766,150 Z" fill="#c9b078" stroke="#a5905f" stroke-width="2"/>
+          <text x="655" y="52" text-anchor="middle" class="scene-label">⛰️ mountains crumple up</text>
+          <text x="428" y="178" text-anchor="middle" class="scene-label sm" fill="#2f627f" font-style="italic">shrinking sea</text>
+          <text x="700" y="310" class="scene-label" fill="#fff" transform="rotate(38 700 310)" font-size="14">ocean floor DIVES ⤵</text>
+          <text x="500" y="230" font-size="20">⚡</text>
+          <circle cx="620" cy="255" r="16" fill="#8a4fa8" opacity="0.25"/>
+          <text x="620" y="261" text-anchor="middle" font-size="16">✨</text>
+          <text x="645" y="260" class="scene-label sm" fill="#8a4fa8" font-weight="700">limestone → MARBLE</text>
+          <line x1="120" y1="120" x2="290" y2="120" stroke="#b1441e" stroke-width="10" marker-end="url(#pushArrow)"/>
+          <text x="85" y="145" text-anchor="middle" class="scene-label">AFRICA</text>
         </g>
 
-        <!-- SCENE 4: volcanoes & veins -->
+        <!-- SCENE 4 -->
         <g class="scene hidden" id="scene4">
-          <rect x="380" y="190" width="130" height="40" fill="#a8cede"/>
-          <path d="M0,150 L380,150 L400,230 L380,280 L0,280 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2"/>
-          <path d="M400,230 L510,232 L590,272 L670,336 L630,356 L550,302 L460,262 Z" fill="#6b7f8f"/>
-          <path d="M900,140 L555,140 q-30,45 0,90 L615,280 L900,280 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2"/>
-          <path d="M560,115 q30,-30 62,0 q30,28 62,0 q30,-26 62,-2 L750,140 L558,140 Z" fill="#bfa76f" stroke="#a5905f" stroke-width="2"/>
-          <!-- volcano -->
-          <path d="M620,140 L648,84 L676,140 Z" fill="#8a6a48" stroke="#6d5236" stroke-width="2"/>
-          <path d="M648,84 L642,64 M648,84 L656,66 M648,84 L648,60" stroke="#b0b6ba" stroke-width="3" fill="none"/>
-          <path d="M600,290 q20,-60 42,-95 q6,-12 6,-25" fill="none" stroke="#e2553a" stroke-width="10" stroke-linecap="round"/>
-          <circle cx="600" cy="292" r="17" fill="#e2553a"/>
-          <text x="893" y="80" text-anchor="end" font-size="13.5" fill="#8c1d18" font-weight="700">🌋 magma rises → volcanic arc</text>
-          <!-- hydrothermal veins -->
-          <path d="M700,180 l10,-14 l-6,-2 l12,-16 M726,192 l8,-12 l-6,-3 l12,-15" stroke="#1f66b5" stroke-width="4" fill="none"/>
-          <text x="893" y="172" text-anchor="end" font-size="13.5" fill="#1f66b5" font-weight="700">hot fluids in cracks</text>
-          <text x="893" y="189" text-anchor="end" font-size="13.5" fill="#1f66b5" font-weight="700">→ SILVER &amp; METAL VEINS</text>
-          <text x="452" y="215" text-anchor="middle" font-size="13" font-style="italic" fill="#33607e">the Mediterranean</text>
-          <text x="560" y="238" font-size="15">✨</text>
+          <path d="M0,155 L360,155 L385,190 L385,330 L0,330 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2.5"/>
+          <rect x="385" y="190" width="115" height="55" fill="url(#seaG)"/>
+          <path d="M385,245 L500,247 L570,285 L645,345 L695,392 L657,410 L595,360 L515,300 L438,262 Z" fill="#5f7482"/>
+          <path d="M900,150 L555,150 q-40,45 -8,95 L595,330 L900,330 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2.5"/>
+          <path d="M700,150 L744,98 L790,150 Z" fill="#c9b078" stroke="#a5905f" stroke-width="2"/>
+          <path d="M760,150 L806,110 L852,150 Z" fill="#bfa76f" stroke="#a5905f" stroke-width="2"/>
+          <!-- magma + volcano -->
+          <circle cx="610" cy="300" r="20" fill="#e2553a"/>
+          <path d="M610,300 q10,-60 22,-95 q6,-20 6,-40" fill="none" stroke="#e2553a" stroke-width="13" stroke-linecap="round"/>
+          <path d="M600,150 L638,74 L678,150 Z" fill="#7a5c40" stroke="#5d452f" stroke-width="2"/>
+          <circle cx="638" cy="58" r="10" fill="#b9bfc3"/><circle cx="652" cy="48" r="8" fill="#c8cdd0"/><circle cx="624" cy="50" r="7" fill="#c8cdd0"/>
+          <text x="638" y="30" text-anchor="middle" class="scene-label" fill="#8c1d18">🌋 volcanoes are born</text>
+          <!-- veins -->
+          <path d="M726,205 l12,-16 l-8,-3 l14,-19 M756,215 l10,-14 l-7,-3 l13,-17" stroke="#1f66b5" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <text x="788" y="196" class="scene-label sm" fill="#1f66b5" font-weight="700">hot water in cracks</text>
+          <text x="788" y="214" class="scene-label sm" fill="#1f66b5" font-weight="700">→ SILVER VEINS ⛏️</text>
+          <text x="440" y="178" text-anchor="middle" class="scene-label sm" fill="#2f627f" font-style="italic">the Mediterranean</text>
+          <text x="85" y="145" text-anchor="middle" class="scene-label">AFRICA</text>
         </g>
 
-        <!-- SCENE 5: today -->
+        <!-- SCENE 5 -->
         <g class="scene hidden" id="scene5">
-          <rect x="300" y="195" width="180" height="35" fill="#a8cede"/>
-          <path d="M0,150 L300,150 L320,230 L300,280 L0,280 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2"/>
-          <path d="M900,140 L480,140 q-25,45 0,90 L540,280 L900,280 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2"/>
-          <!-- volcano + ash plain -->
-          <path d="M520,140 L550,78 L580,140 Z" fill="#8a6a48" stroke="#6d5236" stroke-width="2"/>
-          <path d="M550,78 l-8,-18 M550,78 l10,-16" stroke="#b0b6ba" stroke-width="3"/>
-          <rect x="580" y="128" width="105" height="12" fill="#7d9a4e"/>
-          <text x="632" y="122" text-anchor="middle" font-size="12.5" fill="#4e6b22" font-weight="700">🌾 ash → rich farm soil</text>
-          <!-- mountains with marble + veins -->
-          <path d="M690,140 q28,-40 56,0 q28,-36 56,-2 q22,-26 48,-6 L860,140 Z" fill="#bfa76f" stroke="#a5905f" stroke-width="2"/>
-          <text x="875" y="96" text-anchor="end" font-size="12.5" fill="#8a4fa8" font-weight="700">🏛️ marble in the peaks</text>
-          <path d="M796,168 l8,-11 l-5,-2 l10,-13" stroke="#1f66b5" stroke-width="3.5" fill="none"/>
-          <text x="893" y="164" text-anchor="end" font-size="12.5" fill="#1f66b5" font-weight="700">⛏️ silver veins</text>
-          <text x="390" y="218" text-anchor="middle" font-size="13" font-style="italic" fill="#33607e">Mediterranean Sea</text>
-          <text x="240" y="196" text-anchor="middle" font-size="13.5" fill="#6d5b32" font-weight="700">AFRICA — still pushing ~2 cm/yr</text>
-          <text x="450" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#16374f">One collision • four treasures: mountains ⛰️ marble 🏛️ metal veins ⛏️ ash soil 🌾</text>
+          <path d="M0,160 L330,160 L350,200 L350,330 L0,330 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2.5"/>
+          <rect x="350" y="200" width="165" height="35" fill="url(#seaG)"/>
+          <path d="M900,150 L515,150 q-25,45 0,85 L555,330 L900,330 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2.5"/>
+          <!-- Italy: volcano + ash plain -->
+          <path d="M535,150 L572,86 L610,150 Z" fill="#7a5c40" stroke="#5d452f" stroke-width="2"/>
+          <circle cx="572" cy="72" r="9" fill="#c8cdd0"/><circle cx="585" cy="63" r="7" fill="#d6dadd"/><circle cx="560" cy="64" r="6" fill="#d6dadd"/>
+          <rect x="610" y="138" width="98" height="12" fill="#7d9a4e"/>
+          <text x="660" y="128" text-anchor="middle" class="scene-label sm" fill="#4e6b22" font-weight="700">🌾 ash → rich soil</text>
+          <text x="572" y="62" text-anchor="middle" class="scene-label sm" fill="#8c1d18" font-weight="700">🌋 Italy</text>
+          <!-- Greece: marble mountains + veins -->
+          <path d="M710,150 L752,92 L796,150 Z" fill="#bfa76f" stroke="#a5905f" stroke-width="2"/>
+          <path d="M770,150 L812,104 L856,150 Z" fill="#c9b078" stroke="#a5905f" stroke-width="2"/>
+          <text x="787" y="76" text-anchor="middle" class="scene-label sm" fill="#8a4fa8" font-weight="700">🏛️ marble peaks — Greece</text>
+          <path d="M806,190 l10,-13 l-7,-3 l12,-15" stroke="#1f66b5" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <text x="836" y="182" class="scene-label sm" fill="#1f66b5" font-weight="700">⛏️ veins</text>
+          <text x="432" y="188" text-anchor="middle" class="scene-label sm" fill="#2f627f" font-style="italic">Mediterranean Sea</text>
+          <text x="165" y="145" text-anchor="middle" class="scene-label">AFRICA — still pushing</text>
+          <text x="450" y="40" text-anchor="middle" class="scene-label" font-size="18">One collision → mountains ⛰️ + marble 🏛️ + metals ⛏️ + super-soil 🌾</text>
         </g>
       </svg>
 
@@ -155,13 +170,13 @@
         <button class="btn small" id="prev-step">◀ Back</button>
         <button class="btn primary" id="next-step">Next ▶</button>
       </div>
-      <div class="step-caption" id="step-caption" aria-live="polite"></div>
+      <div class="step-caption big-cap" id="step-caption" aria-live="polite"></div>
     </div>
   </section>
 
   <!-- ==================== 2. ROCK CYCLE ==================== -->
   <section class="section" id="rockcycle">
-    <div class="section-title"><h2>2 · The Rock Cycle, Mediterranean Edition</h2><span class="kicker">click any rock or arrow · <span class="chip std">MS-ESS-2.1</span></span></div>
+    <div class="section-title"><h2>2 · The Rock Cycle</h2><span class="kicker">click any rock or arrow</span></div>
     <div class="grid cols-2">
       <div class="stage">
         <svg viewBox="0 0 520 470" role="group" aria-label="Interactive rock cycle diagram" id="cycle-svg">
@@ -170,53 +185,53 @@
               <path d="M0,0 L10,5 L0,10 Z" fill="#8a7448"/>
             </marker>
           </defs>
+          <path id="arr-cooling" class="cyc-arrow" d="M 218,394 Q 120,360 105,262" fill="none" stroke="#8a7448" stroke-width="8" marker-end="url(#cycArrow)"/>
+          <path id="arr-weathering" class="cyc-arrow" d="M 120,180 Q 160,90 252,72" fill="none" stroke="#8a7448" stroke-width="8" marker-end="url(#cycArrow)"/>
+          <path id="arr-squeeze" class="cyc-arrow" d="M 330,90 Q 415,130 420,222" fill="none" stroke="#8a7448" stroke-width="8" marker-end="url(#cycArrow)"/>
+          <path id="arr-melting" class="cyc-arrow" d="M 400,300 Q 370,368 302,398" fill="none" stroke="#8a7448" stroke-width="8" marker-end="url(#cycArrow)"/>
 
-          <!-- arrows (drawn first, under nodes) -->
-          <path id="arr-cooling" class="cyc-arrow" d="M 218,394 Q 120,360 105,262" fill="none" stroke="#8a7448" stroke-width="7" marker-end="url(#cycArrow)"/>
-          <path id="arr-weathering" class="cyc-arrow" d="M 120,180 Q 160,90 252,72" fill="none" stroke="#8a7448" stroke-width="7" marker-end="url(#cycArrow)"/>
-          <path id="arr-squeeze" class="cyc-arrow" d="M 330,90 Q 415,130 420,222" fill="none" stroke="#8a7448" stroke-width="7" marker-end="url(#cycArrow)"/>
-          <path id="arr-melting" class="cyc-arrow" d="M 400,300 Q 370,368 302,398" fill="none" stroke="#8a7448" stroke-width="7" marker-end="url(#cycArrow)"/>
+          <text x="66" y="344" font-size="13.5" font-weight="700" fill="#6d5b32" text-anchor="middle">cools &amp;</text>
+          <text x="66" y="360" font-size="13.5" font-weight="700" fill="#6d5b32" text-anchor="middle">hardens</text>
+          <text x="116" y="92" font-size="13.5" font-weight="700" fill="#6d5b32" text-anchor="middle">breaks up,</text>
+          <text x="116" y="108" font-size="13.5" font-weight="700" fill="#6d5b32" text-anchor="middle">settles in layers</text>
+          <text x="452" y="126" font-size="13.5" font-weight="700" fill="#6d5b32" text-anchor="middle">heat +</text>
+          <text x="452" y="142" font-size="13.5" font-weight="700" fill="#6d5b32" text-anchor="middle">squeeze</text>
+          <text x="422" y="366" font-size="13.5" font-weight="700" fill="#6d5b32" text-anchor="middle">melts again</text>
 
-          <text x="118" y="330" font-size="13" font-weight="700" fill="#6d5b32" text-anchor="middle">cools &amp; hardens</text>
-          <text x="150" y="105" font-size="13" font-weight="700" fill="#6d5b32" text-anchor="middle">weathering, erosion,</text>
-          <text x="150" y="121" font-size="13" font-weight="700" fill="#6d5b32" text-anchor="middle">layers pressed</text>
-          <text x="425" y="140" font-size="13" font-weight="700" fill="#6d5b32" text-anchor="middle">heat + pressure</text>
-          <text x="382" y="372" font-size="13" font-weight="700" fill="#6d5b32" text-anchor="middle">melts again</text>
-
-          <!-- nodes -->
           <g class="cyc-node" id="node-igneous" tabindex="0" role="button" aria-label="Igneous rock">
-            <circle cx="105" cy="220" r="56" fill="#fff" stroke="#8c1d18" stroke-width="4"/>
-            <text x="105" y="210" text-anchor="middle" font-size="26">🌋</text>
+            <circle cx="105" cy="220" r="58" fill="#fff" stroke="#8c1d18" stroke-width="5"/>
+            <text x="105" y="208" text-anchor="middle" font-size="30">🌋</text>
             <text x="105" y="238" text-anchor="middle" font-size="15" font-weight="700" fill="#16374f">IGNEOUS</text>
-            <text x="105" y="255" text-anchor="middle" font-size="11.5" fill="#55503f">fire-made</text>
+            <text x="105" y="256" text-anchor="middle" font-size="12" fill="#55503f">fire-made</text>
           </g>
           <g class="cyc-node" id="node-sedimentary" tabindex="0" role="button" aria-label="Sedimentary rock">
-            <circle cx="295" cy="75" r="56" fill="#fff" stroke="#5c7a1e" stroke-width="4"/>
-            <text x="295" y="65" text-anchor="middle" font-size="26">🐚</text>
-            <text x="295" y="93" text-anchor="middle" font-size="13.2" font-weight="700" fill="#16374f">SEDIMENTARY</text>
-            <text x="295" y="110" text-anchor="middle" font-size="11.5" fill="#55503f">layer-made</text>
+            <circle cx="295" cy="75" r="58" fill="#fff" stroke="#5c7a1e" stroke-width="5"/>
+            <text x="295" y="63" text-anchor="middle" font-size="30">🐚</text>
+            <text x="295" y="92" text-anchor="middle" font-size="13.2" font-weight="700" fill="#16374f">SEDIMENTARY</text>
+            <text x="295" y="110" text-anchor="middle" font-size="12" fill="#55503f">layer-made</text>
           </g>
           <g class="cyc-node" id="node-metamorphic" tabindex="0" role="button" aria-label="Metamorphic rock">
-            <circle cx="425" cy="265" r="56" fill="#fff" stroke="#8a4fa8" stroke-width="4"/>
-            <text x="425" y="255" text-anchor="middle" font-size="26">✨</text>
-            <text x="425" y="283" text-anchor="middle" font-size="12.6" font-weight="700" fill="#16374f">METAMORPHIC</text>
-            <text x="425" y="300" text-anchor="middle" font-size="11.5" fill="#55503f">squeeze-made</text>
+            <circle cx="425" cy="265" r="58" fill="#fff" stroke="#8a4fa8" stroke-width="5"/>
+            <text x="425" y="253" text-anchor="middle" font-size="30">✨</text>
+            <text x="425" y="282" text-anchor="middle" font-size="12.6" font-weight="700" fill="#16374f">METAMORPHIC</text>
+            <text x="425" y="300" text-anchor="middle" font-size="12" fill="#55503f">squeeze-made</text>
           </g>
           <g class="cyc-node" id="node-magma" tabindex="0" role="button" aria-label="Magma">
-            <circle cx="260" cy="410" r="46" fill="#fdeae2" stroke="#e2553a" stroke-width="4"/>
-            <text x="260" y="404" text-anchor="middle" font-size="24">🔥</text>
-            <text x="260" y="428" text-anchor="middle" font-size="14" font-weight="700" fill="#8c1d18">MAGMA</text>
+            <circle cx="260" cy="410" r="48" fill="#fdeae2" stroke="#e2553a" stroke-width="5"/>
+            <text x="260" y="402" text-anchor="middle" font-size="26">🔥</text>
+            <text x="260" y="428" text-anchor="middle" font-size="15" font-weight="700" fill="#8c1d18">MAGMA</text>
           </g>
         </svg>
       </div>
       <div>
-        <div class="info-card" id="cycle-info" aria-live="polite">
+        <div class="info-card big-cap" id="cycle-info" aria-live="polite" style="min-height:160px">
           <h3 class="mt-0">👆 Click a rock family or an arrow</h3>
-          <p>Every rock in the Mediterranean story — Parthenon marble, Roman tuff, Greek limestone, Athens’ clay — is on this wheel somewhere. The crayon lab you did on Day 4 walked this exact loop.</p>
+          <p>Every stone in this unit — Parthenon marble, Roman tuff, Greek limestone, Athens’ clay — is somewhere on this wheel.</p>
         </div>
-        <div class="callout gold">
-          <span class="label">The one-sentence version</span>
-          <p style="margin-bottom:0">Rocks aren’t forever — Earth constantly <strong>melts, breaks, and squeezes</strong> them into new kinds, powered by the Sun (weathering above) and Earth’s hot interior (melting and squeezing below). <span class="chip std">MS-ESS-2.1</span></p>
+        <div class="grid" style="margin-top:14px; grid-template-columns:repeat(3,1fr)">
+          <div class="card center" style="padding:12px"><div style="font-size:2rem">🏛️</div><strong>Marble</strong><br><span class="small muted">= metamorphic</span></div>
+          <div class="card center" style="padding:12px"><div style="font-size:2rem">🐚</div><strong>Limestone</strong><br><span class="small muted">= sedimentary</span></div>
+          <div class="card center" style="padding:12px"><div style="font-size:2rem">🌋</div><strong>Tuff &amp; lava</strong><br><span class="small muted">= igneous</span></div>
         </div>
       </div>
     </div>
@@ -224,63 +239,74 @@
 
   <!-- ==================== 3. DEEP TIME ==================== -->
   <section class="section" id="deeptime">
-    <div class="section-title"><h2>3 · Deep Time: the Football-Field Scale</h2><span class="kicker">250 million years = 100 meters · <span class="chip std">MS-ESS-1.4</span></span></div>
-    <p>Imagine the whole story of the Mediterranean — from the wide Tethys Ocean to your classroom today — laid out along a <strong>100-meter football field</strong>. The starting goal line is 250 million years ago; the far goal line is right now. Click an event to place it on the field.</p>
+    <div class="section-title"><h2>3 · Deep Time on a Football Field</h2><span class="kicker">250 million years = 100 meters</span></div>
+    <p class="big-cap">The kickoff line is <strong>250 million years ago</strong>. Today is the far goal line. Click an event — then watch where all of human history lands. 👀</p>
 
     <div class="stage">
       <div class="event-list no-print" id="event-buttons" role="group" aria-label="Timeline events"></div>
+
       <div class="timebar-wrap">
-        <div class="timebar"></div>
+        <div class="timebar" id="main-bar"></div>
         <div class="time-pin" id="time-pin" style="left:0%"></div>
       </div>
       <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--ink-3)">
-        <span>◀ 250,000,000 years ago</span><span>today ▶</span>
+        <span>◀ kickoff · 250,000,000 years ago</span><span>today ▶</span>
       </div>
-      <div class="time-readout" id="time-readout">
-        <strong>Pick an event above.</strong> The pin shows where it lands on the field — watch how everything humans ever did crowds against the final goal line.
+
+      <div style="margin:22px 0 4px; font-weight:700; color:var(--aegean-deep)">🔍 Zoom lens — the last 4,000 years (the final 1.6 millimeters of the field):</div>
+      <div class="timebar-wrap" style="margin-top:26px">
+        <div class="timebar" id="zoom-bar" style="background:linear-gradient(to right,#1e5b8a,#b1441e)"></div>
+        <div class="time-pin" id="zoom-pin" style="left:0%; display:none"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--ink-3)">
+        <span>◀ 4,000 years ago</span><span>today ▶</span>
+      </div>
+
+      <div class="time-readout big-cap" id="time-readout">
+        <strong>Pick an event above.</strong>
       </div>
     </div>
   </section>
 
   <!-- ==================== 4. VOLCANO CARDS ==================== -->
   <section class="section" id="volcanoes">
-    <div class="section-title"><h2>4 · Meet the Neighbors</h2><span class="kicker">four famous volcanoes · <span class="chip std">MS-ESS-3.2</span></span></div>
+    <div class="section-title"><h2>4 · Meet the Neighbors</h2><span class="kicker">four famous volcanoes</span></div>
     <div class="grid cols-4">
-      <div class="card">
-        <div class="big-icon">🌋</div>
-        <h3>Santorini (Thera)</h3>
-        <p class="small"><strong>Greece · Aegean arc.</strong> Around 1600 BCE it blew its center into the sea — one of the biggest eruptions in human history. Ash and waves battered Minoan Crete and reshuffled who ruled the Aegean.</p>
-        <p class="small muted">Legacy: a ring-shaped island, a buried Bronze-Age town (Akrotiri), and maybe the seed of the Atlantis legend.</p>
+      <div class="card center">
+        <div class="big-icon" style="font-size:3rem">🌋</div>
+        <h3>Santorini</h3>
+        <p><strong>~1600 BCE:</strong> blew its own center into the sea.</p>
+        <p class="small muted">Battered Minoan Crete. Left a ring-shaped island and a buried Bronze-Age town.</p>
       </div>
-      <div class="card">
-        <div class="big-icon">🔥</div>
+      <div class="card center">
+        <div class="big-icon" style="font-size:3rem">🔥</div>
         <h3>Vesuvius</h3>
-        <p class="small"><strong>Italy · Bay of Naples.</strong> Buried Pompeii and Herculaneum in 79 CE. Pliny the Younger’s letters about it are history’s first detailed eruption report — scientists still call such eruptions “Plinian.”</p>
-        <p class="small muted">Legacy: preserved Roman streets, and the ash-fed farmland Romans couldn’t resist.</p>
+        <p><strong>79 CE:</strong> buried Pompeii in ash.</p>
+        <p class="small muted">Teen eyewitness Pliny wrote history’s first eruption report — and farmers still came back for the soil.</p>
       </div>
-      <div class="card">
-        <div class="big-icon">⛰️</div>
+      <div class="card center">
+        <div class="big-icon" style="font-size:3rem">⛰️</div>
         <h3>Etna</h3>
-        <p class="small"><strong>Sicily.</strong> Europe’s tallest, most active volcano — erupting on and off for ~500,000 years. Its ash keeps eastern Sicily’s wheat and orchards famously fertile.</p>
-        <p class="small muted">Legacy: Sicily as Rome’s first breadbasket; myths of a god’s forge roaring below.</p>
+        <p><strong>500,000 years</strong> of eruptions — still going.</p>
+        <p class="small muted">Europe’s tallest volcano. Its ash keeps Sicily’s wheat fields rich.</p>
       </div>
-      <div class="card">
-        <div class="big-icon">💨</div>
+      <div class="card center">
+        <div class="big-icon" style="font-size:3rem">💨</div>
         <h3>Campi Flegrei</h3>
-        <p class="small"><strong>Italy · “the burning fields.”</strong> Not one cone but a huge steaming volcanic area west of Naples. Its silica-rich ash is <em>pozzolana</em> — the secret ingredient of Roman concrete.</p>
-        <p class="small muted">Legacy: harbors, aqueducts, the Pantheon’s dome — concrete built from a volcano.</p>
+        <p>The <strong>“burning fields”</strong> — a giant steaming crater zone.</p>
+        <p class="small muted">Its special ash (pozzolana) is the secret of Roman concrete.</p>
       </div>
     </div>
-    <p class="small muted">Santorini, Vesuvius, and Etna are clickable on the <a href="map.html">Resource Map</a> (turn on the plate-boundary overlay to see why they line up).</p>
+    <p class="center small muted no-print">All three cone volcanoes are clickable on the <a href="map.html">Map</a> — turn on the plate boundary to see why they line up.</p>
   </section>
 
 </main>
 
 <footer class="site-footer">
   <div class="container cols">
-    <div><strong>Stone, Soil &amp; Silver</strong> · Geology Lab</div>
-    <div>Where did each resource end up? See the <a href="map.html">Resource Map</a>.</div>
-    <div>Dates are scientific estimates, simplified for grades 5–6.</div>
+    <div><strong>Stone, Soil &amp; Silver</strong> · Geology</div>
+    <div>Where did the treasure end up? → <a href="map.html">Map</a></div>
+    <div>Dates in deep time are scientific estimates.</div>
   </div>
 </footer>
 
@@ -288,23 +314,22 @@
 <script>
 /* ---------- Great Collision stepper ---------- */
 const CAPTIONS = {
-  1: ["Step 1 · A wide ancient ocean (~250–200 million years ago)",
-      "Africa and Europe are far apart, separated by the Tethys Ocean. On its floor, trillions of seashells and skeletons pile into layers — the future <strong>limestone</strong> that will one day become Greek and Italian <strong>marble</strong>. Nothing valuable yet… just patience."],
-  2: ["Step 2 · The squeeze begins (~100–65 million years ago)",
-      "The plates change direction: Africa creeps north a few centimeters a year — fingernail speed. The Tethys narrows, and its seafloor layers begin to wrinkle like a rug pushed against a wall."],
-  3: ["Step 3 · Collision! (~65–20 million years ago)",
-      "Ocean floor is heavy, so it <strong>dives under</strong> the European plate — that’s <strong>subduction</strong>. The crust above crumples into mountains (the Alps, Apennines, and the mountains of Greece). Deep down, buried limestone is baked and squeezed into <strong>marble</strong>. Earthquakes come with every lurch."],
-  4: ["Step 4 · Fire and treasure (~20 million years ago → now)",
-      "The sinking slab sweats water into the hot rock above, which melts. Magma rises → a curved chain of <strong>volcanoes</strong> (Santorini, Vesuvius, Etna). Around the hot zones, mineral-rich fluids snake through collision cracks and cool into <strong>veins of silver, lead, copper, and iron</strong>."],
-  5: ["Step 5 · Today — the treasure map is set",
-      "The Mediterranean is the shrinking leftover of the Tethys. Greece got mountains full of marble and silver veins with a coastline of harbors; Italy got volcanoes with super-fertile ash soil and concrete-making pozzolana. <strong>Millions of years before anyone built a temple, geology had already decided what each civilization would find.</strong>"]
+  1: ["Step 1 · An ancient ocean — the Tethys",
+      "~250 million years ago. Seashells rain down and pile into <strong>limestone</strong> layers on the seafloor. Africa and Europe are far apart."],
+  2: ["Step 2 · The squeeze begins",
+      "Africa creeps north at <strong>fingernail speed</strong> — a few centimeters a year. The ocean slowly shrinks."],
+  3: ["Step 3 · Collision! Subduction",
+      "Heavy ocean floor <strong>dives under</strong> Europe. The crust crumples into mountains — and deep down, buried limestone bakes into <strong>marble</strong>. ⚡ Earthquakes with every lurch."],
+  4: ["Step 4 · Fire and treasure",
+      "Melting above the sinking slab feeds <strong>volcanoes</strong>. Hot water snakes through the cracks and leaves <strong>veins of silver and copper</strong>."],
+  5: ["Step 5 · Today",
+      "Greece got marble mountains, silver veins, and harbors. Italy got volcanoes, super-fertile ash soil, and concrete ash. <strong>The treasure map was finished before humans existed.</strong>"]
 };
 let step = 1;
 function showStep(n) {
   step = n;
   for (let i = 1; i <= 5; i++) document.getElementById("scene" + i).classList.toggle("hidden", i !== n);
-  document.querySelectorAll(".step-dots button").forEach(b =>
-    b.toggleAttribute && b.setAttribute("aria-current", +b.dataset.step === n ? "step" : "false"));
+  document.querySelectorAll(".step-dots button").forEach(b => b.setAttribute("aria-current", +b.dataset.step === n ? "step" : "false"));
   document.getElementById("step-caption").innerHTML = "<h3>" + CAPTIONS[n][0] + "</h3><p style='margin:0'>" + CAPTIONS[n][1] + "</p>";
   document.getElementById("prev-step").disabled = n === 1;
   document.getElementById("next-step").disabled = n === 5;
@@ -312,26 +337,26 @@ function showStep(n) {
 document.querySelectorAll(".step-dots button").forEach(b => b.addEventListener("click", () => showStep(+b.dataset.step)));
 document.getElementById("prev-step").addEventListener("click", () => showStep(Math.max(1, step - 1)));
 document.getElementById("next-step").addEventListener("click", () => showStep(Math.min(5, step + 1)));
-showStep(1);
+showStep(Math.min(5, Math.max(1, +(new URLSearchParams(location.search).get("step") || 1))));
 
 /* ---------- Rock cycle ---------- */
 const CYCLE = {
-  "node-igneous": ["🌋 Igneous — the fire-made family",
-    "Melted rock that cooled and hardened. Cool it fast at the surface and you get <strong>lava rock like Etna’s basalt</strong>; pack the erupted ash and you get <strong>tuff — the soft stone Rome carved into blocks</strong>; froth it with gas and you get Santorini’s <strong>pumice</strong>."],
-  "node-sedimentary": ["🐚 Sedimentary — the layer-made family",
-    "Bits of rock, shells, and mud pressed into stone, layer by layer. The star: <strong>limestone made of Tethys sea-life</strong> — Greece’s mountains are full of it. Also <strong>travertine</strong> (Colosseum stone, dropped by spring water) and the <strong>clay</strong> beds potters loved."],
-  "node-metamorphic": ["✨ Metamorphic — the squeeze-made family",
-    "Rock changed by heat and pressure without melting. THE Mediterranean celebrity: <strong>marble</strong> — limestone recrystallized during the collision. Pentelicus (Parthenon), Paros (statues), Carrara (Rome’s upgrade). Sparkly because its crystals regrew."],
-  "node-magma": ["🔥 Magma — the melt in the middle",
-    "Underground melted rock. Where subduction drags wet ocean floor down, rock above melts and rises. Reach the surface and it’s called <strong>lava</strong>. Every igneous rock — and every volcano on our map — starts here."],
-  "arr-cooling": ["→ Cooling: magma becomes igneous rock",
-    "Fast cooling at the surface = tiny crystals (basalt). Slow cooling underground = big crystals (granite). Either way: new rock, fresh from Earth’s furnace."],
-  "arr-weathering": ["→ Weathering & erosion: igneous becomes sediment",
-    "Sun, frost, water, and roots crumble rock; rivers haul the crumbs and drop them in layers (remember the shake jar!). Bonus products: <strong>soil</strong> for farmers and <strong>clay</strong> for potters. Pressed long enough, layers cement into sedimentary rock."],
-  "arr-squeeze": ["→ Heat + pressure: sedimentary becomes metamorphic",
-    "Bury limestone under a mountain range being born and it bakes and squeezes into <strong>marble</strong> — same ingredients, new crystals. This exact step made Greece’s and Italy’s most famous stone."],
-  "arr-melting": ["→ Melting: the loop restarts",
-    "Drag rock deep enough (subduction again) and it melts back into magma. The cycle has no start and no end — it’s been looping since Earth was young."]
+  "node-igneous": ["🌋 Igneous — fire-made",
+    "Melted rock that cooled solid. <strong>Etna’s lava</strong>, Rome’s <strong>tuff</strong> (packed ash), Santorini’s <strong>pumice</strong>."],
+  "node-sedimentary": ["🐚 Sedimentary — layer-made",
+    "Bits and shells pressed into stone. <strong>Limestone</strong> (Greece’s mountains!), travertine, and potters’ <strong>clay</strong>."],
+  "node-metamorphic": ["✨ Metamorphic — squeeze-made",
+    "Rock transformed by heat + pressure. The star: <strong>MARBLE</strong> — Parthenon (Pentelicus), statues (Paros), Rome’s upgrade (Carrara)."],
+  "node-magma": ["🔥 Magma — the melt below",
+    "Underground molten rock. When it reaches the surface, we call it <strong>lava</strong>."],
+  "arr-cooling": ["→ Cooling",
+    "Magma hardens into <strong>igneous</strong> rock — fast at the surface (tiny crystals), slow underground (big crystals)."],
+  "arr-weathering": ["→ Weathering & settling",
+    "Sun, ice, water, and roots crumble rock; rivers drop the bits in layers. Bonus products: <strong>soil</strong> and <strong>clay</strong>."],
+  "arr-squeeze": ["→ Heat + pressure",
+    "Bury limestone under a rising mountain range → <strong>marble</strong>. This exact step made Greece’s famous stone."],
+  "arr-melting": ["→ Melting",
+    "Subduction drags rock down until it melts. The loop restarts — it has no beginning and no end."]
 };
 const infoBox = document.getElementById("cycle-info");
 Object.keys(CYCLE).forEach(id => {
@@ -339,46 +364,69 @@ Object.keys(CYCLE).forEach(id => {
   const activate = () => {
     infoBox.innerHTML = "<h3 class='mt-0'>" + CYCLE[id][0] + "</h3><p style='margin:0'>" + CYCLE[id][1] + "</p>";
     document.querySelectorAll(".cyc-node circle, .cyc-arrow").forEach(x => x.style.filter = "");
-    (n.querySelector("circle") || n).style.filter = "drop-shadow(0 0 6px rgba(185,138,31,0.9))";
+    (n.querySelector("circle") || n).style.filter = "drop-shadow(0 0 7px rgba(185,138,31,0.95))";
   };
   n.style.cursor = "pointer";
   n.addEventListener("click", activate);
   n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } });
 });
 
-/* ---------- Deep time football field ---------- */
-const SPAN = 250e6; // years on the field
+/* ---------- Deep time ---------- */
+const SPAN = 250e6, ZOOMSPAN = 4000;
 const EVENTS = [
-  { label: "Tethys Ocean is wide", yrs: 250e6, note: "Kickoff! Africa and Europe far apart; seashell layers begin piling up.", tag: "geology" },
-  { label: "Limestone stacking up", yrs: 150e6, note: "Millions of years of sea-life layers — the raw material of future marble. (Dinosaur times, by the way.)", tag: "geology" },
-  { label: "The collision begins", yrs: 65e6, note: "Africa and Europe start to really crunch. Mountains begin to rise; the Tethys is closing.", tag: "geology" },
-  { label: "Marble forms, mountains rise", yrs: 30e6, note: "Deep heat + squeeze turns limestone to marble under the growing Alps, Apennines, and Greek ranges.", tag: "geology" },
-  { label: "Mediterranean dries up (!)", yrs: 5.9e6, note: "The strait at Gibraltar pinches shut and the sea mostly evaporates, leaving vast salt beds — then the Atlantic bursts back in and refills it. (Yes, really.)", tag: "geology" },
-  { label: "Santorini mega-eruption", yrs: 3600, note: "~1600 BCE. The Aegean volcano blows its center out; Minoan Crete never fully recovers.", tag: "human" },
-  { label: "Athens strikes silver big", yrs: 2500, note: "483 BCE at Laurion. The windfall pays for the navy that wins at Salamis three years later.", tag: "human" },
-  { label: "Parthenon rises", yrs: 2470, note: "447–432 BCE, built from ~100,000 tons of Pentelic marble — collision-made stone.", tag: "human" },
-  { label: "Vesuvius buries Pompeii", yrs: 1950, note: "79 CE. The same volcanic engine that feeds Campania’s farms shows its other face.", tag: "human" },
-  { label: "Pantheon’s dome poured", yrs: 1900, note: "~126 CE. Still the world’s largest unreinforced concrete dome — volcanic ash concrete.", tag: "human" }
+  { label: "Tethys Ocean is wide", yrs: 250e6, note: "Kickoff! Shell layers start piling up.", tag: "geology" },
+  { label: "Limestone stacking up", yrs: 150e6, note: "Dinosaur times. The future marble is still seafloor mud.", tag: "geology" },
+  { label: "The collision begins", yrs: 65e6, note: "Africa and Europe start to crunch. Mountains begin to rise.", tag: "geology" },
+  { label: "Marble forms", yrs: 30e6, note: "Deep heat + squeeze turns limestone to marble under new mountains.", tag: "geology" },
+  { label: "The sea dries up (!)", yrs: 5.9e6, note: "Gibraltar pinches shut; the Mediterranean mostly evaporates — then refills in a mega-flood. Yes, really.", tag: "geology" },
+  { label: "Santorini mega-blast", yrs: 3600, note: "~1600 BCE. The eruption that rocked the Bronze-Age Aegean.", tag: "human" },
+  { label: "Athens strikes silver", yrs: 2500, note: "483 BCE at Laurion — the money behind the navy that wins at Salamis.", tag: "human" },
+  { label: "Parthenon rises", yrs: 2470, note: "447 BCE. 100,000 tons of collision-made marble.", tag: "human" },
+  { label: "Vesuvius buries Pompeii", yrs: 1950, note: "79 CE. The farm-feeding volcano shows its other face.", tag: "human" },
+  { label: "Pantheon’s dome poured", yrs: 1900, note: "~126 CE. Volcanic-ash concrete — still the world’s largest unreinforced dome.", tag: "human" }
 ];
 const list = document.getElementById("event-buttons");
-EVENTS.forEach((ev, i) => {
+const mainBar = document.getElementById("main-bar");
+
+/* tick marks on both bars */
+EVENTS.forEach(ev => {
+  const tick = document.createElement("div");
+  const frac = (SPAN - ev.yrs) / SPAN;
+  tick.style.cssText = `position:absolute; top:-7px; width:3px; height:12px; border-radius:2px; transform:translateX(-50%); left:${frac * 100}%; background:${ev.tag === "human" ? "#16374f" : "#7a5a2b"}`;
+  mainBar.appendChild(tick);
+  if (ev.yrs <= ZOOMSPAN) {
+    const zt = tick.cloneNode();
+    zt.style.left = ((ZOOMSPAN - ev.yrs) / ZOOMSPAN * 100) + "%";
+    zt.style.background = "#ffe9a8";
+    zt.style.height = "14px";
+    document.getElementById("zoom-bar").appendChild(zt);
+  }
+});
+
+EVENTS.forEach(ev => {
   const b = document.createElement("button");
   b.textContent = (ev.tag === "human" ? "🏛️ " : "🌍 ") + ev.label;
   b.setAttribute("aria-pressed", "false");
   b.addEventListener("click", () => {
     document.querySelectorAll("#event-buttons button").forEach(x => x.setAttribute("aria-pressed", "false"));
     b.setAttribute("aria-pressed", "true");
-    const frac = (SPAN - ev.yrs) / SPAN;             // 0 = start line, 1 = today
+    const frac = (SPAN - ev.yrs) / SPAN;
     document.getElementById("time-pin").style.left = (frac * 100) + "%";
-    const metersFromToday = (ev.yrs / SPAN) * 100;   // distance short of today's goal line
+    const zp = document.getElementById("zoom-pin");
+    if (ev.yrs <= ZOOMSPAN) {
+      zp.style.display = "";
+      zp.style.left = ((ZOOMSPAN - ev.yrs) / ZOOMSPAN * 100) + "%";
+    } else zp.style.display = "none";
+    const m = (ev.yrs / SPAN) * 100;
     let dist;
-    if (metersFromToday >= 1) dist = metersFromToday.toFixed(1) + " meters short of today’s goal line";
-    else if (metersFromToday >= 0.01) dist = (metersFromToday * 100).toFixed(1) + " centimeters short of today’s goal line";
-    else dist = (metersFromToday * 1000).toFixed(1) + " millimeters short of today’s goal line — thinner than a pencil line";
+    if (m >= 1) dist = m.toFixed(0) + " meters from today’s goal line";
+    else if (m >= 0.01) dist = (m * 100).toFixed(1) + " centimeters from the goal line";
+    else dist = (m * 1000).toFixed(1) + " millimeters from the goal line — thinner than a pencil mark";
     const when = ev.yrs >= 1e6 ? (ev.yrs / 1e6) + " million years ago" : ev.yrs.toLocaleString() + " years ago";
     document.getElementById("time-readout").innerHTML =
-      "<strong>" + ev.label + "</strong> · " + when + "<br>📍 Lands <strong>" + dist + "</strong>.<br>" + ev.note +
-      (ev.tag === "human" ? "<br><em>Notice: ALL of Greek and Roman history fits in the last ~1 millimeter of the field.</em>" : "");
+      "<strong>" + ev.label + "</strong> · " + when + "<br>📍 " + dist + "." +
+      (ev.tag === "human" ? "<br><em>All of Greek + Roman history fits in the field’s last millimeter.</em>" : "<br>" + ev.note);
+    if (ev.tag === "human") document.getElementById("time-readout").innerHTML += "<br>" + ev.note;
   });
   list.appendChild(b);
 });

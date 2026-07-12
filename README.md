@@ -6,18 +6,20 @@ A **two-week Earth science unit for grades 5–6** (Idaho Content Standards) tha
 
 ## What's on the site
 
-| Page | What it does |
-|---|---|
-| `index.html` | Overview, driving question, unit-at-a-glance |
-| `unit-plan.html` | Ten full lesson plans (objectives, standards, materials, 50-min flows, differentiation, exit tickets) — printable |
-| `map.html` | **Interactive Mediterranean map**: 23 clickable resource/volcano sites, category & civilization filters, plate-boundary overlay, guided Greek/Roman tours |
-| `geology.html` | 5-step plate-collision animation, clickable rock cycle, deep-time "football field," volcano cards |
-| `empires.html` | Click-to-reveal cause-and-effect resource chains, Greece/Rome comparison, discussion prompts, hand-off to history |
-| `quiz.html` | "Resource Rush!" 4×5 team review game |
-| `activities.html` | All printables: pre/post test, checkpoint quiz, 4 lab sheets, CER organizers, performance task + rubric, exit tickets, Frayer vocab, answer keys |
-| `standards.html` | Verbatim Idaho standards alignment (Science 2022 + Social Studies 6-9.WH) with sources |
+The site is split into **student pages** (visual, minimal text — built to project) and **teacher pages** (all the words: plans, printables, standards, talk-track).
 
-Everything is plain HTML/CSS/JS — no build step, no external dependencies, works offline once loaded, and prints cleanly (each printable starts on its own page).
+| Page | Audience | What it does |
+|---|---|---|
+| `index.html` | students | Driving question + four big tool tiles |
+| `map.html` | students | **Interactive Mediterranean map** on real Natural Earth coastlines: 23 clickable sites, category/civilization filters, plate-boundary overlay, guided Greek/Roman tours. Deep links: `map.html?site=laurion&overlay=1` |
+| `geology.html` | students | 5-step plate-collision diagram, clickable rock cycle, deep-time "football field" with a last-4,000-years zoom lens, volcano cards. Deep link: `geology.html?step=3` |
+| `empires.html` | students | Predict-then-reveal resource chains, emoji compare table, three "what if?" cards |
+| `quiz.html` | students | "Resource Rush!" 4×5 team review game |
+| `unit-plan.html` | teacher | Ten full lesson plans + **Teacher Corner** (discussion bank, game house rules, projector tips, the hand-off to history) — printable |
+| `activities.html` | teacher | All printables: pre/post test, checkpoint quiz, 4 lab sheets, CER organizers, performance task + rubric, exit tickets, Frayer vocab, answer keys |
+| `standards.html` | teacher | Verbatim Idaho standards alignment (Science 2022 + Social Studies 6-9.WH) with sources |
+
+Everything is plain HTML/CSS/JS — no build step, no external requests at runtime, works offline once loaded, and prints cleanly. The coastline in `js/med-land.js` is generated from [Natural Earth](https://www.naturalearthdata.com/) 50m land data (public domain), clipped and simplified.
 
 ## Run it locally
 

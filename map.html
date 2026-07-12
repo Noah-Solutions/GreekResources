@@ -13,14 +13,15 @@
   <div class="bar">
     <a class="brand" href="index.html">Stone, Soil <span class="amp">&amp;</span> Silver</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="unit-plan.html">Unit Plan</a>
-      <a href="map.html">Resource Map</a>
-      <a href="geology.html">Geology Lab</a>
-      <a href="empires.html">Two Empires</a>
-      <a href="quiz.html">Review Game</a>
-      <a href="activities.html">Printables</a>
-      <a href="standards.html">Standards</a>
+      <a href="map.html">🗺️ Map</a>
+      <a href="geology.html">🌋 Geology</a>
+      <a href="empires.html">🏛️ Empires</a>
+      <a href="quiz.html">🎯 Game</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <span class="nav-label">Teacher</span>
+      <a class="t-link" href="unit-plan.html">Unit Plan</a>
+      <a class="t-link" href="activities.html">Printables</a>
+      <a class="t-link" href="standards.html">Standards</a>
     </nav>
   </div>
   <div class="meander" aria-hidden="true"></div>
@@ -29,26 +30,26 @@
 <main class="container">
 
   <div class="page-title">
-    <h1>🗺️ The Mediterranean Resource Map</h1>
-    <p class="lede">Every marker is a real place where the Earth left something valuable — and where Greeks or Romans found it. Click a marker (or run a guided journey) to see <strong>what it is</strong>, <strong>how Earth put it there</strong>, and <strong>how people used it</strong>.</p>
+    <h1>🗺️ The Treasure Map of Two Empires</h1>
+    <p class="lede">Every marker is a real place where the Earth left something valuable. <strong>Click one</strong> — or take a guided journey.</p>
   </div>
 
   <div class="btn-row no-print" role="group" aria-label="Filters and tours">
     <button class="filter-chip" data-civ="all" aria-pressed="true">All sites</button>
-    <button class="filter-chip" data-civ="greek" aria-pressed="false">🏺 Greek world</button>
-    <button class="filter-chip" data-civ="roman" aria-pressed="false">🦅 Roman world</button>
+    <button class="filter-chip" data-civ="greek" aria-pressed="false">🏺 Greek</button>
+    <button class="filter-chip" data-civ="roman" aria-pressed="false">🦅 Roman</button>
     <span style="border-left:2px solid var(--line); height:24px"></span>
-    <button class="btn small primary" id="tour-greek">▶ Greek Journey (9 stops)</button>
-    <button class="btn small rome primary" id="tour-roman">▶ Roman Journey (10 stops)</button>
+    <button class="btn small primary" id="tour-greek">▶ Greek Journey</button>
+    <button class="btn small rome primary" id="tour-roman">▶ Roman Journey</button>
     <label style="margin-left:auto; font-weight:600; font-size:0.92rem; cursor:pointer">
-      <input type="checkbox" id="overlay-toggle"> Show plate boundary 🌋
+      <input type="checkbox" id="overlay-toggle"> Plate boundary 🌋
     </label>
   </div>
 
   <div class="btn-row no-print" role="group" aria-label="Category filters" id="cat-filters">
     <button class="filter-chip" data-cat="all" aria-pressed="true">Everything</button>
     <button class="filter-chip" data-cat="metal" aria-pressed="false"><span class="cat-dot" style="background:#1f66b5"></span>⛏️ Metals</button>
-    <button class="filter-chip" data-cat="stone" aria-pressed="false"><span class="cat-dot" style="background:#8a4fa8"></span>🏛️ Stone &amp; Building</button>
+    <button class="filter-chip" data-cat="stone" aria-pressed="false"><span class="cat-dot" style="background:#8a4fa8"></span>🏛️ Stone</button>
     <button class="filter-chip" data-cat="clay" aria-pressed="false"><span class="cat-dot" style="background:#c05a1e"></span>🏺 Clay</button>
     <button class="filter-chip" data-cat="food" aria-pressed="false"><span class="cat-dot" style="background:#5c7a1e"></span>🌾 Soil &amp; Food</button>
     <button class="filter-chip" data-cat="timber" aria-pressed="false"><span class="cat-dot" style="background:#00856f"></span>🌲 Timber</button>
@@ -59,80 +60,16 @@
   <div class="map-layout">
     <div>
       <div class="map-frame">
-        <svg id="medmap" viewBox="0 0 1000 620" role="img" aria-label="Simplified map of the Mediterranean with clickable resource sites">
-          <!-- land background -->
-          <rect x="0" y="0" width="1000" height="620" fill="#ece3cc"></rect>
-
-          <!-- the sea (one silhouette; islands drawn back on top) -->
-          <path id="sea" fill="#cfe2ec" stroke="#c9bd9f" stroke-width="2" stroke-linejoin="round" d="
-            M 0,300 L 40,310 L 70,330 L 120,336 L 180,340 L 224,332 L 246,310 L 258,278 L 275,248
-            L 315,232 L 360,240 L 400,248 L 430,262 L 448,286 L 460,318 L 478,344 L 492,362 L 498,402
-            L 508,428 L 516,420 L 540,392 L 552,402 L 572,392 L 548,360 L 556,342 L 538,330 L 510,290
-            L 486,252 L 468,222 L 495,232 L 530,262 L 565,300 L 578,330 L 585,362 L 592,392 L 588,414
-            L 600,438 L 620,444 L 642,432 L 648,412 L 640,395 L 650,392 L 662,378 L 648,352 L 638,330
-            L 628,300 L 615,275 L 630,258 L 665,252 L 700,246 L 712,238 L 722,228 L 760,200 L 850,190
-            L 930,200 L 950,230 L 900,258 L 820,252 L 760,246 L 726,242 L 716,250 L 700,262 L 695,290
-            L 700,318 L 720,308 L 750,316 L 780,306 L 830,300 L 880,306 L 908,330 L 912,380 L 900,430
-            L 880,452 L 862,444 L 840,458 L 790,452 L 720,442 L 680,432 L 640,452 L 585,470 L 520,438
-            L 470,428 L 448,412 L 452,382 L 446,344 L 428,336 L 410,368 L 360,380 L 280,380 L 200,372
-            L 120,352 L 70,342 L 40,326 L 0,330 Z"></path>
-
-          <!-- islands -->
-          <g fill="#ece3cc" stroke="#c9bd9f" stroke-width="1.6" stroke-linejoin="round">
-            <path d="M508,432 L528,444 L508,462 L478,448 Z"></path>                       <!-- Sicily -->
-            <path d="M392,320 L406,330 L404,362 L388,368 L380,340 Z"></path>              <!-- Sardinia -->
-            <path d="M398,272 L408,278 L410,300 L398,312 L390,292 Z"></path>              <!-- Corsica -->
-            <ellipse cx="262" cy="318" rx="15" ry="5" transform="rotate(-12 262 318)"></ellipse> <!-- Balearics -->
-            <path d="M610,470 L650,462 L686,468 L680,478 L640,480 L614,478 Z"></path>     <!-- Crete -->
-            <path d="M804,356 L836,352 L852,344 L840,362 L810,366 Z"></path>              <!-- Cyprus -->
-            <ellipse cx="706" cy="336" rx="6" ry="4"></ellipse>                            <!-- Rhodes -->
-            <path d="M636,326 L654,348 L648,352 L632,332 Z"></path>                        <!-- Euboea -->
-            <circle cx="438" cy="298" r="5"></circle>                                      <!-- Elba -->
-            <g fill="#e2d7b8"><!-- Cyclades dots -->
-              <circle cx="666" cy="404" r="2.6"></circle><circle cx="676" cy="416" r="2.6"></circle>
-              <circle cx="656" cy="416" r="2.4"></circle><circle cx="684" cy="402" r="2.4"></circle>
-              <circle cx="694" cy="380" r="2.4"></circle><circle cx="672" cy="366" r="2.2"></circle>
-            </g>
-          </g>
-
-          <!-- sea + land labels -->
-          <g aria-hidden="true">
-            <text class="sea-label" x="290" y="302">Mediterranean Sea</text>
-            <text class="sea-label" x="562" y="428" font-size="12">Ionian Sea</text>
-            <text class="sea-label" x="663" y="316" font-size="11">Aegean</text>
-            <text class="sea-label" x="516" y="272" font-size="11" transform="rotate(-52 516 272)">Adriatic</text>
-            <text class="sea-label" x="848" y="224" font-size="13">Black Sea</text>
-            <text class="land-label" x="235" y="140" font-size="16">E U R O P E</text>
-            <text class="land-label" x="460" y="585" font-size="16">A F R I C A</text>
-            <text class="land-label" x="140" y="270">HISPANIA (Spain)</text>
-            <text class="land-label" x="330" y="180">GAUL (France)</text>
-            <text class="land-label" x="470" y="250" transform="rotate(48 470 250)">ITALIA</text>
-            <text class="land-label" x="597" y="332" font-size="10.5">GREECE</text>
-            <text class="land-label" x="795" y="275">ANATOLIA (Turkey)</text>
-            <text class="land-label" x="845" y="540">EGYPT</text>
-            <text class="land-label" x="70" y="300" font-size="10">Strait of&#10;Gibraltar</text>
-          </g>
-
-          <!-- plate boundary overlay (hidden until toggled) -->
-          <g id="overlay" class="hidden" aria-hidden="true">
-            <path d="M 80,392 C 300,432 470,458 560,468 C 625,474 662,462 700,436 C 745,406 790,378 840,358"
-                  fill="none" stroke="#8c1d18" stroke-width="3.5" stroke-dasharray="10 7" opacity="0.85"></path>
-            <path d="M 560,468 C 542,430 522,398 505,362 C 494,336 482,306 468,276"
-                  fill="none" stroke="#8c1d18" stroke-width="3" stroke-dasharray="10 7" opacity="0.75"></path>
-            <g fill="#8c1d18" opacity="0.9">
-              <path d="M 250,505 l -11,26 h 8 v 22 h 6 v -22 h 8 Z" transform="rotate(180 250 529)"></path>
-              <path d="M 610,540 l -11,26 h 8 v 22 h 6 v -22 h 8 Z" transform="rotate(195 610 564)"></path>
-            </g>
-            <text x="252" y="560" font-size="11" fill="#8c1d18" text-anchor="middle" font-weight="700">Africa pushes north ~2 cm/yr</text>
-            <text x="838" y="345" font-size="10.5" fill="#8c1d18" text-anchor="middle" font-weight="700">plate collision zone</text>
-          </g>
-
+        <svg id="medmap" viewBox="0 0 1000 448" role="img" aria-label="Map of the Mediterranean with clickable resource sites">
+          <rect x="0" y="0" width="1000" height="448" fill="#c9dfeb"></rect>
+          <g id="land-layer"></g>
+          <g id="deco-layer" aria-hidden="true"></g>
+          <g id="overlay" class="hidden" aria-hidden="true"></g>
           <g id="markers"></g>
         </svg>
-        <p class="map-note">Simplified teaching map — shapes and distances are approximate, not to scale.</p>
+        <p class="map-note">Coastlines from real map data (Natural Earth). Marker spots are approximate.</p>
       </div>
       <div class="legend" aria-hidden="true">
-        <strong>Legend:</strong>
         <span class="item"><span class="cat-dot" style="background:#1f66b5"></span>⛏️ Metals</span>
         <span class="item"><span class="cat-dot" style="background:#8a4fa8"></span>🏛️ Stone</span>
         <span class="item"><span class="cat-dot" style="background:#c05a1e"></span>🏺 Clay</span>
@@ -144,10 +81,9 @@
     </div>
 
     <aside class="detail-panel" id="panel" aria-live="polite">
-      <p class="muted" style="margin-top:0">👉 <strong>Click any marker</strong> to open its story — or press a Journey button to tour the sites in teaching order.</p>
-      <h3>Start with a question…</h3>
-      <p>Why are the ⛏️ metal markers bunched together instead of sprinkled evenly? Why does 🌾 farmland cluster near 🌋 volcanoes? By Day 5, your class will be able to explain both.</p>
-      <div class="fun">🎓 <strong>Teacher tip:</strong> before clicking a marker, ask the class to <em>predict</em> which category it is from its location. Prediction turns a map into a game.</div>
+      <h3>👆 Pick a marker</h3>
+      <p class="lede-line">Each site tells 3 quick stories: what it is, how Earth made it, and what people did with it.</p>
+      <p>🤔 <strong>Warm-up:</strong> why are the ⛏️ metals bunched together instead of sprinkled everywhere?</p>
     </aside>
   </div>
 
@@ -156,14 +92,88 @@
 <footer class="site-footer">
   <div class="container cols">
     <div><strong>Stone, Soil &amp; Silver</strong> · Resource Map</div>
-    <div>How did these resources form? See the <a href="geology.html">Geology Lab</a>.</div>
-    <div>What did people build with them? See <a href="empires.html">Two Empires</a>.</div>
+    <div>How did these treasures form? → <a href="geology.html">Geology</a></div>
+    <div>What did they build? → <a href="empires.html">Empires</a></div>
   </div>
 </footer>
 
+<script src="js/med-land.js"></script>
 <script src="js/app.js"></script>
 <script>
-/* ================= Site data ================= */
+/* ---------- geographic projection (matches the generated land data) ---------- */
+function P(lon, lat) { return [(lon - MED.LONMIN) * MED.SX, (MED.LATMAX - lat) * MED.SY]; }
+
+const svgNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) {
+  const n = document.createElementNS(svgNS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+/* ---------- land ---------- */
+const landLayer = document.getElementById("land-layer");
+el("path", { d: MED.LAND, fill: "#ece3cc", stroke: "#b3a685", "stroke-width": 1, "fill-rule": "evenodd", "stroke-linejoin": "round" }, landLayer);
+
+/* ---------- decorations: open straits, Nile, labels ---------- */
+const deco = document.getElementById("deco-layer");
+// keep narrow straits visibly open at this resolution
+[
+  [[-5.95, 35.88], [-5.2, 36.02]],          // Gibraltar
+  [[26.15, 40.0], [26.75, 40.42]],          // Dardanelles
+  [[28.95, 40.95], [29.15, 41.3]],          // Bosporus
+  [[15.55, 38.28], [15.62, 37.95]]          // Messina
+].forEach(([a, b]) => {
+  const [x1, y1] = P(...a), [x2, y2] = P(...b);
+  el("line", { x1, y1, x2, y2, stroke: "#c9dfeb", "stroke-width": 3, "stroke-linecap": "round" }, deco);
+});
+// the Nile
+const nile = [[31.35, 29.02], [31.15, 29.9], [30.9, 30.55], [31.05, 31.2]].map(c => P(...c));
+el("path", { d: "M" + nile.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" L"), fill: "none", stroke: "#8fbdd4", "stroke-width": 2.5, "stroke-linecap": "round" }, deco);
+
+const LABELS = [
+  { t: "Mediterranean Sea", lon: 4.2, lat: 38.3, cls: "sea-label", size: 15 },
+  { t: "Tyrrhenian Sea", lon: 11.2, lat: 39.2, cls: "sea-label", size: 10 },
+  { t: "Ionian Sea", lon: 18.6, lat: 36.5, cls: "sea-label", size: 11 },
+  { t: "Aegean", lon: 25.4, lat: 38.95, cls: "sea-label", size: 10 },
+  { t: "Adriatic Sea", lon: 16.1, lat: 42.4, cls: "sea-label", size: 9.5, rot: -47 },
+  { t: "Black Sea", lon: 33.8, lat: 43.6, cls: "sea-label", size: 13 },
+  { t: "HISPANIA (Spain)", lon: -4.8, lat: 39.9, cls: "land-label", size: 12 },
+  { t: "GAUL (France)", lon: 2.2, lat: 45.8, cls: "land-label", size: 12 },
+  { t: "ITALIA", lon: 11.9, lat: 44.65, cls: "land-label", size: 10.5 },
+  { t: "GREECE", lon: 20.7, lat: 38.75, cls: "land-label", size: 9.5 },
+  { t: "ANATOLIA (Turkey)", lon: 32.2, lat: 39.3, cls: "land-label", size: 12 },
+  { t: "A F R I C A", lon: 2.5, lat: 30.9, cls: "land-label", size: 15 },
+  { t: "EGYPT", lon: 29.8, lat: 29.85, cls: "land-label", size: 11 }
+];
+LABELS.forEach(L => {
+  const [x, y] = P(L.lon, L.lat);
+  const t = el("text", { x, y, class: L.cls, "font-size": L.size }, deco);
+  if (L.rot) t.setAttribute("transform", `rotate(${L.rot} ${x} ${y})`);
+  t.textContent = L.t;
+});
+
+/* ---------- plate boundary overlay ---------- */
+const overlay = document.getElementById("overlay");
+function boundaryPath(coords) {
+  return "M" + coords.map(c => { const [x, y] = P(...c); return x.toFixed(1) + "," + y.toFixed(1); }).join(" L");
+}
+el("path", { d: boundaryPath([[-5.6, 35.9], [1, 36.9], [7, 37.6], [11.5, 37.3], [15.0, 36.4], [18.5, 35.6], [21.5, 34.7], [24.5, 34.4], [27.5, 34.9], [30.0, 35.6], [32.0, 35.5], [34.5, 35.9]]),
+  fill: "none", stroke: "#8c1d18", "stroke-width": 3.5, "stroke-dasharray": "10 7", opacity: 0.85, "stroke-linejoin": "round" }, overlay);
+el("path", { d: boundaryPath([[15.0, 36.4], [15.7, 38.3], [15.0, 39.8], [14.2, 40.9], [13.5, 42.3], [12.3, 43.9]]),
+  fill: "none", stroke: "#8c1d18", "stroke-width": 3, "stroke-dasharray": "10 7", opacity: 0.7, "stroke-linejoin": "round" }, overlay);
+[[6.5, 33.0], [22.5, 31.6]].forEach(c => {
+  const [x, y] = P(...c);
+  el("path", { d: `M ${x} ${y} l -10 24 h 7 v 18 h 6 v -18 h 7 Z`, fill: "#8c1d18", opacity: 0.9 }, overlay);
+});
+const [bx, by] = P(13.8, 30.5);
+const bl = el("text", { x: bx, y: by, "font-size": 12, fill: "#8c1d18", "text-anchor": "middle", "font-weight": 700 }, overlay);
+bl.textContent = "AFRICA pushes north ~2 cm every year";
+const [cx2, cy2] = P(21.5, 33.6);
+const cl = el("text", { x: cx2, y: cy2, "font-size": 11, fill: "#8c1d18", "text-anchor": "middle", "font-weight": 700 }, overlay);
+cl.textContent = "plate collision zone";
+
+/* ---------- sites (positions are real lon/lat; dx/dy just un-crowds neighbors) ---------- */
 const CATS = {
   metal:  { color: "#1f66b5", icon: "⛏️", label: "Metals" },
   stone:  { color: "#8a4fa8", icon: "🏛️", label: "Stone & Building" },
@@ -175,167 +185,121 @@ const CATS = {
 };
 
 const SITES = [
-  {
-    short: "Laurion silver", id: "laurion", name: "Laurion Silver Mines", region: "Attica, Greece", civ: "greek", cat: "metal", x: 668, y: 392,
-    what: "Rich veins of silver-and-lead ore hidden inside the marble hills near Athens.",
-    earth: "When Africa and Europe collided, the rock here cracked. Hot, mineral-rich water — heated by the same tectonic engine — flowed through the cracks for ages. As it cooled, silver and lead crystallized into veins, like candy left behind in a straw.",
-    people: "Around 483 BCE, Athens hit a huge new vein. Instead of splitting the money, the leader Themistocles convinced Athens to build ~200 warships. Three years later that navy crushed the Persian fleet at Salamis — and Athens’ golden age began.",
-    fun: "Athenian silver coins were stamped with Athena’s owl. ‘Owls’ have been dug up all over the Mediterranean — ancient proof of how far Athens traded."
-  },
-  {
-    short: "Pentelic marble", id: "pentelicus", name: "Mount Pentelicus Marble", region: "Attica, Greece", civ: "greek", cat: "stone", x: 650, y: 362,
-    what: "Brilliant white marble with a faint golden glow — the Parthenon’s stone.",
-    earth: "This marble began as seashells and sea-creature skeletons piling up on the floor of the ancient Tethys Ocean. Buried limestone was then squeezed and baked during the plate collision — heat + pressure recrystallized it into marble (a metamorphic rock).",
-    people: "Athens quarried ~100,000 tons of it to build the Parthenon (447–432 BCE). Marble took fine carving and glowed in sunlight — perfect for temples meant to impress gods and rival cities alike.",
-    fun: "Pentelic marble contains traces of iron, so it slowly ‘tans’ to a warm honey color in the sun. The Parthenon wasn’t always this golden!"
-  },
-  {
-    short: "Athens clay", id: "athens-clay", name: "Kerameikos Clay Beds", region: "Athens, Greece", civ: "greek", cat: "clay", x: 628, y: 384,
-    what: "Iron-rich clay beds along Athens’ streams — the raw material of Greek pottery.",
-    earth: "Clay is what rock becomes after a very long beating: weathering breaks feldspar-rich rocks into microscopic flakes, and rivers carry and drop them in calm beds. The iron in Attic clay is what fires to that famous glossy red-orange.",
-    people: "Athenian potters turned it into amphoras (shipping jars) and painted vases traded across the whole sea. Pottery was ancient packaging AND art — much of what we know about Greek daily life is painted on pots.",
-    fun: "The potters’ quarter was called the Kerameikos — the root of our word ‘ceramics.’"
-  },
-  {
-    short: "Olive country", id: "olives", name: "Olive Country", region: "Peloponnese & Attica, Greece", civ: "greek", cat: "food", x: 606, y: 420,
-    what: "Endless olive groves and vineyards on thin, stony hillside soil.",
-    earth: "Greece’s limestone mountains weather into thin, rocky, fast-draining soil, and the Mediterranean climate serves hot dry summers. Wheat sulks in those conditions — but deep-rooted olives and grapes thrive where other crops give up.",
-    people: "Olive oil was Greece’s liquid treasure: food, lamp fuel, soap, and athlete’s rub. Greeks traded oil and wine for the grain their rocky land couldn’t grow — which pushed them to build ships, ports, and colonies.",
-    fun: "An olive tree can live over 1,000 years. Some trees alive today may have been saplings when Rome still ruled."
-  },
-  {
-    short: "Paros marble", id: "paros", name: "Paros Marble", region: "Cyclades Islands, Greece", civ: "greek", cat: "stone", x: 688, y: 414,
-    what: "Parian marble — so pure and slightly see-through that sculptors prized it above all.",
-    earth: "Same recipe as Pentelicus: Tethys-seafloor limestone metamorphosed by collision heat and pressure. Paros’ marble is unusually pure calcite, so light sinks a few millimeters into the stone before bouncing back — it seems to glow.",
-    people: "The most famous Greek statues, including the Venus de Milo, were carved from island marble like this. Quarrymen followed the best stone underground by lamplight — it was nicknamed ‘lychnites,’ marble ‘won by lamplight.’",
-    fun: "Sculptors could carve Parian marble thin enough for light to pass through — like a stone lampshade."
-  },
-  {
-    short: "Pangaion gold", id: "pangaion", name: "Mount Pangaion Gold & Silver", region: "Macedonia–Thrace, Greece", civ: "greek", cat: "metal", x: 658, y: 240,
-    what: "Gold and silver deposits in the mountains of the north Aegean.",
-    earth: "Another gift of tectonic plumbing: collision faults let hot fluids carry dissolved metals through the rock, leaving veins as they cooled. Streams then eroded some veins and concentrated gold into placer deposits kids could literally pan.",
-    people: "King Philip II of Macedon seized these mines (~356 BCE); the income — a fortune every year — paid for the professional army his son Alexander the Great marched all the way to India.",
-    fun: "Philip renamed the nearby city Philippi after himself. The mines made him the best-funded king Greece had ever seen."
-  },
-  {
-    short: "Ship timber", id: "macedonia-timber", name: "Macedonian Ship Timber", region: "Macedonia, northern Greece", civ: "greek", cat: "timber", x: 600, y: 246,
-    what: "Tall mountain forests of pine and fir — the ancient world’s shipbuilding lumber.",
-    earth: "The same collision that made Greece mountainous made the north cool and rainy: mountains force moist air to rise and drop its water (that’s the geosphere steering the atmosphere). High, wet slopes grow straight, tall softwoods.",
-    people: "A trireme warship needed masses of straight timber, and southern Greece had cut most of its own forests. Athens’ navy literally depended on staying friendly with timber-rich Macedon — trees were national security.",
-    fun: "Greek writers complained 2,300 years ago that goats and axes had stripped Attica’s hills — one of history’s first descriptions of deforestation and soil erosion."
-  },
-  {
-    short: "Byzantion", id: "byzantion", name: "Byzantion — the Grain Gateway", region: "Bosporus Strait", civ: "greek", cat: "trade", x: 714, y: 222,
-    what: "A Greek colony guarding the only sea road to the Black Sea’s vast grain fields.",
-    earth: "The Bosporus is a flooded river valley — a crack of a waterway connecting two seas. Beyond it lie some of Earth’s deepest, richest soils (the Black Sea steppes), built from thick windblown dust and grass roots over ages.",
-    people: "Rocky Greece couldn’t feed itself, so grain ships from the Black Sea were Athens’ lifeline — and whoever held this strait could squeeze it. Centuries later the spot became Constantinople, then Istanbul: location never stopped mattering.",
-    fun: "Athens guarded its grain route so seriously that interfering with the grain fleet was punishable by death."
-  },
-  {
-    short: "Cyprus copper", id: "cyprus-copper", name: "Cyprus Copper", region: "Island of Cyprus", civ: "both", cat: "metal", x: 824, y: 358,
-    what: "Enormous copper deposits — the metal that (mixed with tin) makes bronze.",
-    earth: "Cyprus is a chunk of ancient OCEAN FLOOR shoved up on land by the plate collision. At hot vents on that seafloor (‘black smokers’), copper minerals rained out of mineral-rich water. When tectonics lifted the crust, the copper came up with it.",
-    people: "For thousands of years, ‘Cyprus’ practically meant ‘copper’ — Greeks, Romans, Egyptians all bought it. Bronze tools, armor, statues, and coins across the Mediterranean started as Cypriot rock.",
-    fun: "Our word ‘copper’ comes from the Latin *aes Cyprium* — ‘the metal of Cyprus.’ The island literally named the metal."
-  },
-  {
-    short: "Cedar forests", id: "lebanon-cedar", name: "Cedars of Lebanon", region: "Levant coast", civ: "both", cat: "timber", x: 920, y: 402,
-    what: "Giant, rot-resistant cedar trees on high coastal mountains.",
-    earth: "The collision zone pushed up mountains right beside the sea. Moist sea air climbs the slopes, cools, and rains — a green ribbon in a dry region. Altitude + rain = forests of slow-growing, mighty cedars.",
-    people: "Phoenician shipwrights (the Greeks’ great trading rivals) built their famous ships from cedar and sold timber to Egypt and Israel — King Solomon’s temple used it. Good wood made the Phoenicians the sea’s first master traders.",
-    fun: "A cedar is on Lebanon’s flag today. Some surviving groves are protected as a UNESCO World Heritage site."
-  },
-  {
-    short: "Campania farms", id: "campania", name: "Campania — Vesuvius Farmland", region: "Bay of Naples, Italy", civ: "roman", cat: "food", x: 518, y: 368,
-    what: "Some of the richest farmland in the ancient world, in the shadow of Vesuvius.",
-    earth: "Every eruption dusts the plain with volcanic ash packed with potassium and phosphorus — natural fertilizer from Earth’s interior. Ash also weathers into soil that holds water through the dry summer. Danger and dinner from the same mountain.",
-    people: "Romans called Campania *Campania Felix* — ‘the happy land.’ Its surplus wheat, grapes, and vegetables helped Italy support a huge population — and big populations meant big armies.",
-    fun: "In 79 CE Vesuvius buried Pompeii, freezing a Roman town in time. Farmers were back planting the slopes within a generation — the soil was worth the risk."
-  },
-  {
-    short: "Pozzolana ash", id: "pozzuoli", name: "Pozzuoli — the Magic Ash (Pozzolana)", region: "Campi Flegrei, Italy", civ: "roman", cat: "stone", x: 474, y: 346,
-    what: "A special volcanic ash that turns lime mortar into super-concrete.",
-    earth: "The Campi Flegrei (‘burning fields’) is a huge volcanic area west of Naples. Its eruptions blanketed the region in silica-and-alumina-rich ash. Mixed with lime and water, that ash triggers a chemical reaction that hardens like stone — even underwater.",
-    people: "This ash — pozzolana, named for Pozzuoli — gave Rome concrete. Suddenly Romans could pour harbors in the sea, arch aqueducts across valleys, and dome the Pantheon. Concrete built the empire’s cities.",
-    fun: "Scientists still study why Roman sea-concrete GROWS STRONGER in seawater for centuries, while modern concrete cracks in decades."
-  },
-  {
-    short: "Rome stone", id: "rome-stone", name: "Rome’s Own Stone: Tuff & Travertine", region: "Rome & Tivoli, Italy", civ: "roman", cat: "stone", x: 466, y: 306,
-    what: "Soft volcanic tuff for everyday walls; hard creamy travertine for showpieces.",
-    earth: "Tuff is volcanic ash compacted into light rock — easy to saw into blocks (thanks, nearby volcanoes). Travertine forms where mineral spring water at Tivoli releases dissolved limestone, layer by layer — rock deposited by water, no volcano needed.",
-    people: "Rome’s seven hills are tuff platforms — defensible, carvable, and riddled with quarry tunnels. The Colosseum’s mighty outer ring? Travertine. Rome was literally built from the rock underneath it.",
-    fun: "Travertine from the very same Tivoli quarries was used for the Colosseum (70s CE) — and for buildings around the world today."
-  },
-  {
-    short: "Carrara marble", id: "carrara", name: "Carrara Marble", region: "Apuan Alps, northern Italy", civ: "roman", cat: "stone", x: 426, y: 252,
-    what: "Vast mountains of fine white marble — still quarried today.",
-    earth: "Same story as Greek marble, Italian edition: Tethys-seafloor limestone was buried, squeezed, and baked as the plates collided and the mountains rose. Whole peaks here are metamorphosed seashell rock.",
-    people: "Under Emperor Augustus, Carrara marble re-clothed the capital. Augustus bragged he ‘found Rome a city of brick and left it a city of marble.’ Temples, forums, and statues gleamed with it.",
-    fun: "Michelangelo picked his David’s block from Carrara — from the same quarries the Romans opened 1,500 years earlier."
-  },
-  {
-    short: "Elba iron", id: "elba", name: "Elba Iron", region: "Island of Elba, Italy", civ: "roman", cat: "metal", x: 438, y: 296,
-    what: "Iron ore so plentiful the island glittered rust-red.",
-    earth: "Hot fluids driven by magma beneath the Tuscan crust soaked through the rock and left thick iron-oxide ore bodies. Tectonic heat below = metal above: the same rule as Laurion, different metal.",
-    people: "First Etruscans, then Romans smelted Elba’s ore into tools, nails, plows — and the legions’ swords and armor. An empire of engineers runs on iron the way ours runs on steel.",
-    fun: "Ancient smelters burned so much wood that Elba’s furnaces moved to the mainland when the island ran short of trees — a 2,000-year-old resource crisis."
-  },
-  {
-    short: "Sicily grain", id: "sicily-grain", name: "Sicily — the First Breadbasket", region: "Island of Sicily", civ: "roman", cat: "food", x: 490, y: 450,
-    what: "Wheat fields fattened by volcanic ash and limestone soils.",
-    earth: "Mount Etna — Europe’s most active volcano — has spent half a million years seasoning eastern Sicily with mineral-rich ash, while the island’s limestone plains weather into good grain land. Tectonics set the table.",
-    people: "Sicily became Rome’s FIRST province (241 BCE) largely for its wheat. Its harvest fed Rome’s growing masses — the beginning of Rome’s habit of conquering its groceries.",
-    fun: "Romans called Sicily ‘the Republic’s granary.’ The myth of Persephone — whose return brings the growing season — was set in Sicily’s wheat fields."
-  },
-  {
-    short: "Nile grain", id: "egypt-grain", name: "Egypt — the Nile’s Gift", region: "Nile Delta, Egypt", civ: "roman", cat: "food", x: 858, y: 468,
-    what: "The ancient world’s superfarm: fields renewed by the Nile’s yearly flood.",
-    earth: "Rain far to the south washes volcanic-highland sediment down the Nile. Each summer flood spread a fresh layer of dark, nutrient-packed silt across the valley — the river re-fertilized Egypt every single year (deposition in action).",
-    people: "After Rome took Egypt (30 BCE), Nile grain fed the capital: emperors kept Egypt under their personal control because whoever held its harvest held Rome’s stomach. Free ‘bread and circuses’ ran on Egyptian silt.",
-    fun: "Egyptians called their land *Kemet* — ‘the Black Land’ — after the dark river silt, as opposed to the ‘Red Land’ of desert on either side."
-  },
-  {
-    short: "Ostia salt", id: "ostia-salt", name: "Ostia Salt Pans", region: "Tiber mouth, Italy", civ: "roman", cat: "trade", x: 448, y: 322,
-    what: "Shallow ponds where seawater dries into salt — ancient life’s only food preservative.",
-    earth: "Flat coastal lagoons + hot dry summers = a natural evaporation machine: the sun removes the water, the salt stays. (Around 5.9 million years ago the WHOLE Mediterranean nearly dried up this way, leaving salt beds a mile thick!)",
-    people: "Legend says Rome’s first great road, the Via Salaria — ‘Salt Road’ — carried this salt inland. Salt preserved meat and fish through winter; controlling it was power. Our word ‘salary’ traces back to Latin *salarium*, linked to salt money.",
-    fun: "Roman soldiers ‘worth their salt’ is not just a saying origin — salt really was part of military supply and pay accounting."
-  },
-  {
-    short: "Rio Tinto", id: "riotinto", name: "Rio Tinto Silver & Copper", region: "Southern Hispania (Spain)", civ: "roman", cat: "metal", x: 118, y: 318,
-    what: "One of Earth’s great ore bodies: silver, copper, and gold in the same hills.",
-    earth: "About 350 million years ago, hot vents on an ancient volcanic seafloor built giant mounds of metal-sulfide minerals. Plate motions later welded that seafloor into Spain. The river draining it runs rust-red with minerals — ‘Rio Tinto’ means ‘stained river.’",
-    people: "Carthage funded armies from these mines; Rome fought the Punic Wars partly to take them, then minted the silver denarius — the empire’s paycheck — from Spanish metal. Resources really do start wars.",
-    fun: "The Rio Tinto’s acidic, metal-rich water is so unearthly that NASA studied it to imagine life on Mars."
-  },
-  {
-    short: "Las Médulas gold", id: "lasmedulas", name: "Las Médulas Gold", region: "Northwest Hispania (Spain)", civ: "roman", cat: "metal", x: 96, y: 252,
-    what: "Gold dust scattered through ancient river gravels — mined by taking apart mountains.",
-    earth: "Rivers eroding gold-bearing mountains dropped flecks of gold in their gravels over millions of years (placer deposits). The gold was everywhere and nowhere — too spread out to dig by hand.",
-    people: "Roman engineers redirected whole rivers through tunnels into the hillsides; the rushing water burst the mountain apart (*ruina montium* — ‘the wrecking of mountains’) and washed the gravel through gold-catching channels. Astonishing engineering, enormous environmental cost.",
-    fun: "The shattered orange hills of Las Médulas are now a UNESCO World Heritage site — a 2,000-year-old man-made landscape."
-  },
-  {
-    short: "Vesuvius", id: "vesuvius", name: "Mount Vesuvius", region: "Bay of Naples, Italy", civ: "roman", cat: "volcano", x: 499, y: 354, volcano: true,
-    what: "The volcano that buried Pompeii — and fertilized Campania.",
-    earth: "An old ocean slab sinking below Italy releases water into the hot rock above, melting it. That magma rises here. Vesuvius erupts violently because its magma is thick and gas-charged — it pops rather than pours.",
-    people: "In 79 CE it destroyed Pompeii and Herculaneum; Pliny the Younger’s letters describing it are history’s first detailed eruption report. Yet Romans farmed its slopes before and after — the ash-fed soil was that valuable.",
-    fun: "Volcanologists still call that eruption style ‘Plinian,’ after teenage eyewitness Pliny the Younger."
-  },
-  {
-    short: "Etna", id: "etna", name: "Mount Etna", region: "Sicily, Italy", civ: "roman", cat: "volcano", x: 517, y: 440, volcano: true,
-    what: "Europe’s tallest, busiest volcano — erupting for half a million years.",
-    earth: "Etna sits where the African plate grinds under and against the Eurasian plate near Sicily. Frequent, mostly runny lava flows plus ash falls keep re-mineralizing the soils of eastern Sicily.",
-    people: "Greeks and Romans farmed superb wheat, grapes, and orchards on its slopes and wove it into myth: the forge of the god Hephaestus/Vulcan was said to roar beneath it.",
-    fun: "Our word ‘volcano’ comes from Vulcan, the Roman god of the forge — Etna and its island neighbor Vulcano were his workshops."
-  },
-  {
-    short: "Santorini", id: "santorini", name: "Santorini (Thera)", region: "Aegean Sea, Greece", civ: "greek", cat: "volcano", x: 664, y: 428, volcano: true,
-    what: "A ring-shaped island — the rim of a volcano that blew itself apart.",
-    earth: "Santorini rides the Hellenic volcanic arc, above the sinking African plate. Around 1600 BCE it produced one of the largest eruptions in human history, collapsing the island’s center into the sea and leaving today’s lagoon-in-a-ring.",
-    people: "Ash and tsunamis hammered the seafaring Minoan civilization on Crete — a real geologic event that reshaped who ruled the Aegean before classical Greece rose. Some scholars think it echoes in Plato’s Atlantis story.",
-    fun: "A Bronze-Age town, Akrotiri, lies preserved under Santorini’s ash like a Greek Pompeii — with two- and three-story houses and wall paintings."
-  }
+  { id: "laurion", short: "Laurion silver", name: "Laurion Silver Mines", region: "Attica, Greece", civ: "greek", cat: "metal", lon: 24.05, lat: 37.72, dx: 10, dy: 10,
+    what: "Veins of silver hidden in the hills near Athens.",
+    earth: "Colliding plates cracked the rock. Hot, mineral-rich water rose through the cracks and cooled into veins of silver.",
+    people: "The big strike of 483 BCE paid for Athens’ navy — the fleet that beat Persia at Salamis.",
+    fun: "Athens’ silver coins were stamped with an owl. They turn up all over the Mediterranean." },
+  { id: "pentelicus", short: "Pentelic marble", name: "Mount Pentelicus Marble", region: "Attica, Greece", civ: "greek", cat: "stone", lon: 23.88, lat: 38.08, dx: 4, dy: -12,
+    what: "The shining white stone of the Parthenon.",
+    earth: "Ancient seafloor limestone was buried, baked, and squeezed into marble when the plates collided.",
+    people: "Athens hauled ~100,000 tons of it to build the Parthenon.",
+    fun: "A trace of iron makes it slowly ‘tan’ golden in the sun." },
+  { id: "athens-clay", short: "Athens clay", name: "Kerameikos Clay Beds", region: "Athens, Greece", civ: "greek", cat: "clay", lon: 23.72, lat: 37.98, dx: -16, dy: 0,
+    what: "Iron-rich clay — the stuff of famous Greek pottery.",
+    earth: "Weathering crumbled old rock into clay; streams carried it and dropped it in beds near Athens.",
+    people: "Potters shaped and painted it into vases traded across the whole sea.",
+    fun: "The potters’ quarter — the Kerameikos — gave us the word ‘ceramics.’" },
+  { id: "olives", short: "Olive country", name: "Olive Country", region: "Peloponnese, Greece", civ: "greek", cat: "food", lon: 22.1, lat: 37.1,
+    what: "Olive groves and vineyards on rocky hillsides.",
+    earth: "Thin, stony soil + hot dry summers: terrible for wheat, perfect for tough, deep-rooted olives and grapes.",
+    people: "Olive oil was food, lamp fuel, and soap — Greeks traded it for the grain they couldn’t grow.",
+    fun: "An olive tree can live more than 1,000 years." },
+  { id: "paros", short: "Paros marble", name: "Paros Marble", region: "Cyclades, Greece", civ: "greek", cat: "stone", lon: 25.15, lat: 37.08,
+    what: "Marble so pure it seems to glow.",
+    earth: "Same collision recipe as Pentelicus — but from extra-pure limestone, so the marble glows.",
+    people: "Sculptors prized it for masterpieces like the Venus de Milo.",
+    fun: "Miners followed it underground by lamplight — ‘marble won by lamplight.’" },
+  { id: "pangaion", short: "Pangaion gold", name: "Mount Pangaion Gold", region: "Northern Greece", civ: "greek", cat: "metal", lon: 24.0, lat: 40.92,
+    what: "Gold and silver in the northern mountains.",
+    earth: "Hot fluids left metal veins in collision cracks; rivers eroded them and concentrated gold in gravel.",
+    people: "King Philip II seized these mines — they funded Alexander the Great’s army.",
+    fun: "The mines made Philip the best-funded king in Greece." },
+  { id: "macedonia-timber", short: "Ship timber", name: "Macedonian Ship Timber", region: "Northern Greece", civ: "greek", cat: "timber", lon: 22.35, lat: 40.4,
+    what: "Tall mountain pines — warship lumber.",
+    earth: "Mountains force wet sea air to rise and rain. High, rainy slopes grow straight, tall trees.",
+    people: "Athens’ navy ran on northern timber — staying friends with Macedon was national security.",
+    fun: "Greek writers complained about deforestation 2,300 years ago." },
+  { id: "byzantion", short: "Byzantion", name: "Byzantion — the Grain Gateway", region: "Bosporus Strait", civ: "greek", cat: "trade", lon: 28.98, lat: 41.05,
+    what: "The gateway city on the grain road to the Black Sea.",
+    earth: "The Bosporus is a flooded river valley — the only sea lane to the huge grain lands beyond.",
+    people: "Whoever held this strait could squeeze Athens’ food supply.",
+    fun: "This spot later became Constantinople — today’s Istanbul." },
+  { id: "cyprus-copper", short: "Cyprus copper", name: "Cyprus Copper", region: "Island of Cyprus", civ: "both", cat: "metal", lon: 32.9, lat: 35.0,
+    what: "The ancient world’s copper island.",
+    earth: "Cyprus is a slab of old OCEAN FLOOR pushed up onto land — its copper formed at hot vents on that seafloor.",
+    people: "Copper + tin = bronze: the tools, armor, and statues of every Mediterranean people.",
+    fun: "Our word ‘copper’ comes from Latin for ‘metal of Cyprus.’" },
+  { id: "lebanon-cedar", short: "Cedar forests", name: "Cedars of Lebanon", region: "Levant coast", civ: "both", cat: "timber", lon: 35.8, lat: 34.3,
+    what: "Giant cedar trees on coastal mountains.",
+    earth: "Collision-built mountains catch the sea’s rain — a green ribbon in a dry land.",
+    people: "Phoenician traders built their famous ships from it and sold it to kings.",
+    fun: "A cedar is on Lebanon’s flag today." },
+  { id: "campania", short: "Campania farms", name: "Campania — Vesuvius Farmland", region: "Bay of Naples, Italy", civ: "roman", cat: "food", lon: 14.47, lat: 40.9, dx: 17, dy: -6,
+    what: "The richest farmland in Italy — right under Vesuvius.",
+    earth: "Volcanic ash is natural fertilizer. Every eruption re-feeds the soil with minerals.",
+    people: "Big harvests fed big families — and filled Rome’s legions.",
+    fun: "Romans called it Campania Felix: ‘the happy land.’" },
+  { id: "pozzuoli", short: "Pozzolana ash", name: "Pozzuoli — the Magic Ash", region: "Campi Flegrei, Italy", civ: "roman", cat: "stone", lon: 14.12, lat: 40.83, dx: -15, dy: -3,
+    what: "Pozzolana — the volcanic ash that makes super-concrete.",
+    earth: "The ‘burning fields’ volcano blanketed this coast with special silica-rich ash.",
+    people: "Ash + lime + water = concrete that hardens even underwater: harbors, aqueducts, the Pantheon.",
+    fun: "Roman sea-concrete gets STRONGER with age. Ours cracks in decades." },
+  { id: "rome-stone", short: "Rome stone", name: "Rome’s Stone: Tuff & Travertine", region: "Rome, Italy", civ: "roman", cat: "stone", lon: 12.5, lat: 41.9, dx: 5, dy: -8,
+    what: "Tuff and travertine — the stones Rome is built from.",
+    earth: "Tuff is packed volcanic ash, easy to cut. Travertine is rock dropped, layer by layer, by mineral springs.",
+    people: "Rome’s seven hills are tuff; the Colosseum’s great ring is travertine.",
+    fun: "Rome was built from the rock directly underneath it." },
+  { id: "carrara", short: "Carrara marble", name: "Carrara Marble", region: "Northern Italy", civ: "roman", cat: "stone", lon: 10.1, lat: 44.08,
+    what: "Mountains of white marble — still quarried today.",
+    earth: "More ancient seafloor limestone, cooked and squeezed as Italy’s mountains rose.",
+    people: "Augustus re-clothed the capital in it: ‘found Rome brick, left it marble.’",
+    fun: "Michelangelo chose the block for David from these same quarries." },
+  { id: "elba", short: "Elba iron", name: "Elba Iron", region: "Island of Elba, Italy", civ: "roman", cat: "metal", lon: 10.28, lat: 42.78,
+    what: "An island made of iron ore.",
+    earth: "Fluids heated by magma soaked the rock and left thick bodies of iron ore.",
+    people: "Etruscans, then Romans, smelted it into tools, nails, plows — and swords.",
+    fun: "Its furnaces once burned through the island’s whole forest." },
+  { id: "sicily-grain", short: "Sicily grain", name: "Sicily — the First Breadbasket", region: "Island of Sicily", civ: "roman", cat: "food", lon: 14.15, lat: 37.4, dx: -8, dy: 8,
+    what: "Rome’s first breadbasket.",
+    earth: "Etna’s ash plus sun-baked plains weather into fine wheat country.",
+    people: "Rome made Sicily its FIRST province — largely for the wheat.",
+    fun: "The harvest myth of Persephone is set in Sicily’s fields." },
+  { id: "egypt-grain", short: "Nile grain", name: "Egypt — the Nile’s Gift", region: "Nile Delta, Egypt", civ: "roman", cat: "food", lon: 31.1, lat: 30.7,
+    what: "The ancient world’s super-farm.",
+    earth: "Every summer the Nile flooded and spread fresh, nutrient-rich mud across the fields.",
+    people: "After Rome took Egypt, Nile grain fed the capital — free bread for Roman citizens.",
+    fun: "Egyptians called their land Kemet, ‘the Black Land,’ after that dark mud." },
+  { id: "ostia-salt", short: "Ostia salt", name: "Ostia Salt Pans", region: "Tiber mouth, Italy", civ: "roman", cat: "trade", lon: 12.29, lat: 41.74, dx: -13, dy: 8,
+    what: "Ponds where seawater dries into salt.",
+    earth: "Flat lagoons + hot sun: the water leaves, the salt stays.",
+    people: "Salt preserved food for winter. Rome’s first great road was the Via Salaria — the Salt Road.",
+    fun: "The word ‘salary’ traces back to Roman salt money." },
+  { id: "riotinto", short: "Rio Tinto", name: "Rio Tinto Silver & Copper", region: "Southern Spain", civ: "roman", cat: "metal", lon: -6.6, lat: 37.7,
+    what: "Hills loaded with silver, copper, and gold.",
+    earth: "Hot vents on an ancient seafloor built mounds of metal, later shoved up into Spain.",
+    people: "Rome fought Carthage partly for these mines — then minted its silver coins from them.",
+    fun: "The river runs rust-red. NASA studied it to imagine Mars." },
+  { id: "lasmedulas", short: "Las Médulas gold", name: "Las Médulas Gold", region: "Northwest Spain", civ: "roman", cat: "metal", lon: -6.75, lat: 42.46,
+    what: "Gold dust scattered through river gravel.",
+    earth: "Rivers wore down gold-bearing mountains and dropped tiny flecks in their gravel for ages.",
+    people: "Roman engineers burst whole hillsides apart with redirected rivers to wash the gold out.",
+    fun: "The shattered orange hills are now a UNESCO World Heritage site." },
+  { id: "vesuvius", short: "Vesuvius", name: "Mount Vesuvius", region: "Bay of Naples, Italy", civ: "roman", cat: "volcano", lon: 14.43, lat: 40.82, dx: 4, dy: 12, volcano: true,
+    what: "The volcano that buried Pompeii — and feeds Campania’s farms.",
+    earth: "A sinking ocean slab melts rock under Italy. Thick, gassy magma makes explosive eruptions.",
+    people: "79 CE: Pompeii vanished under ash. Farmers came back anyway — the soil was worth it.",
+    fun: "Teen eyewitness Pliny gave ‘Plinian’ eruptions their name." },
+  { id: "etna", short: "Etna", name: "Mount Etna", region: "Sicily, Italy", civ: "roman", cat: "volcano", lon: 15.0, lat: 37.75, dx: 6, dy: -4, volcano: true,
+    what: "Europe’s tallest, busiest volcano.",
+    earth: "Plates grinding beneath Sicily keep magma rising — it has erupted for 500,000 years.",
+    people: "Its ash keeps Sicily’s wheat and orchards famously rich.",
+    fun: "‘Volcano’ comes from Vulcan, the Roman god of the forge." },
+  { id: "santorini", short: "Santorini", name: "Santorini (Thera)", region: "Aegean Sea, Greece", civ: "greek", cat: "volcano", lon: 25.42, lat: 36.4, volcano: true,
+    what: "A ring-shaped island — a volcano that blew itself apart.",
+    earth: "Around 1600 BCE it erupted so violently its center collapsed into the sea.",
+    people: "Ash and giant waves battered Minoan Crete — and the Aegean got a new balance of power.",
+    fun: "A buried Bronze-Age town, Akrotiri, is Greece’s own Pompeii." }
 ];
 
 const TOURS = {
@@ -343,45 +307,35 @@ const TOURS = {
   roman: { label: "Roman Journey", ids: ["campania","pozzuoli","rome-stone","carrara","elba","sicily-grain","egypt-grain","ostia-salt","riotinto","lasmedulas"] }
 };
 
-/* ================= Rendering ================= */
-const svgNS = "http://www.w3.org/2000/svg";
+/* ---------- markers ---------- */
 const markerLayer = document.getElementById("markers");
 const panel = document.getElementById("panel");
 let civFilter = "all", catFilter = "all", selectedId = null;
 let tour = null, tourIdx = 0;
 
-function el(tag, attrs) {
-  const n = document.createElementNS(svgNS, tag);
-  for (const k in attrs) n.setAttribute(k, attrs[k]);
-  return n;
-}
-
 SITES.forEach(site => {
   const c = CATS[site.cat];
-  const g = el("g", { class: "marker", tabindex: "0", role: "button" });
+  const [px, py] = P(site.lon, site.lat);
+  const x = px + (site.dx || 0), y = py + (site.dy || 0);
+  site._x = x; site._y = y;
+  const g = el("g", { class: "marker", tabindex: "0", role: "button" }, markerLayer);
   g.dataset.id = site.id;
   g.setAttribute("aria-label", site.name + " — " + c.label);
   if (site.volcano) {
-    g.appendChild(el("circle", { class: "halo", cx: site.x, cy: site.y, r: 15 }));
-    const t = el("path", { d: `M ${site.x} ${site.y-11} L ${site.x+11} ${site.y+8} L ${site.x-11} ${site.y+8} Z`,
-      fill: "#fff", stroke: c.color, "stroke-width": 3.5, class: "ring-tri" });
-    g.appendChild(t);
-    const icon = el("text", { class: "icon", x: site.x, y: site.y + 6, "font-size": "10" });
+    el("circle", { class: "halo", cx: x, cy: y, r: 16 }, g);
+    el("path", { d: `M ${x} ${y - 12} L ${x + 12} ${y + 9} L ${x - 12} ${y + 9} Z`, fill: "#fff", stroke: c.color, "stroke-width": 3.5 }, g);
+    const icon = el("text", { class: "icon", x, y: y + 6.5, "font-size": "11" }, g);
     icon.textContent = "🌋";
-    g.appendChild(icon);
   } else {
-    g.appendChild(el("circle", { class: "halo", cx: site.x, cy: site.y, r: 16 }));
-    g.appendChild(el("circle", { class: "ring", cx: site.x, cy: site.y, r: 11, stroke: c.color }));
-    const icon = el("text", { class: "icon", x: site.x, y: site.y + 4.5 });
+    el("circle", { class: "halo", cx: x, cy: y, r: 17 }, g);
+    el("circle", { class: "ring", cx: x, cy: y, r: 12, stroke: c.color }, g);
+    const icon = el("text", { class: "icon", x, y: y + 5, "font-size": "13.5" }, g);
     icon.textContent = c.icon;
-    g.appendChild(icon);
   }
-  const label = el("text", { class: "mlabel", x: site.x, y: site.y + 24 });
-  label.textContent = site.short || site.name;
-  g.appendChild(label);
+  const label = el("text", { class: "mlabel", x, y: y + 26 }, g);
+  label.textContent = site.short;
   g.addEventListener("click", () => select(site.id, true));
   g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(site.id, true); } });
-  markerLayer.appendChild(g);
 });
 
 function applyFilters() {
@@ -399,8 +353,8 @@ function chipText(civ) {
        : '<span class="chip both">Greek & Roman</span>';
 }
 
-function select(id, endTourOnManual) {
-  if (endTourOnManual && tour && TOURS[tour].ids[tourIdx] !== id) { tour = null; }
+function select(id, manual) {
+  if (manual && tour && TOURS[tour].ids[tourIdx] !== id) { tour = null; }
   selectedId = id;
   const s = SITES.find(x => x.id === id);
   const c = CATS[s.cat];
@@ -410,10 +364,10 @@ function select(id, endTourOnManual) {
   if (tour) {
     const t = TOURS[tour];
     tourBar = `<div class="btn-row" style="margin-top:14px">
-      <button class="btn small" onclick="tourStep(-1)" ${tourIdx === 0 ? "disabled" : ""}>◀ Back</button>
-      <strong class="small">Stop ${tourIdx + 1} of ${t.ids.length} · ${t.label}</strong>
+      <button class="btn small" onclick="tourStep(-1)" ${tourIdx === 0 ? "disabled" : ""}>◀</button>
+      <strong class="small">Stop ${tourIdx + 1} / ${t.ids.length}</strong>
       <button class="btn small primary" onclick="tourStep(1)" ${tourIdx === t.ids.length - 1 ? "disabled" : ""}>Next ▶</button>
-      <button class="btn small" onclick="endTour()">End tour</button>
+      <button class="btn small" onclick="endTour()">End</button>
     </div>`;
   }
 
@@ -422,15 +376,14 @@ function select(id, endTourOnManual) {
     ${chipText(s.civ)}
     <span class="chip">${s.region}</span>
     <h3>${s.name}</h3>
-    <p>${s.what}</p>
-    <div class="story"><span class="s-label">🌍 How Earth put it here</span>${s.earth}</div>
-    <div class="story"><span class="s-label">🏛️ How people used it</span>${s.people}</div>
-    <div class="fun">✨ <strong>Fun fact:</strong> ${s.fun}</div>
+    <p class="lede-line">${s.what}</p>
+    <div class="story"><span class="s-ico">🌍</span><div><span class="s-label">How Earth made it</span>${s.earth}</div></div>
+    <div class="story"><span class="s-ico">🏛️</span><div><span class="s-label">What people did with it</span>${s.people}</div></div>
+    <div class="fun">✨ ${s.fun}</div>
     ${tourBar}`;
   if (window.innerWidth < 900) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-/* Filters */
 document.querySelectorAll("[data-civ]").forEach(b => b.addEventListener("click", () => {
   civFilter = b.dataset.civ;
   document.querySelectorAll("[data-civ]").forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -441,18 +394,23 @@ document.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click",
   document.querySelectorAll("[data-cat]").forEach(x => x.setAttribute("aria-pressed", x === b));
   applyFilters();
 }));
-
-/* Overlay */
 document.getElementById("overlay-toggle").addEventListener("change", e => {
   document.getElementById("overlay").classList.toggle("hidden", !e.target.checked);
 });
 
-/* Tours */
 function startTour(key) { tour = key; tourIdx = 0; civFilter = "all"; catFilter = "all"; applyFilters(); select(TOURS[key].ids[0], false); }
 function tourStep(d) { tourIdx = Math.max(0, Math.min(TOURS[tour].ids.length - 1, tourIdx + d)); select(TOURS[tour].ids[tourIdx], false); }
 function endTour() { tour = null; if (selectedId) select(selectedId, false); }
 document.getElementById("tour-greek").addEventListener("click", () => startTour("greek"));
 document.getElementById("tour-roman").addEventListener("click", () => startTour("roman"));
+
+/* deep links: map.html?site=laurion&overlay=1 */
+const q = new URLSearchParams(location.search);
+if (q.get("overlay") === "1") {
+  document.getElementById("overlay-toggle").checked = true;
+  document.getElementById("overlay").classList.remove("hidden");
+}
+if (q.get("site") && SITES.some(s => s.id === q.get("site"))) select(q.get("site"), false);
 </script>
 </body>
 </html>

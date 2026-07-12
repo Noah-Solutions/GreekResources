@@ -7,6 +7,24 @@
 <meta name="description" content="A two-week Earth science unit for grades 5–6 (Idaho standards) exploring how geology gave ancient Greece and Rome their natural resources.">
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🏛️</text></svg>">
+<style>
+  .hero-art { max-width: 720px; margin: 10px auto 0; }
+  .hero-art svg { width: 100%; height: auto; display: block; }
+  .tile { text-align: center; padding-top: 24px; }
+  .tile .big-icon { font-size: 3.4rem; margin-bottom: 10px; }
+  .tile h3 { font-size: 1.5rem; }
+  .tile p { font-size: 1.05rem; }
+  .teacher-band {
+    background: var(--card-2);
+    border: 1.5px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: center;
+  }
+</style>
 </head>
 <body>
 
@@ -14,14 +32,15 @@
   <div class="bar">
     <a class="brand" href="index.html">Stone, Soil <span class="amp">&amp;</span> Silver</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="unit-plan.html">Unit Plan</a>
-      <a href="map.html">Resource Map</a>
-      <a href="geology.html">Geology Lab</a>
-      <a href="empires.html">Two Empires</a>
-      <a href="quiz.html">Review Game</a>
-      <a href="activities.html">Printables</a>
-      <a href="standards.html">Standards</a>
+      <a href="map.html">🗺️ Map</a>
+      <a href="geology.html">🌋 Geology</a>
+      <a href="empires.html">🏛️ Empires</a>
+      <a href="quiz.html">🎯 Game</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <span class="nav-label">Teacher</span>
+      <a class="t-link" href="unit-plan.html">Unit Plan</a>
+      <a class="t-link" href="activities.html">Printables</a>
+      <a class="t-link" href="standards.html">Standards</a>
     </nav>
   </div>
   <div class="meander" aria-hidden="true"></div>
@@ -30,98 +49,82 @@
 <section class="hero">
   <div class="container">
     <h1>Stone, Soil &amp; Silver</h1>
-    <p class="subtitle">How Earth Built Two Empires — a two-week Earth science unit for grades 5–6 that launches your ancient Greece &amp; Rome history study. Aligned to the Idaho Content Standards.</p>
-    <div class="driving-q">🧭 Driving question: <em>Why did Greece and Rome rise where they did — and what did the Earth have to do with it?</em></div>
+    <p class="subtitle">How the Earth built two empires.</p>
+    <div class="driving-q">🧭 <em>Why did Greece and Rome rise where they did — and what did the Earth have to do with it?</em></div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 720 190">
+        <!-- sea -->
+        <path d="M0,150 Q60,140 120,150 T240,150 T360,150 T480,150 T600,150 T720,150 L720,190 L0,190 Z" fill="#a9cfe3"/>
+        <!-- greek temple on a marble hill (left) -->
+        <path d="M20,150 Q90,96 190,150 Z" fill="#d9c69a"/>
+        <g transform="translate(64,78)">
+          <rect x="0" y="42" width="84" height="8" fill="#f3ede0" stroke="#b9ad8d"/>
+          <rect x="8" y="14" width="8" height="28" fill="#f3ede0" stroke="#b9ad8d"/>
+          <rect x="26" y="14" width="8" height="28" fill="#f3ede0" stroke="#b9ad8d"/>
+          <rect x="44" y="14" width="8" height="28" fill="#f3ede0" stroke="#b9ad8d"/>
+          <rect x="62" y="14" width="8" height="28" fill="#f3ede0" stroke="#b9ad8d"/>
+          <path d="M-4,14 L42,-6 L88,14 Z" fill="#f3ede0" stroke="#b9ad8d"/>
+        </g>
+        <!-- silver vein in the hill -->
+        <path d="M120,142 l8,-11 l-6,-3 l10,-13" stroke="#1f66b5" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- trireme on the sea -->
+        <g transform="translate(272,118)">
+          <path d="M0,22 Q40,34 84,22 L74,10 L10,10 Z" fill="#8a5a2b"/>
+          <rect x="38" y="-18" width="4" height="28" fill="#6d4a22"/>
+          <path d="M42,-18 L74,2 L42,6 Z" fill="#f3ede0" stroke="#b9ad8d"/>
+        </g>
+        <!-- volcano (right) with ash plume + farm strip -->
+        <path d="M470,150 L530,66 L594,150 Z" fill="#7a5c40"/>
+        <circle cx="530" cy="52" r="12" fill="#c8cdd0"/><circle cx="548" cy="42" r="9" fill="#d6dadd"/><circle cx="514" cy="42" r="8" fill="#d6dadd"/>
+        <rect x="594" y="140" width="70" height="10" fill="#7d9a4e"/>
+        <!-- roman aqueduct (far right) -->
+        <g transform="translate(636,96)" stroke="#b9ad8d" fill="#e8dfc8">
+          <rect x="0" y="0" width="76" height="12"/>
+          <path d="M6,12 v42 h14 v-28 a7,7 0 0 1 14,0 v28 h14 v-28 a7,7 0 0 1 14,0 v28 h14 v-42 Z"/>
+        </g>
+      </svg>
+    </div>
   </div>
 </section>
 
 <main class="container">
 
   <section class="section">
-    <div class="section-title"><h2>The big idea</h2><span class="kicker">read this first</span></div>
-    <p>Long before the first Greek temple or Roman road, <strong>plate tectonics was already building two empires.</strong> The African plate has been slowly colliding with the Eurasian plate for tens of millions of years. That collision crumpled an ancient seafloor into the mountains of Greece, cooked limestone into gleaming marble, cracked open the crust so hot fluids could leave veins of silver, and fueled the volcanoes whose ash became both Roman concrete and some of the richest farmland in the ancient world.</p>
-    <p>In this unit, students work as <strong>geologists first and historians second</strong>. Week 1 answers <em>“How did the Mediterranean get made — and how did its treasures get where they are?”</em> (rock cycle, plate tectonics, ores, soil). Week 2 answers <em>“What did Greece and Rome do with what the Earth gave them?”</em> — the perfect on-ramp to your ancient civilizations unit.</p>
-    <div class="callout gold">
-      <span class="label">Anchor standard</span>
-      <p class="mt-0" style="margin-bottom:0"><strong>MS-ESS-3.1</strong> — Construct a scientific explanation based on evidence for how Earth’s mineral, energy, and groundwater resources are <em>unevenly distributed</em> as a result of past and current geologic processes. Idaho’s own supporting text names <em>metal ores at subduction zones</em> and <em>soil from weathering and deposition</em> — exactly the stories of Laurion silver and Roman farmland.</p>
-    </div>
+    <p class="center" style="font-size:1.25rem; max-width:800px; margin:0 auto">Millions of years before the first temple, <strong>a slow crash between Africa and Europe</strong> was already burying treasure around the Mediterranean: marble, silver, super-soil, and magic ash. 🗿⛏️🌾 <strong>Week 1: we’re geologists.</strong> <strong>Week 2: we’re historians.</strong></p>
   </section>
 
   <section class="section">
-    <div class="section-title"><h2>Classroom tools</h2><span class="kicker">project these for the class</span></div>
-    <div class="grid cols-3">
-      <a class="card" href="map.html">
+    <div class="grid cols-4">
+      <a class="card tile" href="map.html">
         <div class="big-icon">🗺️</div>
-        <h3>Interactive Resource Map</h3>
-        <p>Click 20+ sites around the Mediterranean. Each one tells three stories: what the resource is, how Earth put it there, and how Greeks or Romans used it. Includes guided “journey” tours and a plate-boundary overlay.</p>
+        <h3>Treasure Map</h3>
+        <p>23 real places. Click each one’s story.</p>
       </a>
-      <a class="card" href="geology.html">
+      <a class="card tile" href="geology.html">
         <div class="big-icon">🌋</div>
-        <h3>Geology Lab</h3>
-        <p>Step through the Great Collision (5 animated stages), spin the rock cycle with Mediterranean examples, meet four famous volcanoes, and squeeze 250 million years onto a football field.</p>
+        <h3>Geology</h3>
+        <p>Watch the collision. Spin the rock cycle. Squash 250 million years onto a football field.</p>
       </a>
-      <a class="card" href="empires.html">
+      <a class="card tile" href="empires.html">
         <div class="big-icon">🏛️</div>
-        <h3>Two Empires</h3>
-        <p>Reveal cause-and-effect “resource chains” one step at a time — from subduction zone to Salamis, from volcanic ash to the Pantheon. Ends with the hand-off to your history unit.</p>
+        <h3>Empires</h3>
+        <p>Reveal the chains: from rock… to power.</p>
       </a>
-      <a class="card" href="quiz.html">
+      <a class="card tile" href="quiz.html">
         <div class="big-icon">🎯</div>
-        <h3>Resource Rush! Review Game</h3>
-        <p>A 4-category, 20-question game board with team scoring — built for Day 10 review or any five spare minutes.</p>
-      </a>
-      <a class="card" href="unit-plan.html">
-        <div class="big-icon">📘</div>
-        <h3>Two-Week Unit Plan</h3>
-        <p>Ten ready-to-teach lessons with objectives, standards, materials, 50-minute lesson flows, differentiation, and exit tickets. Printable.</p>
-      </a>
-      <a class="card" href="activities.html">
-        <div class="big-icon">🖨️</div>
-        <h3>Printables &amp; Labs</h3>
-        <p>Pre/post test, checkpoint quiz, four hands-on lab sheets, CER organizers, performance-task rubric, exit tickets, and vocabulary — all print-ready with answer keys.</p>
+        <h3>Resource Rush!</h3>
+        <p>The team review game.</p>
       </a>
     </div>
   </section>
 
   <section class="section">
-    <div class="section-title"><h2>The unit at a glance</h2><span class="kicker">10 lessons · ~50 min each</span></div>
-    <h3 style="color:var(--aegean)">Week 1 — How the Mediterranean Was Made</h3>
-    <div class="grid cols-5">
-      <a class="card" href="unit-plan.html#day1"><strong>Day 1</strong><br>🔍 The Mystery of the Two Empires</a>
-      <a class="card" href="unit-plan.html#day2"><strong>Day 2</strong><br>🧩 A Sea Caught Between Two Plates</a>
-      <a class="card" href="unit-plan.html#day3"><strong>Day 3</strong><br>🌋 Volcanoes, Quakes &amp; Rising Mountains</a>
-      <a class="card" href="unit-plan.html#day4"><strong>Day 4</strong><br>🔄 The Rock Cycle Builds the Building Blocks</a>
-      <a class="card" href="unit-plan.html#day5"><strong>Day 5</strong><br>⛏️ Treasure in the Cracks + Checkpoint</a>
-    </div>
-    <h3 style="color:var(--terracotta)">Week 2 — What the Land Gave Them</h3>
-    <div class="grid cols-5">
-      <a class="card" href="unit-plan.html#day6"><strong>Day 6</strong><br>🌾 Soil, Sun &amp; the Mediterranean Menu</a>
-      <a class="card" href="unit-plan.html#day7"><strong>Day 7</strong><br>⚓ Greece: A Rocky Land Looks to the Sea</a>
-      <a class="card" href="unit-plan.html#day8"><strong>Day 8</strong><br>🔥 Rome: Fire Mountains Build an Empire</a>
-      <a class="card" href="unit-plan.html#day9"><strong>Day 9</strong><br>🕵️ Resource Detective (performance task)</a>
-      <a class="card" href="unit-plan.html#day10"><strong>Day 10</strong><br>🏆 Museum Walk &amp; the Hand-Off to History</a>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-title"><h2>Using this site in class</h2></div>
-    <div class="grid cols-2">
-      <div class="card">
-        <h3>💡 Projector tips</h3>
-        <ul>
-          <li>Press <strong>F11</strong> (or ⌘⇧F) for fullscreen; every tool uses large, readable text.</li>
-          <li>Interactives are <strong>click-to-reveal</strong> on purpose — ask the class to predict <em>before</em> you click.</li>
-          <li>The whole site is self-contained: no logins, no ads, no external videos. It even works offline once loaded.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>🧑‍🏫 Suggested rhythm</h3>
-        <ul>
-          <li><strong>Launch</strong> each day from the <a href="unit-plan.html">Unit Plan</a> page — each lesson links to the exact interactive it uses.</li>
-          <li><strong>Hands-on first</strong> when possible; use the site to explain what students just observed.</li>
-          <li><strong>End with the exit ticket</strong> (printable strips on the <a href="activities.html">Printables</a> page).</li>
-        </ul>
-      </div>
+    <div class="teacher-band no-print">
+      <strong>📋 Teachers start here:</strong>
+      <a class="btn small" href="unit-plan.html">Two-week unit plan</a>
+      <a class="btn small" href="activities.html">Printables &amp; labs</a>
+      <a class="btn small" href="standards.html">Idaho standards alignment</a>
+      <span class="small muted">10 lessons · grades 5–6 · leads into your ancient Greece &amp; Rome unit</span>
     </div>
   </section>
 
@@ -129,16 +132,9 @@
 
 <footer class="site-footer">
   <div class="container cols">
-    <div>
-      <strong>Stone, Soil &amp; Silver</strong><br>
-      A two-week Earth science unit for grades 5–6 that launches an ancient Greece &amp; Rome history study.
-    </div>
-    <div>
-      Aligned to the <a href="standards.html">Idaho Content Standards</a> for Science (2022) and Social Studies (Grades 6–9 World History &amp; Civilizations).
-    </div>
-    <div>
-      Maps and diagrams are simplified teaching illustrations — not to scale. Dates before written records are scientific estimates.
-    </div>
+    <div><strong>Stone, Soil &amp; Silver</strong> — a grades 5–6 Earth science unit, Idaho standards.</div>
+    <div>Maps and diagrams are simplified for teaching; deep-time dates are estimates.</div>
+    <div>Works offline · no logins · <a href="standards.html">sources</a></div>
   </div>
 </footer>
 

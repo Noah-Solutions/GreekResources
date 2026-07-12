@@ -146,6 +146,22 @@ strong { color: var(--aegean-deep); }
   color: #241c05;
   font-weight: 600;
 }
+.nav-divider {
+  border-left: 2px solid rgba(255,255,255,0.25);
+  height: 22px;
+  margin: 0 6px;
+  align-self: center;
+}
+.nav-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #c8b57e;
+  align-self: center;
+  text-transform: uppercase;
+}
+.site-nav a.t-link { font-size: 0.85rem; color: #cfc6ab; padding: 6px 9px; }
+.site-nav a.t-link:hover { color: #fff; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -451,13 +467,26 @@ table.nice td.code { white-space: nowrap; font-weight: 700; color: var(--aegean)
   top: 66px;
   min-height: 340px;
 }
-.detail-panel h3 { margin: 0.2em 0 0.3em; font-size: 1.35rem; }
-.detail-panel .story { margin: 0.7em 0; }
+.detail-panel { font-size: 1.05rem; }
+.detail-panel h3 { margin: 0.2em 0 0.3em; font-size: 1.45rem; }
+.detail-panel .lede-line { font-weight: 600; color: var(--aegean-deep); font-size: 1.1rem; margin: 0.3em 0 0.6em; }
+.detail-panel .story {
+  margin: 0.65em 0;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #fbf8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.detail-panel .story .s-ico { font-size: 1.7rem; line-height: 1.1; }
 .detail-panel .story .s-label {
   font-weight: 700;
   color: var(--aegean-deep);
   display: block;
-  margin-bottom: 2px;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 .detail-panel .fun {
   background: #f7efd8;
