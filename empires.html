@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Empires — Stone, Soil &amp; Silver</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🏛️</text></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html">Stone, Soil <span class="amp">&amp;</span> Silver</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="unit-plan.html">Unit Plan</a>
+      <a href="map.html">Resource Map</a>
+      <a href="geology.html">Geology Lab</a>
+      <a href="empires.html">Two Empires</a>
+      <a href="quiz.html">Review Game</a>
+      <a href="activities.html">Printables</a>
+      <a href="standards.html">Standards</a>
+    </nav>
+  </div>
+  <div class="meander" aria-hidden="true"></div>
+</header>
+
+<main class="container">
+
+  <div class="page-title">
+    <h1>🏛️ Two Empires, One Restless Planet</h1>
+    <p class="lede">Geology doesn’t <em>make</em> history — people do. But geology deals the cards. Use the <strong>resource chains</strong> below to reveal, one step at a time, how what was <em>in the ground</em> shaped what each civilization <em>became</em>.</p>
+  </div>
+
+  <!-- ==================== CHAIN EXPLORER ==================== -->
+  <section class="section" id="chains">
+    <div class="section-title"><h2>Resource chains — click to reveal</h2><span class="kicker">predict each next card before revealing it</span></div>
+    <div class="chain-picker no-print" id="chain-picker" role="group" aria-label="Pick a chain"></div>
+    <div id="chain-title"></div>
+    <div class="chain-steps" id="chain-steps"></div>
+    <div class="btn-row no-print">
+      <button class="btn primary" id="reveal-next">Reveal next step ▶</button>
+      <button class="btn small" id="reveal-all">Reveal all</button>
+      <button class="btn small" id="chain-reset">Reset</button>
+    </div>
+  </section>
+
+  <!-- ==================== COMPARE TABLE ==================== -->
+  <section class="section" id="compare">
+    <div class="section-title"><h2>Same sea, different hands of cards</h2><span class="kicker">compare &amp; contrast</span></div>
+    <div class="table-wrap">
+      <table class="nice">
+        <thead>
+          <tr><th style="width:20%">The card dealt</th><th>🏺 Greece</th><th>🦅 Rome</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="code">Terrain</td>
+            <td>~80% mountains; land chopped into pockets by ridges and sea</td>
+            <td>Hilly but with broad river plains (Tiber, Po) and wide volcanic lowlands</td></tr>
+          <tr><td class="code">Soil</td>
+            <td>Thin, stony, limestone soil — olives &amp; grapes yes, wheat barely</td>
+            <td>Deep volcanic-ash soil (Campania “the happy land”) — wheat surplus</td></tr>
+          <tr><td class="code">Signature stone</td>
+            <td>Marble (Pentelicus, Paros) — temples &amp; statues</td>
+            <td>Tuff + travertine + <strong>concrete</strong> (pozzolana ash) — domes, aqueducts, harbors</td></tr>
+          <tr><td class="code">Key metal</td>
+            <td>Laurion silver → coins (“owls”) → navy</td>
+            <td>Elba iron + Spanish silver → legions’ gear and pay (denarius)</td></tr>
+          <tr><td class="code">Food strategy</td>
+            <td>Export oil &amp; wine, <em>import</em> grain by sea (Black Sea, Egypt, Sicily)</td>
+            <td>Farm the ash plains, then <em>conquer</em> more breadbaskets (Sicily, Egypt, Africa)</td></tr>
+          <tr><td class="code">Where geology pushed them</td>
+            <td>To the <strong>sea</strong>: sailors, traders, colonists — and many separate <strong>city-states</strong></td>
+            <td>To the <strong>land</strong>: farmers, engineers, road-builders — one expanding <strong>republic → empire</strong></td></tr>
+          <tr><td class="code">The same story twice</td>
+            <td colspan="2">Both grew powerful by turning <strong>geologic luck</strong> into <strong>technology</strong> (triremes, concrete), and both learned that resources <strong>run out or run short</strong> — mines thinned, forests fell, and grain had to come from ever farther away.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Careful with “geographic destiny”: plenty of mountainous coastal lands never built an Athens. Resources open doors; <strong>choices walk through them</strong> — that’s the question your history unit takes up next. (Political systems: <span class="chip std">6-9.WH.4.2</span>)</p>
+  </section>
+
+  <!-- ==================== DISCUSSION ==================== -->
+  <section class="section" id="discuss">
+    <div class="section-title"><h2>Think like a historian</h2><span class="kicker">discussion &amp; “what if?”</span></div>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>💬 Discussion starters</h3>
+        <ul>
+          <li>Athens spent its silver windfall on <em>ships for everyone</em> instead of payouts to citizens. Who benefited? Who did the rowing — and did they gain power by being needed? </li>
+          <li>Laurion’s mines ran on the labor of thousands of enslaved people. How should that change how we tell the “silver saved Greece” story?</li>
+          <li>Rome gave away free Egyptian grain to its citizens (“bread and circuses”). Generosity, politics, or dependence — or all three?</li>
+          <li>Which mattered more to Rome: <em>having</em> resources (ash soil) or <em>taking</em> them (Spain’s mines, Egypt’s grain)? Defend with evidence. <span class="chip std">6-9.WH.2.7</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🔮 What if? (counterfactuals)</h3>
+        <ul>
+          <li>No silver at Laurion → no big navy in 480 BCE. Does Persia win at Salamis? What might “Western history” even mean then?</li>
+          <li>No pozzolana ash → no Roman concrete. Which famous buildings vanish? Can Rome still hold a million people?</li>
+          <li>Give Greece the volcanic plains and Rome the mountains-and-harbors. Do the sailors and the farmers swap places?</li>
+          <li>The Gibraltar strait pinches shut again (it nearly did, 6 million years ago!). What happens to every coastal city on our map?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HAND-OFF ==================== -->
+  <section class="section" id="handoff">
+    <div class="section-title"><h2>The hand-off to your history unit</h2><span class="kicker">day 10 → week 3</span></div>
+    <div class="callout">
+      <span class="label">What science answered</span>
+      <p><strong>“What did they have, and why was it there?”</strong> Marble, silver, clay, ash soil, timber, salt, harbors — each traced back to plate tectonics, the rock cycle, weathering, and volcanoes. <span class="chip std">MS-ESS-3.1</span> <span class="chip std">MS-ESS-2.1</span></p>
+    </div>
+    <div class="callout rome">
+      <span class="label">What history asks next</span>
+      <p style="margin-bottom:0">
+        <strong>“What did they build with it — and who got to decide?”</strong> Coming up in your ancient civilizations study:
+        government &amp; citizenship — why democracy in Athens, a republic in Rome <span class="chip std">6-9.WH.4.2</span> ·
+        the characteristics of those civilizations — art, religion, social classes, daily life <span class="chip std">6-9.WH.1.4</span> <span class="chip std">6-9.WH.1.8</span> ·
+        technology and its spread along trade routes <span class="chip std">6-9.WH.1.6</span> <span class="chip std">6-9.WH.2.5</span> ·
+        and how resources kept starting wars <span class="chip std">6-9.WH.2.7</span>.
+        Keep the students’ Resource Detective posters on the wall — they’re the evidence base for all of it.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container cols">
+    <div><strong>Stone, Soil &amp; Silver</strong> · Two Empires</div>
+    <div>Where each resource sits: <a href="map.html">Resource Map</a> · How each formed: <a href="geology.html">Geology Lab</a></div>
+    <div>Ready to review? <a href="quiz.html">Resource Rush!</a></div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+const CHAINS = [
+  {
+    id: "silver", civ: "greek", title: "🏺 Chain 1 · Silver → Salamis",
+    steps: [
+      ["Geology", "🌍", "Plate collision cracks the rock of Attica; hot fluids cool into silver-lead veins at Laurion."],
+      ["Resource", "⛏️", "483 BCE: miners hit a huge new vein. Athens is suddenly rich."],
+      ["Choice", "🗳️", "Themistocles persuades the assembly: don’t split the money — build ~200 warships."],
+      ["Power", "⚔️", "480 BCE: the new navy shatters Persia’s fleet in the narrow strait at Salamis."],
+      ["Legacy", "🏛️", "Athens leads a naval alliance, funds its golden age — theater, philosophy, the Parthenon."]
+    ]
+  },
+  {
+    id: "marble", civ: "greek", title: "🏺 Chain 2 · Seashells → Parthenon",
+    steps: [
+      ["Geology", "🐚", "Tethys sea-life piles into limestone; the collision bakes and squeezes it into marble at Mt. Pentelicus."],
+      ["Resource", "🏛️", "A mountain of fine white building stone sits 16 km from Athens — plus iron-rich clay in the valley."],
+      ["Technology", "🔨", "Quarrymen, sledges, and master carvers move ~100,000 tons; potters fire the clay into painted vases."],
+      ["Power", "✨", "The Parthenon (447–432 BCE) announces Athens’ wealth; pottery exports carry its culture across the sea."],
+      ["Legacy", "🌍", "2,400 years later, we still copy Greek columns and read Greek life from painted pots."]
+    ]
+  },
+  {
+    id: "seaways", civ: "greek", title: "🏺 Chain 3 · Mountains → Sailors &amp; City-States",
+    steps: [
+      ["Geology", "⛰️", "The collision leaves Greece ~80% mountains with a crinkled, harbor-rich coastline and thin soil."],
+      ["Consequence", "🫒", "Wheat struggles; olives and grapes thrive. Communities grow up separated by ridges — each in its own pocket."],
+      ["Choice", "⛵", "Greeks turn seaward: trade oil, wine, and pottery for grain; plant colonies from Spain to the Black Sea."],
+      ["Power", "🏙️", "Dozens of fiercely independent city-states (poleis) — Athens, Sparta, Corinth — each running its own show."],
+      ["Legacy", "🗳️", "Small, tight-knit cities become laboratories for new ideas about ruling — including democracy. (Your history unit starts here!)"]
+    ]
+  },
+  {
+    id: "soil", civ: "roman", title: "🦅 Chain 4 · Volcanic Ash → Legions",
+    steps: [
+      ["Geology", "🌋", "Subduction volcanoes (Vesuvius &amp; friends) dust Campania and Latium with mineral-rich ash for ages."],
+      ["Resource", "🌾", "Deep, fertile, water-holding soil — the best farmland in Italy, re-fertilized by eruptions."],
+      ["Consequence", "👨‍🌾", "Reliable surpluses feed big families; Italy’s population swells far beyond its neighbors’."],
+      ["Power", "🛡️", "Manpower becomes Rome’s superweapon: it can lose battles and still refill its legions."],
+      ["Legacy", "🗺️", "Rome grinds down every rival (even Hannibal) and unifies Italy — then looks outward."]
+    ]
+  },
+  {
+    id: "concrete", civ: "roman", title: "🦅 Chain 5 · Magic Ash → the Pantheon",
+    steps: [
+      ["Geology", "💨", "The Campi Flegrei blankets the Bay of Naples with silica-rich ash — pozzolana."],
+      ["Discovery", "🧪", "Mix ash + lime + water: it reacts into artificial stone — and hardens even underwater."],
+      ["Technology", "🏗️", "Concrete lets Romans pour harbors in the sea, arch aqueducts over valleys, and cast the Pantheon’s dome."],
+      ["Power", "🏙️", "Water, ports, and mega-buildings support city life for a million people — and awe every visitor."],
+      ["Legacy", "🔬", "Modern engineers still study why Roman sea-concrete outlasts ours by centuries."]
+    ]
+  },
+  {
+    id: "metals", civ: "roman", title: "🦅 Chain 6 · Iron &amp; Silver → the Resource Loop",
+    steps: [
+      ["Geology", "🌍", "Ancient seafloor vents (Rio Tinto) and magma-heated fluids (Elba) leave Spain and Tuscany loaded with metal."],
+      ["Resource", "⛏️", "Iron for tools and weapons; silver for the denarius — the coin that pays soldiers."],
+      ["Power", "⚔️", "Equipped, paid, professional legions win wars — including the Punic Wars fought partly OVER Spain’s mines."],
+      ["Feedback", "🔁", "Every conquest captures more mines, grain, and taxes… which fund the next conquest."],
+      ["Legacy", "🏛️", "The loop builds a Mediterranean-wide empire — and quietly builds its weakness: Rome must keep feeding the loop."]
+    ]
+  }
+];
+
+const picker = document.getElementById("chain-picker");
+const stepsBox = document.getElementById("chain-steps");
+const titleBox = document.getElementById("chain-title");
+let current = null, revealed = 0;
+
+CHAINS.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.className = "filter-chip";
+  b.innerHTML = c.title.replace(" · ", "<br>");
+  b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => loadChain(i));
+  picker.appendChild(b);
+});
+
+function loadChain(i) {
+  current = CHAINS[i]; revealed = 1;
+  picker.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", j === i ? "true" : "false"));
+  titleBox.innerHTML = "<h3>" + current.title + "</h3>";
+  render();
+}
+function render() {
+  stepsBox.innerHTML = "";
+  current.steps.forEach((s, i) => {
+    if (i > 0) {
+      const a = document.createElement("div");
+      a.className = "chain-arrow";
+      a.textContent = "➜";
+      stepsBox.appendChild(a);
+    }
+    const d = document.createElement("div");
+    d.className = "chain-step" + (i < revealed ? " revealed" : "") + (current.civ === "roman" ? " rome-chain" : "");
+    d.innerHTML = "<span class='stage-label'>" + s[0] + "</span><div class='emoji'>" + s[1] + "</div><p>" + s[2] + "</p>";
+    stepsBox.appendChild(d);
+  });
+  document.getElementById("reveal-next").disabled = !current || revealed >= current.steps.length;
+}
+document.getElementById("reveal-next").addEventListener("click", () => { if (current && revealed < current.steps.length) { revealed++; render(); } });
+document.getElementById("reveal-all").addEventListener("click", () => { if (current) { revealed = current.steps.length; render(); } });
+document.getElementById("chain-reset").addEventListener("click", () => { if (current) { revealed = 1; render(); } });
+
+loadChain(0);
+</script>
+</body>
+</html>

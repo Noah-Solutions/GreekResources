@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resource Rush! — Stone, Soil &amp; Silver</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html">Stone, Soil <span class="amp">&amp;</span> Silver</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="unit-plan.html">Unit Plan</a>
+      <a href="map.html">Resource Map</a>
+      <a href="geology.html">Geology Lab</a>
+      <a href="empires.html">Two Empires</a>
+      <a href="quiz.html">Review Game</a>
+      <a href="activities.html">Printables</a>
+      <a href="standards.html">Standards</a>
+    </nav>
+  </div>
+  <div class="meander" aria-hidden="true"></div>
+</header>
+
+<main class="container">
+
+  <div class="page-title">
+    <h1>🎯 Resource Rush!</h1>
+    <p class="lede">A whole-class review game. Split into teams, pick tiles, and answer before the reveal. <strong>Teacher controls everything with clicks</strong> — award points to the team that earns them. (Refreshing the page starts a new game.)</p>
+  </div>
+
+  <div class="teams" id="teams"></div>
+  <div class="btn-row no-print">
+    <button class="btn small" id="add-team">+ Add team</button>
+    <button class="btn small" id="new-game">🔄 New game (reset board &amp; scores)</button>
+  </div>
+
+  <div class="quiz-board" id="board" role="grid" aria-label="Question board"></div>
+
+  <div class="callout gold">
+    <span class="label">House rules that work</span>
+    <p style="margin-bottom:0">Rotate which team picks the tile. Everyone writes an answer on whiteboards before the reveal — then the picking team answers aloud first. Wrong answer? One steal attempt for half points (use the −/+ buttons). The 500s are “explain it” questions: award full points only for the <em>why</em>.</p>
+  </div>
+
+</main>
+
+<div class="modal-backdrop" id="modal-bg">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="q-cat">
+    <button class="close-x" id="modal-close" aria-label="Close">✕</button>
+    <div class="q-value" id="q-cat"></div>
+    <div class="q-text" id="q-text"></div>
+    <button class="btn primary" id="show-answer">Show answer</button>
+    <div class="q-answer hidden" id="q-answer"></div>
+    <div class="award-row hidden" id="award-row"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container cols">
+    <div><strong>Stone, Soil &amp; Silver</strong> · Resource Rush!</div>
+    <div>Best used on Day 10 — see the <a href="unit-plan.html#day10">lesson plan</a>.</div>
+    <div>Want harder questions? Ask teams to add the “because…” to any answer.</div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+const CATEGORIES = ["Rocks & the Cycle", "Plates & Volcanoes", "Greek Treasures", "Roman Riches"];
+const QUESTIONS = [
+  [ // Rocks & the Cycle
+    ["Name the three rock families.", "Igneous, sedimentary, and metamorphic."],
+    ["Marble begins as which layered, seashell-made rock?", "Limestone."],
+    ["What TWO ingredients turn limestone into marble?", "Heat + pressure (deep underground)."],
+    ["Rome’s favorite soft building stone, made of packed volcanic ash?", "Tuff."],
+    ["The rock cycle runs on two energy sources. Name BOTH.", "The Sun (drives weathering & erosion above) and Earth’s hot interior (drives melting & squeezing below)."]
+  ],
+  [ // Plates & Volcanoes
+    ["About how fast do Earth’s plates move?", "About as fast as your fingernails grow — a few centimeters per year."],
+    ["What is it called when a heavy ocean plate dives under another plate?", "Subduction."],
+    ["Which TWO plates are colliding to squeeze the Mediterranean?", "The African plate and the Eurasian plate."],
+    ["The Mediterranean is the shrinking leftover of which ancient ocean?", "The Tethys Ocean."],
+    ["Explain WHY volcanoes form above a sinking plate.", "The sinking slab releases water into hot rock above, making it melt — that magma rises and erupts as a line of volcanoes (an arc)."]
+  ],
+  [ // Greek Treasures
+    ["The Parthenon is built from ~100,000 tons of which stone?", "Marble (from Mount Pentelicus)."],
+    ["Which metal from Laurion paid for Athens’ navy?", "Silver."],
+    ["Greece’s thin rocky soil was bad for wheat but perfect for which two famous crops?", "Olives and grapes."],
+    ["Which island gave copper its name?", "Cyprus (Latin aes Cyprium → ‘copper’)."],
+    ["Fill in the missing middle: Laurion silver → ??? → victory at Salamis.", "Athens used the silver to build ~200 warships (triremes) — the navy that beat Persia’s fleet in 480 BCE."]
+  ],
+  [ // Roman Riches
+    ["Which volcano buried Pompeii in 79 CE?", "Vesuvius."],
+    ["Name the volcanic ash that made Roman concrete possible.", "Pozzolana (from Pozzuoli / the Campi Flegrei)."],
+    ["Why was farmland near Vesuvius so fertile?", "Volcanic ash acts like natural fertilizer — full of minerals plants need — and the soil holds water well."],
+    ["Name TWO places Rome shipped its grain from.", "Sicily, Egypt (the Nile), or North Africa — any two."],
+    ["What could Roman concrete do that plain mortar couldn’t — and name one building it made possible.", "It hardened even underwater and could be poured into huge shapes — enabling harbors, aqueducts, the Colosseum, and the Pantheon’s dome."]
+  ]
+];
+
+const board = document.getElementById("board");
+const teamsBox = document.getElementById("teams");
+let teams = [];
+
+function addTeam(name) {
+  const idx = teams.length;
+  teams.push({ name: name || ("Team " + (idx + 1)), score: 0 });
+  const d = document.createElement("div");
+  d.className = "team";
+  d.innerHTML = `<input value="${teams[idx].name}" aria-label="Team name">
+    <div class="score" id="score-${idx}">0</div>
+    <div class="adj">
+      <button class="btn small" data-t="${idx}" data-d="-100">−100</button>
+      <button class="btn small" data-t="${idx}" data-d="100">+100</button>
+    </div>`;
+  d.querySelector("input").addEventListener("input", e => teams[idx].name = e.target.value || ("Team " + (idx + 1)));
+  d.querySelectorAll("button").forEach(b => b.addEventListener("click", () => bump(idx, +b.dataset.d)));
+  teamsBox.appendChild(d);
+}
+function bump(i, d) { teams[i].score += d; document.getElementById("score-" + i).textContent = teams[i].score; }
+
+function buildBoard() {
+  board.innerHTML = "";
+  CATEGORIES.forEach(c => {
+    const h = document.createElement("div");
+    h.className = "quiz-cat";
+    h.textContent = c;
+    board.appendChild(h);
+  });
+  for (let row = 0; row < 5; row++) {
+    for (let col = 0; col < 4; col++) {
+      const b = document.createElement("button");
+      b.className = "quiz-tile";
+      b.textContent = (row + 1) * 100;
+      b.dataset.col = col; b.dataset.row = row;
+      b.addEventListener("click", () => openQ(b));
+      board.appendChild(b);
+    }
+  }
+}
+
+const bg = document.getElementById("modal-bg");
+let activeTile = null, activeValue = 0;
+
+function openQ(tile) {
+  if (tile.classList.contains("used")) return;
+  activeTile = tile;
+  const col = +tile.dataset.col, row = +tile.dataset.row;
+  activeValue = (row + 1) * 100;
+  document.getElementById("q-cat").textContent = CATEGORIES[col] + " · " + activeValue + " points";
+  document.getElementById("q-text").textContent = QUESTIONS[col][row][0];
+  const ans = document.getElementById("q-answer");
+  ans.innerHTML = "✅ " + QUESTIONS[col][row][1];
+  ans.classList.add("hidden");
+  document.getElementById("show-answer").classList.remove("hidden");
+  const row2 = document.getElementById("award-row");
+  row2.classList.add("hidden");
+  row2.innerHTML = "";
+  teams.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.className = "btn small primary";
+    b.textContent = "🏆 " + (t.name || "Team " + (i + 1)) + " +" + activeValue;
+    b.addEventListener("click", () => { bump(i, activeValue); closeQ(true); });
+    row2.appendChild(b);
+  });
+  const none = document.createElement("button");
+  none.className = "btn small";
+  none.textContent = "No one — close";
+  none.addEventListener("click", () => closeQ(true));
+  row2.appendChild(none);
+  bg.classList.add("open");
+}
+document.getElementById("show-answer").addEventListener("click", () => {
+  document.getElementById("q-answer").classList.remove("hidden");
+  document.getElementById("award-row").classList.remove("hidden");
+  document.getElementById("show-answer").classList.add("hidden");
+});
+function closeQ(markUsed) {
+  bg.classList.remove("open");
+  if (markUsed && activeTile) { activeTile.classList.add("used"); activeTile.textContent = "✔"; }
+  activeTile = null;
+}
+document.getElementById("modal-close").addEventListener("click", () => closeQ(false));
+bg.addEventListener("click", e => { if (e.target === bg) closeQ(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeQ(false); });
+
+document.getElementById("add-team").addEventListener("click", () => { if (teams.length < 6) addTeam(); });
+document.getElementById("new-game").addEventListener("click", () => {
+  teams.forEach((t, i) => { t.score = 0; document.getElementById("score-" + i).textContent = 0; });
+  buildBoard();
+});
+
+addTeam(); addTeam();
+buildBoard();
+</script>
+</body>
+</html>
