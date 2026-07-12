@@ -13,6 +13,7 @@
   <div class="bar">
     <a class="brand" href="index.html">Stone, Soil <span class="amp">&amp;</span> Silver</a>
     <nav class="site-nav" aria-label="Main">
+      <a href="lesson.html">🎬 Lesson</a>
       <a href="map.html">🗺️ Map</a>
       <a href="geology.html">🌋 Geology</a>
       <a href="empires.html">🏛️ Empires</a>
@@ -59,6 +60,11 @@
 
   <div class="map-layout">
     <div>
+      <div class="btn-row no-print" role="group" aria-label="Zoom" style="margin:0 0 8px">
+        <button class="filter-chip" data-zoom="world" aria-pressed="true">🌍 Whole sea</button>
+        <button class="filter-chip" data-zoom="italy" aria-pressed="false">🔍 Italy up close</button>
+        <button class="filter-chip" data-zoom="aegean" aria-pressed="false">🔍 Aegean up close</button>
+      </div>
       <div class="map-frame">
         <svg id="medmap" viewBox="0 0 1000 448" role="img" aria-label="Map of the Mediterranean with clickable resource sites">
           <rect x="0" y="0" width="1000" height="448" fill="#c9dfeb"></rect>
@@ -113,7 +119,7 @@ function el(tag, attrs, parent) {
 
 /* ---------- land ---------- */
 const landLayer = document.getElementById("land-layer");
-el("path", { d: MED.LAND, fill: "#ece3cc", stroke: "#b3a685", "stroke-width": 1, "fill-rule": "evenodd", "stroke-linejoin": "round" }, landLayer);
+el("path", { d: MED.LAND, fill: "#ece3cc", stroke: "#b3a685", "stroke-width": 1, "fill-rule": "evenodd", "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" }, landLayer);
 
 /* ---------- decorations: open straits, Nile, labels ---------- */
 const deco = document.getElementById("deco-layer");
@@ -190,7 +196,7 @@ const SITES = [
     earth: "Colliding plates cracked the rock. Hot, mineral-rich water rose through the cracks and cooled into veins of silver.",
     people: "The big strike of 483 BCE paid for Athens’ navy — the fleet that beat Persia at Salamis.",
     fun: "Athens’ silver coins were stamped with an owl. They turn up all over the Mediterranean." },
-  { id: "pentelicus", short: "Pentelic marble", name: "Mount Pentelicus Marble", region: "Attica, Greece", civ: "greek", cat: "stone", lon: 23.88, lat: 38.08, dx: 4, dy: -12,
+  { id: "pentelicus", short: "Pentelic marble", name: "Mount Pentelicus Marble", region: "Attica, Greece", civ: "greek", cat: "stone", lon: 23.88, lat: 38.08, dx: 4, dy: -12, labelUp: true,
     what: "The shining white stone of the Parthenon.",
     earth: "Ancient seafloor limestone was buried, baked, and squeezed into marble when the plates collided.",
     people: "Athens hauled ~100,000 tons of it to build the Parthenon.",
@@ -235,17 +241,17 @@ const SITES = [
     earth: "Collision-built mountains catch the sea’s rain — a green ribbon in a dry land.",
     people: "Phoenician traders built their famous ships from it and sold it to kings.",
     fun: "A cedar is on Lebanon’s flag today." },
-  { id: "campania", short: "Campania farms", name: "Campania — Vesuvius Farmland", region: "Bay of Naples, Italy", civ: "roman", cat: "food", lon: 14.47, lat: 40.9, dx: 17, dy: -6,
+  { id: "campania", short: "Campania farms", name: "Campania — Vesuvius Farmland", region: "Bay of Naples, Italy", civ: "roman", cat: "food", lon: 14.47, lat: 40.9, dx: 17, dy: -6, labelUp: true,
     what: "The richest farmland in Italy — right under Vesuvius.",
     earth: "Volcanic ash is natural fertilizer. Every eruption re-feeds the soil with minerals.",
     people: "Big harvests fed big families — and filled Rome’s legions.",
     fun: "Romans called it Campania Felix: ‘the happy land.’" },
-  { id: "pozzuoli", short: "Pozzolana ash", name: "Pozzuoli — the Magic Ash", region: "Campi Flegrei, Italy", civ: "roman", cat: "stone", lon: 14.12, lat: 40.83, dx: -15, dy: -3,
+  { id: "pozzuoli", short: "Pozzolana ash", name: "Pozzuoli — the Magic Ash", region: "Campi Flegrei, Italy", civ: "roman", cat: "stone", lon: 14.12, lat: 40.83, dx: -15, dy: -3, labelUp: true,
     what: "Pozzolana — the volcanic ash that makes super-concrete.",
     earth: "The ‘burning fields’ volcano blanketed this coast with special silica-rich ash.",
     people: "Ash + lime + water = concrete that hardens even underwater: harbors, aqueducts, the Pantheon.",
     fun: "Roman sea-concrete gets STRONGER with age. Ours cracks in decades." },
-  { id: "rome-stone", short: "Rome stone", name: "Rome’s Stone: Tuff & Travertine", region: "Rome, Italy", civ: "roman", cat: "stone", lon: 12.5, lat: 41.9, dx: 5, dy: -8,
+  { id: "rome-stone", short: "Rome stone", name: "Rome’s Stone: Tuff & Travertine", region: "Rome, Italy", civ: "roman", cat: "stone", lon: 12.5, lat: 41.9, dx: 5, dy: -8, labelUp: true,
     what: "Tuff and travertine — the stones Rome is built from.",
     earth: "Tuff is packed volcanic ash, easy to cut. Travertine is rock dropped, layer by layer, by mineral springs.",
     people: "Rome’s seven hills are tuff; the Colosseum’s great ring is travertine.",
@@ -316,27 +322,87 @@ let tour = null, tourIdx = 0;
 SITES.forEach(site => {
   const c = CATS[site.cat];
   const [px, py] = P(site.lon, site.lat);
-  const x = px + (site.dx || 0), y = py + (site.dy || 0);
-  site._x = x; site._y = y;
+  site._rx = px; site._ry = py;                          // true position (used when zoomed in)
+  site._ox = px + (site.dx || 0); site._oy = py + (site.dy || 0); // nudged position (overview only)
   const g = el("g", { class: "marker", tabindex: "0", role: "button" }, markerLayer);
   g.dataset.id = site.id;
   g.setAttribute("aria-label", site.name + " — " + c.label);
+  g.style.transform = `translate(${site._ox}px, ${site._oy}px)`;
   if (site.volcano) {
-    el("circle", { class: "halo", cx: x, cy: y, r: 16 }, g);
-    el("path", { d: `M ${x} ${y - 12} L ${x + 12} ${y + 9} L ${x - 12} ${y + 9} Z`, fill: "#fff", stroke: c.color, "stroke-width": 3.5 }, g);
-    const icon = el("text", { class: "icon", x, y: y + 6.5, "font-size": "11" }, g);
+    el("circle", { class: "halo", cx: 0, cy: 0, r: 16 }, g);
+    el("path", { d: "M 0 -12 L 12 9 L -12 9 Z", fill: "#fff", stroke: c.color, "stroke-width": 3.5 }, g);
+    const icon = el("text", { class: "icon", x: 0, y: 6.5, "font-size": "11" }, g);
     icon.textContent = "🌋";
   } else {
-    el("circle", { class: "halo", cx: x, cy: y, r: 17 }, g);
-    el("circle", { class: "ring", cx: x, cy: y, r: 12, stroke: c.color }, g);
-    const icon = el("text", { class: "icon", x, y: y + 5, "font-size": "13.5" }, g);
+    el("circle", { class: "halo", cx: 0, cy: 0, r: 17 }, g);
+    el("circle", { class: "ring", cx: 0, cy: 0, r: 12, stroke: c.color }, g);
+    const icon = el("text", { class: "icon", x: 0, y: 5, "font-size": "13.5" }, g);
     icon.textContent = c.icon;
   }
-  const label = el("text", { class: "mlabel", x, y: y + 26 }, g);
+  const label = el("text", { class: "mlabel", x: 0, y: site.labelUp ? -20 : 26 }, g);
   label.textContent = site.short;
   g.addEventListener("click", () => select(site.id, true));
   g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(site.id, true); } });
 });
+
+/* ---------- inset zoom (Italy / Aegean) ---------- */
+const REGIONS = {
+  world:  { box: [0, 0, 1000, 448] },
+  italy:  { box: [358, 62, 199, 213], label: "🔍 Italy up close" },
+  aegean: { box: [575, 143, 199, 175], label: "🔍 Aegean up close" }
+};
+Object.values(REGIONS).forEach(r => { r.k = Math.max(r.box[2] / 1000, r.box[3] / 448); });
+let zoom = "world";
+const svgEl = document.getElementById("medmap");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// clickable dashed rectangles on the overview map (inserted below the markers)
+const zoomRects = el("g", { id: "zoomrects" });
+markerLayer.parentNode.insertBefore(zoomRects, markerLayer);
+["italy", "aegean"].forEach(id => {
+  const [x, y, w, h] = REGIONS[id].box;
+  const g = el("g", { class: "zoom-rect", tabindex: "0", role: "button", "aria-label": "Zoom to " + id }, zoomRects);
+  el("rect", { x, y, width: w, height: h, rx: 10 }, g);
+  const t = el("text", { x: x + w / 2, y: y - 7 }, g);
+  t.textContent = REGIONS[id].label;
+  g.addEventListener("click", () => setZoom(id));
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setZoom(id); } });
+});
+
+let vbAnim = null;
+function animateViewBox(target) {
+  cancelAnimationFrame(vbAnim);
+  const from = svgEl.getAttribute("viewBox").split(" ").map(Number);
+  if (reduceMotion) { svgEl.setAttribute("viewBox", target.join(" ")); return; }
+  const t0 = performance.now(), DUR = 450;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function tick(now) {
+    const t = Math.min(1, (now - t0) / DUR), e = ease(t);
+    svgEl.setAttribute("viewBox", from.map((v, i) => (v + (target[i] - v) * e).toFixed(1)).join(" "));
+    if (t < 1) vbAnim = requestAnimationFrame(tick);
+  }
+  vbAnim = requestAnimationFrame(tick);
+}
+
+function setZoom(id) {
+  zoom = id;
+  const r = REGIONS[id];
+  animateViewBox(r.box);
+  svgEl.classList.toggle("zoomed", id !== "world");
+  SITES.forEach(s => {
+    const m = markerLayer.querySelector(`[data-id="${s.id}"]`);
+    // de-crowding offsets shrink with the markers, so they stay screen-constant
+    const x = s._rx + (s.dx || 0) * r.k, y = s._ry + (s.dy || 0) * r.k;
+    m.style.transform = `translate(${x}px, ${y}px) scale(${r.k})`;
+  });
+  document.querySelectorAll("[data-zoom]").forEach(b => b.setAttribute("aria-pressed", b.dataset.zoom === id));
+}
+document.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => setZoom(b.dataset.zoom)));
+
+function inRegion(s, id) {
+  const [x, y, w, h] = REGIONS[id].box;
+  return s._rx >= x - 8 && s._rx <= x + w + 8 && s._ry >= y - 8 && s._ry <= y + h + 8;
+}
 
 function applyFilters() {
   document.querySelectorAll(".marker").forEach(m => {
@@ -358,6 +424,7 @@ function select(id, manual) {
   selectedId = id;
   const s = SITES.find(x => x.id === id);
   const c = CATS[s.cat];
+  if (zoom !== "world" && !inRegion(s, zoom)) setZoom("world"); // jump back out if the stop is off-screen
   document.querySelectorAll(".marker").forEach(m => m.classList.toggle("selected", m.dataset.id === id));
 
   let tourBar = "";
@@ -404,12 +471,13 @@ function endTour() { tour = null; if (selectedId) select(selectedId, false); }
 document.getElementById("tour-greek").addEventListener("click", () => startTour("greek"));
 document.getElementById("tour-roman").addEventListener("click", () => startTour("roman"));
 
-/* deep links: map.html?site=laurion&overlay=1 */
+/* deep links: map.html?site=laurion&overlay=1&zoom=aegean */
 const q = new URLSearchParams(location.search);
 if (q.get("overlay") === "1") {
   document.getElementById("overlay-toggle").checked = true;
   document.getElementById("overlay").classList.remove("hidden");
 }
+if (REGIONS[q.get("zoom")]) setZoom(q.get("zoom"));
 if (q.get("site") && SITES.some(s => s.id === q.get("site"))) select(q.get("site"), false);
 </script>
 </body>

@@ -19,4 +19,17 @@
   window.addEventListener("beforeprint", function () {
     document.querySelectorAll("details").forEach(function (d) { d.open = true; });
   });
+
+  // Embed mode for lesson-player iframes: ?embed=1 strips chrome,
+  // &only=<sectionId> shows a single section.
+  var qp = new URLSearchParams(location.search);
+  if (qp.get("embed") === "1") {
+    document.body.classList.add("embed");
+    var only = qp.get("only");
+    if (only && document.getElementById(only)) {
+      document.querySelectorAll("main > *").forEach(function (el) {
+        if (el.id !== only) el.classList.add("hidden");
+      });
+    }
+  }
 })();

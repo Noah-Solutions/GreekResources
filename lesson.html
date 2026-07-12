@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson — Stone, Soil &amp; Silver</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎬</text></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="index.html">Stone, Soil <span class="amp">&amp;</span> Silver</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="lesson.html">🎬 Lesson</a>
+      <a href="map.html">🗺️ Map</a>
+      <a href="geology.html">🌋 Geology</a>
+      <a href="empires.html">🏛️ Empires</a>
+      <a href="quiz.html">🎯 Game</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <span class="nav-label">Teacher</span>
+      <a class="t-link" href="unit-plan.html">Unit Plan</a>
+      <a class="t-link" href="activities.html">Printables</a>
+      <a class="t-link" href="standards.html">Standards</a>
+    </nav>
+  </div>
+  <div class="meander" aria-hidden="true"></div>
+</header>
+
+<main class="container">
+
+  <div class="page-title" style="padding-bottom:10px">
+    <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px">
+      <h1 style="font-size:1.6rem; margin:0">🎬 Lesson 1 · The Case of the Two Empires</h1>
+      <span class="muted small">Day 1 launch · ~45 min · nothing needed but this screen</span>
+      <span class="muted small no-print" style="margin-left:auto">⌨️ ←/→ to move · F11 fullscreen · 🎓 = teacher notes</span>
+    </div>
+  </div>
+
+  <div class="lesson-stage" id="stage">
+    <div id="slides-host" style="width:100%; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center"></div>
+
+    <div class="tmove" id="tmove">
+      <button id="tmove-btn" aria-expanded="false" title="Teacher notes">🎓</button>
+      <div class="pop" id="tmove-pop"></div>
+    </div>
+
+    <div class="lesson-controls no-print">
+      <button class="btn" id="prev-slide">◀ Back</button>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:4px">
+        <div class="lesson-dots" id="dots"></div>
+        <span class="small muted" id="slide-count"></span>
+      </div>
+      <button class="btn primary" id="next-slide">Next ▶</button>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container cols">
+    <div><strong>Stone, Soil &amp; Silver</strong> · Lesson Player</div>
+    <div>Teachers: the full 10-day arc lives in the <a href="unit-plan.html">Unit Plan</a>.</div>
+    <div>Every element runs on this screen — no handouts or materials required.</div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+/* ---------- little SVG artifacts ---------- */
+const OWL_SVG = `
+<svg viewBox="0 0 120 120" role="img" aria-label="Ancient silver coin with an owl">
+  <circle cx="60" cy="60" r="55" fill="#dde1e6" stroke="#98a1ab" stroke-width="3.5"/>
+  <circle cx="60" cy="60" r="47" fill="none" stroke="#b8bfc7" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <ellipse cx="57" cy="74" rx="17" ry="20" fill="#b6bec7" stroke="#7c8791" stroke-width="2"/>
+  <circle cx="57" cy="47" r="16" fill="#c8cfd7" stroke="#7c8791" stroke-width="2"/>
+  <path d="M43 39 l8 4 M71 39 l-8 4" stroke="#7c8791" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="50" cy="46" r="6" fill="#fff" stroke="#7c8791" stroke-width="1.5"/>
+  <circle cx="64" cy="46" r="6" fill="#fff" stroke="#7c8791" stroke-width="1.5"/>
+  <circle cx="50" cy="46" r="2.4" fill="#2f2f33"/><circle cx="64" cy="46" r="2.4" fill="#2f2f33"/>
+  <path d="M57 51 l-3.5 5 h7 Z" fill="#8a6a2a"/>
+  <path d="M46 68 q-5 9 0 18 M68 68 q5 9 0 18" stroke="#7c8791" stroke-width="2" fill="none"/>
+  <path d="M30 42 q-7 9 -2 18" stroke="#5c7a1e" fill="none" stroke-width="2.2"/>
+  <circle cx="26.5" cy="48" r="2.6" fill="#5c7a1e"/><circle cx="25.5" cy="55" r="2.6" fill="#5c7a1e"/>
+  <text x="86" y="46" font-size="12" fill="#5b6570" font-weight="700" font-family="Georgia">Α</text>
+  <text x="88" y="62" font-size="12" fill="#5b6570" font-weight="700" font-family="Georgia">Θ</text>
+  <text x="87" y="78" font-size="12" fill="#5b6570" font-weight="700" font-family="Georgia">Ε</text>
+</svg>`;
+
+const DOME_SVG = `
+<svg viewBox="0 0 120 120" role="img" aria-label="The Pantheon's concrete dome">
+  <path d="M14 74 A46 46 0 0 1 106 74 Z" fill="#d9cba8" stroke="#a5905f" stroke-width="2.5"/>
+  <path d="M24 74 A36 36 0 0 1 96 74" fill="none" stroke="#c4b287" stroke-width="1.6"/>
+  <path d="M34 74 A26 26 0 0 1 86 74" fill="none" stroke="#c4b287" stroke-width="1.6"/>
+  <circle cx="60" cy="34" r="5.5" fill="#fff9ea" stroke="#a5905f" stroke-width="2"/>
+  <path d="M60 27 v-14 M50 30 l-8 -10 M70 30 l8 -10" stroke="#e2b93b" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="16" y="74" width="88" height="7" fill="#e8dfc8" stroke="#a5905f" stroke-width="1.5"/>
+  <g fill="#efe7d2" stroke="#a5905f" stroke-width="1.5">
+    <rect x="24" y="81" width="7" height="24"/><rect x="41" y="81" width="7" height="24"/>
+    <rect x="58" y="81" width="7" height="24"/><rect x="75" y="81" width="7" height="24"/>
+    <rect x="90" y="81" width="7" height="24"/>
+  </g>
+  <rect x="14" y="105" width="92" height="6" fill="#d9cba8" stroke="#a5905f" stroke-width="1.5"/>
+</svg>`;
+
+/* ---------- the lesson ---------- */
+const SLIDES = [
+  { type: "title", kicker: "LESSON 1 · EARTH SCIENCE", title: "🕵️ The Case of the Two Empires",
+    line: "Two small nations. One giant mystery. Grab your detective hats.",
+    move: "Frame the unit: for two weeks we’re detectives. Week 1 we work as geologists; Week 2 as historians." },
+
+  { type: "ask", kicker: "VOTE WITH YOUR HANDS", q: "Which makes a nation POWERFUL?",
+    opts: [["⚔️", "A huge army"], ["💰", "Buried treasure"], ["🌋", "A volcano next door"], ["⛰️", "Mountains everywhere"]],
+    correct: null, why: "Trick question — by Day 10 you’ll argue for ALL FOUR. 😏",
+    move: "Hands up per option; take two or three “because…” answers. Don’t settle it — park it." },
+
+  { type: "flip", kicker: "EXHIBIT A & EXHIBIT B", q: "Two clues, ~2,000 years old. What did the EARTH give them?",
+    cards: [
+      { art: OWL_SVG, front: "Clue #1 — tap to flip", back: "Athens’ silver coin. A mountain full of silver paid for their navy. ⛏️" },
+      { art: DOME_SVG, front: "Clue #2 — tap to flip", back: "Rome’s concrete dome — 2,000 years old, zero cracks. The secret? Volcano ash. 🌋" }
+    ],
+    move: "Flip one at a time. After each: “what would you need FROM THE GROUND to make this?”" },
+
+  { type: "tps", kicker: "THINK · PAIR · SHARE", q: "Name 3 things a civilization needs from the ground.", seconds: 60,
+    move: "30 seconds silent think, then pairs. Collect answers on the board and keep the list up all unit." },
+
+  { type: "embed", kicker: "THE SCENE OF THE MYSTERY", line: "👀 What do you NOTICE? What do you WONDER?",
+    src: "map.html?embed=1",
+    move: "Click the markers students point at. Push for location language: what is NEAR what? Try the 🔍 Italy / Aegean zoom buttons on the clusters." },
+
+  { type: "ask", kicker: "FIRST CLUE", q: "Why are the ⛏️ metals bunched together — not sprinkled?",
+    opts: [["🎲", "Random luck"], ["🧲", "Metals attract each other"], ["🌍", "Something underground put them there"], ["🚚", "People moved them there"]],
+    correct: 2, why: "Something underground DID put them there. That something is today’s story. 🌍",
+    move: "Vote before revealing. Any reasonable defense of C earns big praise — that’s a scientific claim." },
+
+  { type: "embed", kicker: "SECOND CLUE", line: "🌋 The volcanoes make a LINE. Lines are clues…",
+    src: "map.html?embed=1&overlay=1",
+    move: "Trace the dashed line with your hand on the screen. Ask: what could make volcanoes stand in line?" },
+
+  { type: "embed", kicker: "THE STORY OF THE CRIME SCENE", line: "🎬 250 million years in 5 steps. Predict before every Next!",
+    src: "geology.html?embed=1&only=collision",
+    move: "Run steps 1–3 today (ocean → squeeze → collision). Steps 4–5 come back on Days 3–5. Thumbs-vote each prediction first." },
+
+  { type: "ask", kicker: "QUICK CHECK", q: "Marble started life as…",
+    opts: [["🐚", "Seashell layers"], ["🔥", "Cooled lava"], ["🧊", "Frozen mud"], ["✨", "Magic"]],
+    correct: 0, why: "Shells → limestone → squeezed into marble. The Parthenon is baked seafloor! 🐚",
+    move: "If the room splits, replay collision step 3 and vote again — changing your mind on evidence IS science." },
+
+  { type: "embed", kicker: "BE THE PROSPECTOR", line: "⛏️ Silver Hunter: 8 drills each. Find the vein.",
+    src: "geology.html?embed=1&only=veinhunter",
+    move: "Split the class in two; teams alternate calling squares. Debrief: what was the winning STRATEGY? (Traces mean the crack is close — follow the line.)" },
+
+  { type: "embed", kicker: "ONE LAST WOW", line: "⏳ How long ago was all this? Click “Parthenon rises”…",
+    src: "geology.html?embed=1&only=deeptime",
+    move: "Click a 🌍 geology event first (Marble forms), then 🏛️ Parthenon. Let the one-millimeter moment breathe." },
+
+  { type: "ask", kicker: "EXIT VOTE", q: "So… WHO buried the treasure?",
+    opts: [["🏴‍☠️", "Pirates, obviously"], ["🏛️", "The Greeks and Romans"], ["🌍", "Earth itself — millions of years early"], ["👽", "Aliens"]],
+    correct: 2, why: "Earth set the table millions of years before anyone sat down to eat.",
+    move: "This is the exit ticket: after the reveal, thumbs up / sideways / down on “I can explain why metals clump.”" },
+
+  { type: "close", title: "Case opened. 🔍", line: "The treasure map was set before humans existed.",
+    icons: [["⛏️", "metals clump in cracks"], ["🌋", "volcanoes stand in line"], ["⏳", "deep time is DEEP"]],
+    next: "Next lesson: the slow crash that made it all.",
+    move: "Tomorrow = Day 2 in the Unit Plan: plate evidence + the collision, steps 1–2 in depth." }
+];
+
+/* ---------- player ---------- */
+const host = document.getElementById("slides-host");
+const dots = document.getElementById("dots");
+const pop = document.getElementById("tmove-pop");
+const tmove = document.getElementById("tmove");
+const built = {};
+let idx = 0;
+
+SLIDES.forEach((s, i) => {
+  const d = document.createElement("button");
+  d.setAttribute("aria-label", "Slide " + (i + 1));
+  d.addEventListener("click", () => go(i));
+  dots.appendChild(d);
+});
+
+function esc(t) { return t; } // slide copy is trusted local content
+
+function build(i) {
+  const s = SLIDES[i];
+  const w = document.createElement("div");
+  w.style.cssText = "width:100%; display:flex; flex-direction:column; align-items:center; gap:6px";
+  if (s.type === "title" || s.type === "close") {
+    w.innerHTML = `${s.kicker ? `<div class="slide-kicker">${s.kicker}</div>` : ""}
+      <h2 class="slide-title">${s.title}</h2>
+      <p class="slide-line">${s.line}</p>
+      ${s.icons ? `<div class="grid" style="grid-template-columns:repeat(3,minmax(140px,220px)); gap:14px; margin-top:16px">` +
+        s.icons.map(x => `<div class="card center" style="padding:14px"><div style="font-size:2.6rem">${x[0]}</div><strong>${x[1]}</strong></div>`).join("") + "</div>" : ""}
+      ${s.next ? `<p class="slide-line" style="margin-top:18px">➡️ <em>${s.next}</em></p>` : ""}`;
+  }
+  if (s.type === "ask") {
+    w.innerHTML = `<div class="slide-kicker">${s.kicker}</div>
+      <h2 class="slide-title" style="font-size:clamp(1.5rem,3.4vw,2.4rem)">${s.q}</h2>
+      <div class="ask-grid" role="group">${s.opts.map((o, j) =>
+        `<button class="ask-opt" data-j="${j}"><span class="opt-letter">${"ABCD"[j]}</span><span class="opt-emoji">${o[0]}</span>${o[1]}</button>`).join("")}
+      </div>
+      <div class="ask-why hidden"></div>`;
+    const gridEl = w.querySelector(".ask-grid");
+    const whyEl = w.querySelector(".ask-why");
+    gridEl.addEventListener("click", e => {
+      const b = e.target.closest(".ask-opt");
+      if (!b || gridEl.classList.contains("revealed")) return;
+      gridEl.classList.add("revealed");
+      if (s.correct === null) gridEl.classList.add("no-correct");
+      else gridEl.querySelector(`[data-j="${s.correct}"]`).classList.add("is-correct");
+      whyEl.textContent = s.why;
+      whyEl.classList.remove("hidden");
+    });
+  }
+  if (s.type === "flip") {
+    w.innerHTML = `<div class="slide-kicker">${s.kicker}</div>
+      <h2 class="slide-title" style="font-size:clamp(1.4rem,3vw,2.1rem)">${s.q}</h2>
+      <div class="flip-row">${s.cards.map(c => `
+        <button class="flip-card" aria-label="Flip card">
+          <div class="flip-inner">
+            <div class="flip-face">${c.art}<span class="flip-hint">${c.front}</span></div>
+            <div class="flip-face back">${c.back}</div>
+          </div>
+        </button>`).join("")}
+      </div>`;
+    w.querySelectorAll(".flip-card").forEach(c => c.addEventListener("click", () => c.classList.toggle("flipped")));
+  }
+  if (s.type === "tps") {
+    const R = 92, CIRC = (2 * Math.PI * R).toFixed(1);
+    w.innerHTML = `<div class="slide-kicker">${s.kicker}</div>
+      <h2 class="slide-title" style="font-size:clamp(1.5rem,3.4vw,2.4rem)">${s.q}</h2>
+      <div class="tps-ring">
+        <svg viewBox="0 0 210 210" width="210" height="210">
+          <circle cx="105" cy="105" r="${R}" fill="none" stroke="#e9e2d1" stroke-width="14"/>
+          <circle class="ring-fg" cx="105" cy="105" r="${R}" fill="none" stroke="#1e5b8a" stroke-width="14"
+                  stroke-linecap="round" stroke-dasharray="${CIRC}" stroke-dashoffset="0"/>
+        </svg>
+        <div class="count">${s.seconds}</div>
+      </div>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn primary tps-start">▶ Start ${s.seconds}s</button>
+        <button class="btn small tps-reset">↺ Reset</button>
+      </div>`;
+    const fg = w.querySelector(".ring-fg"), count = w.querySelector(".count");
+    let left = s.seconds, timer = null;
+    const paint = () => {
+      count.textContent = left > 0 ? left : "🗣️";
+      fg.style.strokeDashoffset = (CIRC * (1 - left / s.seconds)).toFixed(1);
+      fg.style.stroke = left <= 10 ? "#b1441e" : "#1e5b8a";
+    };
+    w.querySelector(".tps-start").addEventListener("click", () => {
+      clearInterval(timer);
+      timer = setInterval(() => { left = Math.max(0, left - 1); paint(); if (!left) { clearInterval(timer); count.style.fontSize = "3.6rem"; } }, 1000);
+    });
+    w.querySelector(".tps-reset").addEventListener("click", () => { clearInterval(timer); left = s.seconds; count.style.fontSize = ""; paint(); });
+    paint();
+  }
+  if (s.type === "embed") {
+    w.classList.add("lesson-embed");
+    w.innerHTML = `<div class="slide-kicker">${s.kicker}</div>
+      <p class="embed-line">${s.line}</p>
+      <iframe src="${s.src}" title="Interactive tool" loading="eager"></iframe>`;
+  }
+  return w;
+}
+
+function go(i) {
+  idx = Math.max(0, Math.min(SLIDES.length - 1, i));
+  if (!built[idx]) { built[idx] = build(idx); host.appendChild(built[idx]); }
+  Object.entries(built).forEach(([k, elx]) => elx.classList.toggle("hidden", +k !== idx));
+  dots.querySelectorAll("button").forEach((d, j) => {
+    d.setAttribute("aria-current", j === idx ? "step" : "false");
+    if (j < idx) d.classList.add("seen");
+  });
+  document.getElementById("slide-count").textContent = (idx + 1) + " / " + SLIDES.length;
+  document.getElementById("prev-slide").disabled = idx === 0;
+  document.getElementById("next-slide").disabled = idx === SLIDES.length - 1;
+  const s = SLIDES[idx];
+  tmove.classList.remove("open");
+  tmove.style.display = s.move ? "" : "none";
+  pop.textContent = s.move || "";
+  document.getElementById("tmove-btn").setAttribute("aria-expanded", "false");
+  history.replaceState(null, "", "?slide=" + (idx + 1));
+}
+
+document.getElementById("prev-slide").addEventListener("click", () => go(idx - 1));
+document.getElementById("next-slide").addEventListener("click", () => go(idx + 1));
+document.getElementById("tmove-btn").addEventListener("click", () => {
+  const open = tmove.classList.toggle("open");
+  document.getElementById("tmove-btn").setAttribute("aria-expanded", open);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") go(idx + 1);
+  if (e.key === "ArrowLeft") go(idx - 1);
+});
+
+go(Math.max(0, (+(new URLSearchParams(location.search).get("slide") || 1)) - 1));
+</script>
+</body>
+</html>

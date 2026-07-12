@@ -846,6 +846,264 @@ table.nice td.code { white-space: nowrap; font-weight: 700; color: var(--aegean)
 .hidden { display: none !important; }
 .emoji-h { font-size: 1.15em; margin-right: 6px; }
 
+/* ---------- Embed mode (?embed=1 hides chrome for lesson iframes) ---------- */
+body.embed .site-header,
+body.embed .site-footer,
+body.embed .page-title,
+body.embed .no-embed { display: none !important; }
+body.embed { background: var(--card); }
+body.embed .container { max-width: none; padding: 0 10px; }
+body.embed .section { padding-top: 8px; }
+
+/* ---------- Map zoom ---------- */
+.zoom-rect { cursor: pointer; }
+.zoom-rect rect {
+  fill: rgba(255,255,255,0.08);
+  stroke: #16374f;
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+  rx: 8;
+}
+.zoom-rect:hover rect, .zoom-rect:focus rect { fill: rgba(255,233,168,0.25); stroke-width: 3; }
+.zoom-rect text {
+  font: 700 14px var(--sans);
+  fill: #16374f;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3.5px;
+}
+svg.zoomed .zoom-rect { display: none; }
+svg.zoomed #deco-layer text { display: none; }
+svg.zoomed .mlabel { opacity: 1; }
+.marker { transition: transform 0.45s ease; }
+@media (prefers-reduced-motion: reduce) { .marker { transition: none; } }
+
+/* ---------- Lesson player ---------- */
+.lesson-stage {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-height: 64vh;
+  padding: 28px 30px 84px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.lesson-stage .slide-kicker {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.lesson-stage h2.slide-title {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  margin: 0.2em 0;
+  border: none;
+}
+.lesson-stage .slide-line { font-size: 1.35rem; color: var(--ink-2); max-width: 800px; }
+.lesson-stage .stage-emoji { font-size: 4.5rem; line-height: 1.1; }
+
+.lesson-controls {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line-soft);
+  background: linear-gradient(to bottom, transparent, rgba(242,236,221,0.6));
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.lesson-dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.lesson-dots button {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--aegean);
+  background: var(--card);
+  cursor: pointer;
+  padding: 0;
+}
+.lesson-dots button[aria-current="step"] { background: var(--aegean); }
+.lesson-dots button.seen { background: var(--aegean-soft); }
+
+/* big vote options */
+.ask-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 780px;   /* four options land as a tidy 2 × 2 */
+  margin-top: 18px;
+}
+.ask-opt {
+  font: inherit;
+  background: var(--card);
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 16px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+.ask-opt:hover { transform: translateY(-3px); border-color: var(--aegean); }
+.ask-opt .opt-emoji { display: block; font-size: 2.6rem; margin-bottom: 6px; }
+.ask-opt .opt-letter {
+  display: inline-block;
+  background: var(--aegean-deep);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  padding: 2px 9px;
+  margin-bottom: 8px;
+}
+.ask-grid.revealed .ask-opt { cursor: default; transform: none; opacity: 0.45; }
+.ask-grid.revealed .ask-opt.is-correct {
+  opacity: 1;
+  border-color: var(--olive);
+  background: #f2f6e6;
+  box-shadow: 0 0 0 4px rgba(92,122,30,0.25);
+}
+.ask-grid.revealed.no-correct .ask-opt { opacity: 1; }
+.ask-why {
+  margin-top: 18px;
+  font-size: 1.25rem;
+  background: var(--aegean-soft);
+  border: 2px solid var(--aegean);
+  border-radius: 12px;
+  padding: 12px 20px;
+  max-width: 760px;
+}
+
+/* flip cards */
+.flip-row { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; margin-top: 16px; }
+.flip-card { width: 260px; height: 300px; perspective: 900px; cursor: pointer; background: none; border: none; padding: 0; }
+.flip-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transition: transform 0.55s;
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+}
+.flip-face.back { transform: rotateY(180deg); background: var(--aegean-soft); font-size: 1.15rem; font-weight: 600; color: var(--aegean-deep); }
+.flip-face svg { width: 170px; height: 170px; }
+.flip-hint { font-size: 0.85rem; color: var(--ink-3); }
+
+/* think-pair-share timer */
+.tps-ring { width: 210px; height: 210px; margin: 12px auto; position: relative; }
+.tps-ring svg { transform: rotate(-90deg); }
+.tps-ring .count {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font: 800 3.2rem var(--sans);
+  color: var(--aegean-deep);
+}
+
+/* teacher chip + popover */
+.tmove {
+  position: absolute;
+  bottom: 64px; left: 14px;
+  z-index: 5;
+  text-align: left;
+}
+.tmove > button {
+  border: 2px solid var(--line);
+  background: var(--card-2);
+  border-radius: 999px;
+  font-size: 1rem;
+  padding: 4px 11px;
+  cursor: pointer;
+  opacity: 0.65;
+}
+.tmove > button:hover { opacity: 1; }
+.tmove .pop {
+  display: none;
+  position: absolute;
+  bottom: 44px; left: 0;
+  width: 300px;
+  background: #fffef7;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  box-shadow: var(--shadow-lift);
+}
+.tmove.open .pop { display: block; }
+
+.lesson-embed { width: 100%; }
+.lesson-embed iframe {
+  width: 100%;
+  height: 60vh;
+  min-height: 430px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.lesson-embed .embed-line { font-size: 1.2rem; margin: 4px 0 10px; }
+
+/* ---------- Silver Hunter (vein mining game) ---------- */
+.mine-wrap { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(230px,1fr); gap: 16px; align-items: start; }
+@media (max-width: 800px) { .mine-wrap { grid-template-columns: 1fr; } }
+.mine-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+}
+.mine-cell {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(145deg, #b9a887, #9c8a68);
+  font-size: clamp(10px, 1.9vw, 20px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.mine-cell:hover { filter: brightness(1.12); }
+.mine-cell.dug { background: #e8e0cd; cursor: default; box-shadow: inset 0 2px 5px rgba(0,0,0,0.18); }
+.mine-cell.dug.rich { background: #dbe7f6; box-shadow: inset 0 0 0 2px #1f66b5; }
+.mine-cell.dug.trace { background: #eee7f7; }
+.mine-cell.crack-show { outline: 2.5px dashed #8c1d18; outline-offset: -3px; }
+.mine-team {
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  background: var(--card);
+}
+.mine-team.active { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(185,138,31,0.25); }
+.mine-team .silver { font: 800 1.8rem var(--sans); color: var(--aegean); }
+.mine-msg { min-height: 2.2em; font-size: 1.12rem; font-weight: 600; color: var(--aegean-deep); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }

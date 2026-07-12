@@ -18,6 +18,7 @@
   <div class="bar">
     <a class="brand" href="index.html">Stone, Soil <span class="amp">&amp;</span> Silver</a>
     <nav class="site-nav" aria-label="Main">
+      <a href="lesson.html">🎬 Lesson</a>
       <a href="map.html">🗺️ Map</a>
       <a href="geology.html">🌋 Geology</a>
       <a href="empires.html">🏛️ Empires</a>
@@ -300,6 +301,36 @@
     <p class="center small muted no-print">All three cone volcanoes are clickable on the <a href="map.html">Map</a> — turn on the plate boundary to see why they line up.</p>
   </section>
 
+  <!-- ==================== 5. SILVER HUNTER ==================== -->
+  <section class="section" id="veinhunter">
+    <div class="section-title"><h2>5 · Silver Hunter</h2><span class="kicker">the mining game — find the vein, not luck</span></div>
+    <p class="big-cap">Somewhere in this mountain, <strong>one hidden crack</strong> is lined with silver. Two teams, <strong>8 drills each</strong>. Every drill costs 100. Drill smart. 🕵️⛏️</p>
+
+    <div class="mine-wrap">
+      <div>
+        <div class="mine-grid" id="mine-grid" role="grid" aria-label="Mining grid"></div>
+        <p class="small muted center" style="margin:8px 0 0">💎 on the crack +400 · ✨ next to it +150 · ⬜ dust −100 (the drill fee)</p>
+      </div>
+      <div>
+        <div class="mine-team" id="mteam-0">
+          <strong>⛏️ Team A</strong>
+          <div class="silver" id="msilver-0">0</div>
+          <span class="small muted">drills left: <span id="mdrills-0">8</span></span>
+        </div>
+        <div class="mine-team" id="mteam-1">
+          <strong>⛏️ Team B</strong>
+          <div class="silver" id="msilver-1">0</div>
+          <span class="small muted">drills left: <span id="mdrills-1">8</span></span>
+        </div>
+        <div class="mine-msg" id="mine-msg" aria-live="polite">Team A drills first — pick any square.</div>
+        <div class="btn-row">
+          <button class="btn small" id="mine-new">🔄 New mine</button>
+          <button class="btn small" id="mine-reveal">👁 Reveal the crack</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -430,6 +461,82 @@ EVENTS.forEach(ev => {
   });
   list.appendChild(b);
 });
+
+/* ---------- Silver Hunter ---------- */
+const MCOLS = 12, MROWS = 7, DRILLS_EACH = 8;
+const COST = 100, RICH = 400, TRACE = 150;
+let crack = [], mined = 0, activeTeam = 0, gameOver = false;
+const teams2 = [{ silver: 0, drills: DRILLS_EACH }, { silver: 0, drills: DRILLS_EACH }];
+const grid = document.getElementById("mine-grid");
+const msg = document.getElementById("mine-msg");
+
+function newMine() {
+  crack = [];
+  let row = 1 + Math.floor(Math.random() * (MROWS - 2));
+  for (let c = 0; c < MCOLS; c++) {
+    row = Math.max(0, Math.min(MROWS - 1, row + (Math.floor(Math.random() * 3) - 1)));
+    crack.push(row);
+  }
+  mined = 0; activeTeam = 0; gameOver = false;
+  teams2.forEach((t, i) => {
+    t.silver = 0; t.drills = DRILLS_EACH;
+    document.getElementById("msilver-" + i).textContent = "0";
+    document.getElementById("mdrills-" + i).textContent = DRILLS_EACH;
+  });
+  msg.textContent = "Team A drills first — pick any square.";
+  setActive(0);
+  grid.innerHTML = "";
+  for (let r = 0; r < MROWS; r++) {
+    for (let c = 0; c < MCOLS; c++) {
+      const b = document.createElement("button");
+      b.className = "mine-cell";
+      b.dataset.c = c; b.dataset.r = r;
+      b.setAttribute("aria-label", "rock square");
+      b.textContent = "🪨";
+      b.addEventListener("click", () => dig(b));
+      grid.appendChild(b);
+    }
+  }
+}
+function setActive(i) {
+  document.getElementById("mteam-0").classList.toggle("active", i === 0);
+  document.getElementById("mteam-1").classList.toggle("active", i === 1);
+}
+function dig(cell) {
+  if (gameOver || cell.classList.contains("dug")) return;
+  const c = +cell.dataset.c, r = +cell.dataset.r;
+  const t = teams2[activeTeam];
+  const name = activeTeam === 0 ? "Team A" : "Team B";
+  t.drills--; t.silver -= COST;
+  cell.classList.add("dug");
+  let gain = 0;
+  if (crack[c] === r) { gain = RICH; cell.classList.add("rich"); cell.textContent = "💎"; }
+  else if (Math.abs(crack[c] - r) === 1) { gain = TRACE; cell.classList.add("trace"); cell.textContent = "✨"; }
+  else { cell.textContent = ""; }
+  t.silver += gain;
+  document.getElementById("msilver-" + activeTeam).textContent = t.silver;
+  document.getElementById("mdrills-" + activeTeam).textContent = t.drills;
+  msg.textContent = gain === RICH ? `💎 ${name} hits the vein! +${RICH - COST} after the drill fee.`
+    : gain === TRACE ? `✨ ${name} finds traces — the crack is CLOSE. +${TRACE - COST}.`
+    : `⬜ ${name} finds dust. −${COST}.`;
+  mined++;
+  if (teams2[0].drills + teams2[1].drills === 0) return endMine();
+  activeTeam = teams2[1 - activeTeam].drills > 0 ? 1 - activeTeam : activeTeam;
+  setActive(activeTeam);
+}
+function endMine(early) {
+  gameOver = true;
+  grid.querySelectorAll(".mine-cell").forEach(b => {
+    if (crack[+b.dataset.c] === +b.dataset.r) b.classList.add("crack-show");
+  });
+  const [a, b2] = [teams2[0].silver, teams2[1].silver];
+  const win = a === b2 ? "It’s a tie!" : (a > b2 ? "Team A wins!" : "Team B wins!");
+  msg.textContent = (early ? "Mine revealed. " : "⛏️ Mine closed! " + win + " ") +
+    "The silver followed ONE crack — find the line, not luck.";
+}
+document.getElementById("mine-new").addEventListener("click", newMine);
+document.getElementById("mine-reveal").addEventListener("click", () => endMine(true));
+newMine();
 </script>
 </body>
 </html>
