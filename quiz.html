@@ -30,7 +30,7 @@
 
 <main class="container">
 
-  <div class="page-title">
+  <div class="page-title" style="--emblem:'🎯'">
     <h1>🎯 Resource Rush!</h1>
     <p class="lede">Pick a tile. Answer <strong>before</strong> the reveal. Win the points.</p>
   </div>
@@ -117,7 +117,19 @@ function addTeam(name) {
   d.querySelectorAll("button").forEach(b => b.addEventListener("click", () => bump(idx, +b.dataset.d)));
   teamsBox.appendChild(d);
 }
-function bump(i, d) { teams[i].score += d; document.getElementById("score-" + i).textContent = teams[i].score; }
+function bump(i, d) {
+  teams[i].score += d;
+  const sc = document.getElementById("score-" + i);
+  sc.textContent = teams[i].score;
+  sc.classList.remove("pop");
+  void sc.offsetWidth;                  // restart the pop animation
+  sc.classList.add("pop");
+  updateLeader();
+}
+function updateLeader() {
+  const max = Math.max(...teams.map(t => t.score));
+  [...teamsBox.children].forEach((el, i) => el.classList.toggle("leader", teams[i].score === max && max > 0));
+}
 
 function buildBoard() {
   board.innerHTML = "";
@@ -187,6 +199,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeQ(false
 document.getElementById("add-team").addEventListener("click", () => { if (teams.length < 6) addTeam(); });
 document.getElementById("new-game").addEventListener("click", () => {
   teams.forEach((t, i) => { t.score = 0; document.getElementById("score-" + i).textContent = 0; });
+  updateLeader();
   buildBoard();
 });
 

@@ -10,6 +10,12 @@
   .scene-label { font: 700 16px var(--sans); fill: #4a4234; }
   .scene-label.sm { font-size: 13px; font-weight: 600; fill: #6b6250; }
   .big-cap { font-size: 1.15rem; }
+  /* each collision scene fades in when shown */
+  .scene:not(.hidden) { animation: scene-fade 0.45s ease; }
+  @keyframes scene-fade { from { opacity: 0; } }
+  /* rock-cycle nodes breathe on hover */
+  .cyc-node { transition: transform 0.15s ease; transform-box: fill-box; transform-origin: center; }
+  .cyc-node:hover, .cyc-node:focus { transform: scale(1.06); }
 </style>
 </head>
 <body>
@@ -35,7 +41,7 @@
 
 <main class="container">
 
-  <div class="page-title">
+  <div class="page-title" style="--emblem:'🌋'">
     <h1>🌋 How the Treasure Got There</h1>
     <p class="lede">Three models. One story: <strong>a 250-million-year slow-motion collision</strong> made everything on the map.</p>
   </div>
@@ -87,8 +93,8 @@
           <rect x="320" y="260" width="260" height="22" fill="#5f7482"/>
           <rect x="320" y="282" width="260" height="48" fill="#7d8a94"/>
           <path d="M335,242 q35,-14 70,0 q35,14 70,0 q35,-14 70,0 q18,7 20,6" fill="none" stroke="#e6d7ae" stroke-width="9"/>
-          <line x1="110" y1="120" x2="265" y2="120" stroke="#b1441e" stroke-width="10" marker-end="url(#pushArrow)"/>
-          <line x1="790" y1="120" x2="635" y2="120" stroke="#b1441e" stroke-width="10" marker-end="url(#pushArrow)"/>
+          <line class="dash-flow" x1="110" y1="120" x2="265" y2="120" stroke="#b1441e" stroke-width="10" marker-end="url(#pushArrow)"/>
+          <line class="dash-flow" x1="790" y1="120" x2="635" y2="120" stroke="#b1441e" stroke-width="10" marker-end="url(#pushArrow)"/>
           <text x="85" y="145" text-anchor="middle" class="scene-label">AFRICA</text>
           <text x="815" y="145" text-anchor="middle" class="scene-label">EUROPE</text>
           <text x="450" y="105" text-anchor="middle" class="scene-label" fill="#b1441e">fingernail speed: 2–5 cm a year</text>
@@ -109,9 +115,9 @@
           <text x="700" y="310" class="scene-label" fill="#fff" transform="rotate(38 700 310)" font-size="14">ocean floor DIVES ⤵</text>
           <text x="500" y="230" font-size="20">⚡</text>
           <circle cx="620" cy="255" r="16" fill="#8a4fa8" opacity="0.25"/>
-          <text x="620" y="261" text-anchor="middle" font-size="16">✨</text>
+          <text class="sparkle" x="620" y="261" text-anchor="middle" font-size="16">✨</text>
           <text x="645" y="260" class="scene-label sm" fill="#8a4fa8" font-weight="700">limestone → MARBLE</text>
-          <line x1="120" y1="120" x2="290" y2="120" stroke="#b1441e" stroke-width="10" marker-end="url(#pushArrow)"/>
+          <line class="dash-flow" x1="120" y1="120" x2="290" y2="120" stroke="#b1441e" stroke-width="10" marker-end="url(#pushArrow)"/>
           <text x="85" y="145" text-anchor="middle" class="scene-label">AFRICA</text>
         </g>
 
@@ -124,10 +130,10 @@
           <path d="M700,150 L744,98 L790,150 Z" fill="#c9b078" stroke="#a5905f" stroke-width="2"/>
           <path d="M760,150 L806,110 L852,150 Z" fill="#bfa76f" stroke="#a5905f" stroke-width="2"/>
           <!-- magma + volcano -->
-          <circle cx="610" cy="300" r="20" fill="#e2553a"/>
-          <path d="M610,300 q10,-60 22,-95 q6,-20 6,-40" fill="none" stroke="#e2553a" stroke-width="13" stroke-linecap="round"/>
+          <circle class="lava-glow" cx="610" cy="300" r="20" fill="#e2553a"/>
+          <path class="lava-glow" d="M610,300 q10,-60 22,-95 q6,-20 6,-40" fill="none" stroke="#e2553a" stroke-width="13" stroke-linecap="round"/>
           <path d="M600,150 L638,74 L678,150 Z" fill="#7a5c40" stroke="#5d452f" stroke-width="2"/>
-          <circle cx="638" cy="58" r="10" fill="#b9bfc3"/><circle cx="652" cy="48" r="8" fill="#c8cdd0"/><circle cx="624" cy="50" r="7" fill="#c8cdd0"/>
+          <circle class="smoke" cx="638" cy="58" r="10" fill="#b9bfc3"/><circle class="smoke s2" cx="652" cy="48" r="8" fill="#c8cdd0"/><circle class="smoke s3" cx="624" cy="50" r="7" fill="#c8cdd0"/>
           <text x="638" y="30" text-anchor="middle" class="scene-label" fill="#8c1d18">🌋 volcanoes are born</text>
           <!-- veins -->
           <path d="M726,205 l12,-16 l-8,-3 l14,-19 M756,215 l10,-14 l-7,-3 l13,-17" stroke="#1f66b5" stroke-width="5" fill="none" stroke-linecap="round"/>
@@ -144,7 +150,7 @@
           <path d="M900,150 L515,150 q-25,45 0,85 L555,330 L900,330 Z" fill="#d9c69a" stroke="#a5905f" stroke-width="2.5"/>
           <!-- Italy: volcano + ash plain -->
           <path d="M535,150 L572,86 L610,150 Z" fill="#7a5c40" stroke="#5d452f" stroke-width="2"/>
-          <circle cx="572" cy="72" r="9" fill="#c8cdd0"/><circle cx="585" cy="63" r="7" fill="#d6dadd"/><circle cx="560" cy="64" r="6" fill="#d6dadd"/>
+          <circle class="smoke" cx="572" cy="72" r="9" fill="#c8cdd0"/><circle class="smoke s2" cx="585" cy="63" r="7" fill="#d6dadd"/><circle class="smoke s3" cx="560" cy="64" r="6" fill="#d6dadd"/>
           <rect x="610" y="138" width="98" height="12" fill="#7d9a4e"/>
           <text x="660" y="128" text-anchor="middle" class="scene-label sm" fill="#4e6b22" font-weight="700">🌾 ash → rich soil</text>
           <text x="572" y="62" text-anchor="middle" class="scene-label sm" fill="#8c1d18" font-weight="700">🌋 Italy</text>
@@ -186,10 +192,10 @@
               <path d="M0,0 L10,5 L0,10 Z" fill="#8a7448"/>
             </marker>
           </defs>
-          <path id="arr-cooling" class="cyc-arrow" d="M 218,394 Q 120,360 105,262" fill="none" stroke="#8a7448" stroke-width="8" marker-end="url(#cycArrow)"/>
-          <path id="arr-weathering" class="cyc-arrow" d="M 120,180 Q 160,90 252,72" fill="none" stroke="#8a7448" stroke-width="8" marker-end="url(#cycArrow)"/>
-          <path id="arr-squeeze" class="cyc-arrow" d="M 330,90 Q 415,130 420,222" fill="none" stroke="#8a7448" stroke-width="8" marker-end="url(#cycArrow)"/>
-          <path id="arr-melting" class="cyc-arrow" d="M 400,300 Q 370,368 302,398" fill="none" stroke="#8a7448" stroke-width="8" marker-end="url(#cycArrow)"/>
+          <path id="arr-cooling" class="cyc-arrow dash-flow" d="M 218,394 Q 120,360 105,262" fill="none" stroke="#8a7448" stroke-width="8" marker-end="url(#cycArrow)"/>
+          <path id="arr-weathering" class="cyc-arrow dash-flow" d="M 120,180 Q 160,90 252,72" fill="none" stroke="#8a7448" stroke-width="8" marker-end="url(#cycArrow)"/>
+          <path id="arr-squeeze" class="cyc-arrow dash-flow" d="M 330,90 Q 415,130 420,222" fill="none" stroke="#8a7448" stroke-width="8" marker-end="url(#cycArrow)"/>
+          <path id="arr-melting" class="cyc-arrow dash-flow" d="M 400,300 Q 370,368 302,398" fill="none" stroke="#8a7448" stroke-width="8" marker-end="url(#cycArrow)"/>
 
           <text x="66" y="344" font-size="13.5" font-weight="700" fill="#6d5b32" text-anchor="middle">cools &amp;</text>
           <text x="66" y="360" font-size="13.5" font-weight="700" fill="#6d5b32" text-anchor="middle">hardens</text>
@@ -247,7 +253,7 @@
       <div class="event-list no-print" id="event-buttons" role="group" aria-label="Timeline events"></div>
 
       <div class="timebar-wrap">
-        <div class="timebar" id="main-bar"></div>
+        <div class="timebar field" id="main-bar"></div>
         <div class="time-pin" id="time-pin" style="left:0%"></div>
       </div>
       <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--ink-3)">
@@ -273,30 +279,106 @@
   <section class="section" id="volcanoes">
     <div class="section-title"><h2>4 · Meet the Neighbors</h2><span class="kicker">four famous volcanoes</span></div>
     <div class="grid cols-4">
-      <div class="card center">
-        <div class="big-icon" style="font-size:3rem">🌋</div>
+
+      <div class="card volcano-card">
+        <span class="v-scene" aria-hidden="true">
+          <svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMax slice">
+            <defs><linearGradient id="skySant" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f6d8c3"/><stop offset="1" stop-color="#bcd9e8"/>
+            </linearGradient></defs>
+            <rect width="300" height="130" fill="url(#skySant)"/>
+            <rect y="88" width="300" height="42" fill="#7fb2cf"/>
+            <!-- the broken ring island -->
+            <path d="M40,92 Q70,64 118,74 L108,92 Q76,84 58,94 Z" fill="#c9a06a" stroke="#a5794a" stroke-width="2"/>
+            <path d="M175,90 Q225,60 262,90 L244,96 Q220,78 190,96 Z" fill="#c9a06a" stroke="#a5794a" stroke-width="2"/>
+            <ellipse cx="150" cy="96" rx="26" ry="6" fill="#5f8fae" opacity="0.7"/>
+            <circle class="steam" cx="150" cy="84" r="7" fill="#fff" opacity="0.8"/>
+            <circle class="steam s2" cx="160" cy="78" r="5" fill="#fff" opacity="0.7"/>
+            <text x="150" y="122" text-anchor="middle" font-size="10" fill="#33546b" font-weight="700">a ring where a mountain used to be</text>
+          </svg>
+        </span>
         <h3>Santorini</h3>
-        <p><strong>~1600 BCE:</strong> blew its own center into the sea.</p>
+        <span class="v-date">💥 ~1600 BCE</span>
+        <p><strong>Blew its own center into the sea.</strong></p>
         <p class="small muted">Battered Minoan Crete. Left a ring-shaped island and a buried Bronze-Age town.</p>
       </div>
-      <div class="card center">
-        <div class="big-icon" style="font-size:3rem">🔥</div>
+
+      <div class="card volcano-card">
+        <span class="v-scene" aria-hidden="true">
+          <svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMax slice">
+            <defs><linearGradient id="skyVes" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e8c9b0"/><stop offset="1" stop-color="#d7cbb5"/>
+            </linearGradient></defs>
+            <rect width="300" height="130" fill="url(#skyVes)"/>
+            <!-- Plinian column + umbrella cloud -->
+            <path d="M143,92 Q147,52 138,30 Q170,26 162,30 Q153,52 157,92 Z" fill="#8f8a84"/>
+            <ellipse class="smoke" cx="150" cy="26" rx="44" ry="13" fill="#7d7873"/>
+            <ellipse class="smoke s2" cx="128" cy="20" rx="26" ry="9" fill="#8f8a84"/>
+            <ellipse class="smoke s3" cx="176" cy="20" rx="24" ry="8" fill="#8f8a84"/>
+            <path d="M96,130 L150,58 L206,130 Z" fill="#6d543c" stroke="#54402d" stroke-width="2"/>
+            <!-- tiny Pompeii rooftops -->
+            <g fill="#f0e4cd" stroke="#a5905f" stroke-width="1.5">
+              <path d="M36,130 v-12 h16 v12 Z M40,118 l4,-6 l8,0 l4,6 Z"/>
+              <path d="M60,130 v-9 h13 v9 Z M60,121 l6,-6 l7,6 Z"/>
+            </g>
+            <text x="52" y="106" text-anchor="middle" font-size="10" fill="#6d3410" font-weight="700">Pompeii</text>
+          </svg>
+        </span>
         <h3>Vesuvius</h3>
-        <p><strong>79 CE:</strong> buried Pompeii in ash.</p>
+        <span class="v-date">🔥 79 CE</span>
+        <p><strong>Buried Pompeii in ash.</strong></p>
         <p class="small muted">Teen eyewitness Pliny wrote history’s first eruption report — and farmers still came back for the soil.</p>
       </div>
-      <div class="card center">
-        <div class="big-icon" style="font-size:3rem">⛰️</div>
+
+      <div class="card volcano-card">
+        <span class="v-scene" aria-hidden="true">
+          <svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMax slice">
+            <defs><linearGradient id="skyEtna" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#bfe0f0"/><stop offset="1" stop-color="#e6ecdd"/>
+            </linearGradient></defs>
+            <rect width="300" height="130" fill="url(#skyEtna)"/>
+            <path d="M70,130 L150,26 L234,130 Z" fill="#5f4a35" stroke="#49392a" stroke-width="2"/>
+            <path d="M136,44 L150,26 L165,44 Q150,52 136,44 Z" fill="#e8e2d4"/>
+            <!-- lava streak -->
+            <path class="lava-glow" d="M150,34 q-6,28 -16,44 q-8,14 -10,28" fill="none" stroke="#ff6a3d" stroke-width="6" stroke-linecap="round"/>
+            <circle class="smoke" cx="150" cy="18" r="9" fill="#d6dadd"/>
+            <circle class="smoke s2" cx="162" cy="12" r="7" fill="#e2e5e8"/>
+            <!-- wheat at the base -->
+            <rect y="116" width="300" height="14" fill="#7d9a4e"/>
+            <text x="34" y="112" font-size="13">🌾</text><text x="262" y="112" font-size="13">🌾</text>
+          </svg>
+        </span>
         <h3>Etna</h3>
-        <p><strong>500,000 years</strong> of eruptions — still going.</p>
-        <p class="small muted">Europe’s tallest volcano. Its ash keeps Sicily’s wheat fields rich.</p>
+        <span class="v-date">⛰️ 500,000 years — still going</span>
+        <p><strong>Europe’s tallest volcano.</strong></p>
+        <p class="small muted">Its ash keeps Sicily’s wheat fields famously rich.</p>
       </div>
-      <div class="card center">
-        <div class="big-icon" style="font-size:3rem">💨</div>
+
+      <div class="card volcano-card">
+        <span class="v-scene" aria-hidden="true">
+          <svg viewBox="0 0 300 130" preserveAspectRatio="xMidYMax slice">
+            <defs><linearGradient id="skyCF" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d8d3c4"/><stop offset="1" stop-color="#efe9d6"/>
+            </linearGradient></defs>
+            <rect width="300" height="130" fill="url(#skyCF)"/>
+            <!-- cratered steaming field -->
+            <path d="M0,130 L0,96 Q46,84 78,94 Q98,74 138,84 Q170,70 202,86 Q244,78 300,94 L300,130 Z" fill="#b9a26f" stroke="#96814f" stroke-width="2"/>
+            <ellipse cx="90" cy="102" rx="22" ry="6" fill="#8a7448"/>
+            <ellipse cx="190" cy="98" rx="18" ry="5" fill="#8a7448"/>
+            <ellipse cx="90" cy="101" rx="14" ry="3.5" fill="#c9d8dd"/>
+            <ellipse cx="190" cy="97" rx="11" ry="3" fill="#c9d8dd"/>
+            <circle class="steam" cx="90" cy="84" r="8" fill="#fff" opacity="0.85"/>
+            <circle class="steam s2" cx="190" cy="80" r="7" fill="#fff" opacity="0.8"/>
+            <circle class="steam s3" cx="146" cy="70" r="6" fill="#fff" opacity="0.7"/>
+            <text x="150" y="124" text-anchor="middle" font-size="10" fill="#6d5b32" font-weight="700">the “burning fields”</text>
+          </svg>
+        </span>
         <h3>Campi Flegrei</h3>
-        <p>The <strong>“burning fields”</strong> — a giant steaming crater zone.</p>
+        <span class="v-date">💨 still steaming today</span>
+        <p><strong>A giant simmering crater zone.</strong></p>
         <p class="small muted">Its special ash (pozzolana) is the secret of Roman concrete.</p>
       </div>
+
     </div>
     <p class="center small muted no-print">All three cone volcanoes are clickable on the <a href="map.html">Map</a> — turn on the plate boundary to see why they line up.</p>
   </section>

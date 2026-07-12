@@ -8,22 +8,24 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🏛️</text></svg>">
 <style>
-  .hero-art { max-width: 720px; margin: 10px auto 0; }
-  .hero-art svg { width: 100%; height: auto; display: block; }
-  .tile { text-align: center; padding-top: 24px; }
-  .tile .big-icon { font-size: 3.4rem; margin-bottom: 10px; }
-  .tile h3 { font-size: 1.5rem; }
-  .tile p { font-size: 1.05rem; }
+  /* ----- per-tile art backgrounds ----- */
+  .tile-map .tile-art  { background: linear-gradient(160deg, #3f88b8, #16374f); }
+  .tile-geo .tile-art  { background: linear-gradient(160deg, #e2553a, #6d2410); }
+  .tile-emp .tile-art  { background: linear-gradient(160deg, #a06cc0, #4d2766); }
+  .tile-quiz .tile-art { background: linear-gradient(160deg, #e2b93b, #8f6413); }
+
   .teacher-band {
-    background: var(--card-2);
-    border: 1.5px dashed var(--line);
-    border-radius: var(--radius);
-    padding: 16px 22px;
+    background: linear-gradient(150deg, #fffdf8, var(--card-2));
+    border: 1.5px dashed var(--gold);
+    border-radius: 20px;
+    padding: 18px 24px;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 18px;
+    gap: 12px 18px;
     align-items: center;
+    box-shadow: var(--shadow);
   }
+  .teacher-band .medallion { --med-bg: #f2e3bd; width: 52px; height: 52px; font-size: 1.5rem; }
 </style>
 </head>
 <body>
@@ -49,86 +51,259 @@
 
 <section class="hero">
   <div class="container">
-    <h1>Stone, Soil &amp; Silver</h1>
-    <p class="subtitle">How the Earth built two empires.</p>
-    <div class="driving-q">🧭 <em>Why did Greece and Rome rise where they did — and what did the Earth have to do with it?</em></div>
-    <div style="margin-top:18px">
-      <a class="btn primary" href="lesson.html" style="font-size:1.2rem; padding:12px 26px">🎬 Start Lesson 1 — no materials needed</a>
+    <h1 class="hero-in d1"><span class="w-stone">Stone</span>, <span class="w-soil">Soil</span> <span class="amp">&amp;</span> <span class="w-silver">Silver</span></h1>
+    <p class="subtitle hero-in d2">How the Earth built two empires.</p>
+    <div class="driving-q hero-in d3">🧭 <em>Why did Greece and Rome rise where they did — and what did the Earth have to do with it?</em></div>
+    <div class="hero-in d4" style="margin-top:20px">
+      <a class="btn primary" href="lesson.html" style="font-size:1.2rem; padding:13px 30px">🎬 Start Lesson 1 — no materials needed</a>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 720 190">
-        <!-- sea -->
-        <path d="M0,150 Q60,140 120,150 T240,150 T360,150 T480,150 T600,150 T720,150 L720,190 L0,190 Z" fill="#a9cfe3"/>
-        <!-- greek temple on a marble hill (left) -->
-        <path d="M20,150 Q90,96 190,150 Z" fill="#d9c69a"/>
-        <g transform="translate(64,78)">
-          <rect x="0" y="42" width="84" height="8" fill="#f3ede0" stroke="#b9ad8d"/>
-          <rect x="8" y="14" width="8" height="28" fill="#f3ede0" stroke="#b9ad8d"/>
-          <rect x="26" y="14" width="8" height="28" fill="#f3ede0" stroke="#b9ad8d"/>
-          <rect x="44" y="14" width="8" height="28" fill="#f3ede0" stroke="#b9ad8d"/>
-          <rect x="62" y="14" width="8" height="28" fill="#f3ede0" stroke="#b9ad8d"/>
-          <path d="M-4,14 L42,-6 L88,14 Z" fill="#f3ede0" stroke="#b9ad8d"/>
+  </div>
+
+  <!-- living Mediterranean scene -->
+  <div class="hero-scene" aria-hidden="true">
+    <svg viewBox="0 0 1200 268" preserveAspectRatio="xMidYMax meet">
+      <defs>
+        <linearGradient id="seaHero" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a9cfe3"/><stop offset="1" stop-color="#7fb2cf"/>
+        </linearGradient>
+        <linearGradient id="hillHero" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e3d2a6"/><stop offset="1" stop-color="#cdb27c"/>
+        </linearGradient>
+      </defs>
+
+      <!-- sun -->
+      <g transform="translate(96,64)">
+        <g class="sun-rays" stroke="#e2b93b" stroke-width="4" stroke-linecap="round" opacity="0.8">
+          <line x1="0" y1="-40" x2="0" y2="-54"/><line x1="0" y1="40" x2="0" y2="54"/>
+          <line x1="-40" y1="0" x2="-54" y2="0"/><line x1="40" y1="0" x2="54" y2="0"/>
+          <line x1="-28" y1="-28" x2="-38" y2="-38"/><line x1="28" y1="-28" x2="38" y2="-38"/>
+          <line x1="-28" y1="28" x2="-38" y2="38"/><line x1="28" y1="28" x2="38" y2="38"/>
         </g>
-        <!-- silver vein in the hill -->
-        <path d="M120,142 l8,-11 l-6,-3 l10,-13" stroke="#1f66b5" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-        <!-- trireme on the sea -->
-        <g transform="translate(272,118)">
-          <path d="M0,22 Q40,34 84,22 L74,10 L10,10 Z" fill="#8a5a2b"/>
-          <rect x="38" y="-18" width="4" height="28" fill="#6d4a22"/>
-          <path d="M42,-18 L74,2 L42,6 Z" fill="#f3ede0" stroke="#b9ad8d"/>
+        <circle r="30" fill="#f4cf5d" stroke="#e2b93b" stroke-width="3"/>
+      </g>
+
+      <!-- drifting clouds -->
+      <g class="cloud" style="--cd:95s" opacity="0.9">
+        <ellipse cx="60" cy="52" rx="42" ry="15" fill="#fff"/>
+        <ellipse cx="96" cy="44" rx="30" ry="12" fill="#fff"/>
+      </g>
+      <g class="cloud" style="--cd:120s; animation-delay:-48s" opacity="0.75">
+        <ellipse cx="30" cy="92" rx="34" ry="12" fill="#fff"/>
+        <ellipse cx="60" cy="85" rx="24" ry="10" fill="#fff"/>
+      </g>
+      <g class="cloud" style="--cd:105s; animation-delay:-84s" opacity="0.6">
+        <ellipse cx="40" cy="30" rx="28" ry="10" fill="#fff"/>
+      </g>
+
+      <!-- birds -->
+      <g class="bird" stroke="#55636e" stroke-width="2.5" fill="none" stroke-linecap="round" transform="translate(470,74)">
+        <path d="M0,0 q7,-8 14,0 q7,-8 14,0"/>
+      </g>
+      <g class="bird b2" stroke="#55636e" stroke-width="2" fill="none" stroke-linecap="round" transform="translate(540,52)">
+        <path d="M0,0 q5,-6 10,0 q5,-6 10,0"/>
+      </g>
+
+      <!-- GREECE: marble hill + temple + silver vein -->
+      <path d="M20,208 Q150,86 320,208 Z" fill="url(#hillHero)"/>
+      <g transform="translate(104,110)">
+        <path d="M-8,22 L66,-12 L140,22 Z" fill="#f6f0e1" stroke="#b9ad8d" stroke-width="2.5"/>
+        <rect x="0" y="66" width="132" height="12" fill="#f3ede0" stroke="#b9ad8d" stroke-width="2"/>
+        <rect x="10" y="24" width="13" height="42" fill="#f3ede0" stroke="#b9ad8d" stroke-width="2"/>
+        <rect x="39" y="24" width="13" height="42" fill="#f3ede0" stroke="#b9ad8d" stroke-width="2"/>
+        <rect x="68" y="24" width="13" height="42" fill="#f3ede0" stroke="#b9ad8d" stroke-width="2"/>
+        <rect x="97" y="24" width="13" height="42" fill="#f3ede0" stroke="#b9ad8d" stroke-width="2"/>
+        <rect x="-6" y="78" width="144" height="10" fill="#e8dfc8" stroke="#b9ad8d" stroke-width="2"/>
+      </g>
+      <!-- silver vein + sparkles -->
+      <path d="M232,196 l12,-16 l-9,-5 l15,-19" stroke="#1f66b5" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path class="sparkle" d="M258,150 l3,7 7,3 -7,3 -3,7 -3,-7 -7,-3 7,-3 Z" fill="#7db4e0"/>
+      <path class="sparkle s2" d="M240,132 l2.4,5.6 5.6,2.4 -5.6,2.4 -2.4,5.6 -2.4,-5.6 -5.6,-2.4 5.6,-2.4 Z" fill="#9cc6e8"/>
+
+      <!-- ITALY: volcano + ash plume + farm strip -->
+      <path d="M760,208 L868,64 L985,208 Z" fill="#7a5c40"/>
+      <path d="M834,110 L868,64 L903,110 Q868,124 834,110 Z" fill="#8d7052"/>
+      <circle class="smoke" cx="868" cy="52" r="14" fill="#c8cdd0"/>
+      <circle class="smoke s2" cx="886" cy="44" r="11" fill="#d6dadd"/>
+      <circle class="smoke s3" cx="852" cy="42" r="10" fill="#d6dadd"/>
+      <rect x="985" y="194" width="86" height="14" rx="4" fill="#7d9a4e"/>
+      <text x="1004" y="190" font-size="15">🌾</text><text x="1036" y="190" font-size="15">🌾</text>
+
+      <!-- ROME: aqueduct far right -->
+      <g transform="translate(1076,140)" stroke="#b9ad8d" fill="#e8dfc8" stroke-width="2">
+        <rect x="0" y="0" width="112" height="15"/>
+        <path d="M8,15 v53 h18 v-34 a9,9 0 0 1 18,0 v34 h18 v-34 a9,9 0 0 1 18,0 v34 h18 v-53 Z"/>
+      </g>
+
+      <!-- sea: two animated wave layers -->
+      <g class="wave-track" style="--wd:26s" opacity="0.55">
+        <path fill="#bcd9e8" d="M0,214 q30,-14 60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 L1980,268 L0,268 Z"/>
+      </g>
+      <g class="wave-track" style="--wd:18s">
+        <path fill="url(#seaHero)" d="M-30,224 q30,-12 60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0 L1950,268 L-30,268 Z"/>
+      </g>
+
+      <!-- trireme riding the front wave -->
+      <g class="boat" transform="translate(420,176)">
+        <path d="M0,26 Q46,40 98,26 L86,10 L12,10 Z" fill="#8a5a2b" stroke="#6d4a22" stroke-width="2"/>
+        <rect x="44" y="-24" width="5" height="34" fill="#6d4a22"/>
+        <path d="M49,-24 L88,2 L49,7 Z" fill="#f3ede0" stroke="#b9ad8d" stroke-width="2"/>
+        <g stroke="#6d4a22" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="30" x2="10" y2="42"/><line x1="38" y1="33" x2="31" y2="45"/>
+          <line x1="58" y1="33" x2="52" y2="45"/><line x1="78" y1="30" x2="73" y2="42"/>
         </g>
-        <!-- volcano (right) with ash plume + farm strip -->
-        <path d="M470,150 L530,66 L594,150 Z" fill="#7a5c40"/>
-        <circle cx="530" cy="52" r="12" fill="#c8cdd0"/><circle cx="548" cy="42" r="9" fill="#d6dadd"/><circle cx="514" cy="42" r="8" fill="#d6dadd"/>
-        <rect x="594" y="140" width="70" height="10" fill="#7d9a4e"/>
-        <!-- roman aqueduct (far right) -->
-        <g transform="translate(636,96)" stroke="#b9ad8d" fill="#e8dfc8">
-          <rect x="0" y="0" width="76" height="12"/>
-          <path d="M6,12 v42 h14 v-28 a7,7 0 0 1 14,0 v28 h14 v-28 a7,7 0 0 1 14,0 v28 h14 v-42 Z"/>
-        </g>
-      </svg>
-    </div>
+      </g>
+    </svg>
   </div>
 </section>
 
 <main class="container">
 
+  <!-- the story in four panels -->
   <section class="section">
-    <p class="center" style="font-size:1.25rem; max-width:800px; margin:0 auto">Millions of years before the first temple, <strong>a slow crash between Africa and Europe</strong> was already burying treasure around the Mediterranean: marble, silver, super-soil, and magic ash. 🗿⛏️🌾 <strong>Week 1: we’re geologists.</strong> <strong>Week 2: we’re historians.</strong></p>
+    <div class="story-strip">
+      <div class="panel" style="--accent: var(--grad-rome)">
+        <span class="p-ico">💥</span>
+        <span class="p-kick">First…</span>
+        <strong>The slow crash</strong>
+        <p>Africa and Europe collide — at fingernail speed.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">➜</div>
+      <div class="panel" style="--accent: var(--grad-gold)">
+        <span class="p-ico">💎</span>
+        <span class="p-kick">Which buried…</span>
+        <strong>The treasure</strong>
+        <p>Marble, silver, super-soil, and magic ash.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">➜</div>
+      <div class="panel" style="--accent: var(--grad-stone)">
+        <span class="p-ico">🏺🦅</span>
+        <span class="p-kick">Which built…</span>
+        <strong>Two empires</strong>
+        <p>Greece and Rome rise right on top of it.</p>
+      </div>
+      <div class="flow-arrow" aria-hidden="true">➜</div>
+      <div class="panel" style="--accent: var(--grad-aegean)">
+        <span class="p-ico">🕵️</span>
+        <span class="p-kick">Your job</span>
+        <strong>Solve the case</strong>
+        <p>Week 1: be geologists. Week 2: be historians.</p>
+      </div>
+    </div>
   </section>
 
-  <section class="section">
+  <!-- big numbers -->
+  <section class="section" style="padding-top:6px">
+    <div class="stat-band">
+      <div class="stat" style="--accent: var(--grad-aegean); --accent-text: var(--grad-aegean)">
+        <span class="ico">🗺️</span><div class="num">23</div><div class="lbl">real treasure sites</div>
+      </div>
+      <div class="stat" style="--accent: var(--grad-rome); --accent-text: var(--grad-rome)">
+        <span class="ico">⏳</span><div class="num">250,000,000</div><div class="lbl">years in the making</div>
+      </div>
+      <div class="stat" style="--accent: var(--grad-stone); --accent-text: var(--grad-stone)">
+        <span class="ico">🏛️</span><div class="num">2</div><div class="lbl">empires to explain</div>
+      </div>
+      <div class="stat" style="--accent: var(--grad-gold); --accent-text: var(--grad-gold)">
+        <span class="ico">🎬</span><div class="num">10</div><div class="lbl">ready-to-run lessons</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- explore tiles -->
+  <section class="section" style="padding-top:4px">
     <div class="grid cols-4">
-      <a class="card tile" href="map.html">
-        <div class="big-icon">🗺️</div>
+      <a class="card tile-v2 tile-map" href="map.html">
+        <span class="tile-art" aria-hidden="true">
+          <svg viewBox="0 0 300 118" preserveAspectRatio="xMidYMax slice">
+            <path d="M-10,84 Q40,58 90,78 T190,72 T310,80 L310,130 L-10,130 Z" fill="#ece3cc" opacity="0.9"/>
+            <path d="M52,36 q20,-18 44,-4 q20,12 2,26 q-24,14 -46,-2 q-12,-10 0,-20 Z" fill="#ece3cc" opacity="0.55"/>
+            <path d="M40,70 Q95,40 150,58 T268,44" fill="none" stroke="#ffe9a8" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+            <g><circle cx="40" cy="70" r="11" fill="#fff"/><text x="40" y="75" text-anchor="middle" font-size="12">⛏️</text></g>
+            <g><circle cx="150" cy="58" r="11" fill="#fff"/><text x="150" y="63" text-anchor="middle" font-size="12">🏛️</text></g>
+            <g><circle cx="268" cy="44" r="11" fill="#fff"/><text x="268" y="49" text-anchor="middle" font-size="12">🌾</text></g>
+          </svg>
+        </span>
         <h3>Treasure Map</h3>
         <p>23 real places. Click each one’s story.</p>
+        <span class="go">Explore the map</span>
       </a>
-      <a class="card tile" href="geology.html">
-        <div class="big-icon">🌋</div>
-        <h3>Geology</h3>
-        <p>Watch the collision. Spin the rock cycle. Squash 250 million years onto a football field.</p>
+
+      <a class="card tile-v2 tile-geo" href="geology.html">
+        <span class="tile-art" aria-hidden="true">
+          <svg viewBox="0 0 300 118" preserveAspectRatio="xMidYMax slice">
+            <path d="M0,118 L0,74 L120,74 L146,96 L156,118 Z" fill="#d9c69a"/>
+            <path d="M300,118 L300,74 L190,74 L166,98 L160,118 Z" fill="#c9b078"/>
+            <path d="M120,74 L152,22 L188,74 Z" fill="#5d452f"/>
+            <circle class="smoke" cx="152" cy="14" r="9" fill="#e8e2d4" opacity="0.9"/>
+            <circle class="smoke s2" cx="164" cy="10" r="7" fill="#e8e2d4" opacity="0.8"/>
+            <path d="M152,74 q0,20 4,44" stroke="#ff7a4d" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <g stroke="#ffe9a8" stroke-width="5" stroke-linecap="round">
+              <path d="M44,94 h44"/><path d="M84,88 l10,6 -10,6" fill="none"/>
+              <path d="M256,94 h-44"/><path d="M216,88 l-10,6 10,6" fill="none"/>
+            </g>
+          </svg>
+        </span>
+        <h3>Geology Lab</h3>
+        <p>Watch the collision. Spin the rock cycle. Hunt the silver.</p>
+        <span class="go">Run the models</span>
       </a>
-      <a class="card tile" href="empires.html">
-        <div class="big-icon">🏛️</div>
-        <h3>Empires</h3>
+
+      <a class="card tile-v2 tile-emp" href="empires.html">
+        <span class="tile-art" aria-hidden="true">
+          <svg viewBox="0 0 300 118" preserveAspectRatio="xMidYMax slice" fill="#f6f0e1">
+            <g opacity="0.95">
+              <path d="M28,58 L83,34 L138,58 Z"/>
+              <rect x="36" y="62" width="9" height="40"/><rect x="55" y="62" width="9" height="40"/>
+              <rect x="74" y="62" width="9" height="40"/><rect x="93" y="62" width="9" height="40"/>
+              <rect x="112" y="62" width="9" height="40"/><rect x="28" y="102" width="110" height="9"/>
+            </g>
+            <g opacity="0.9">
+              <path d="M180,111 v-44 a52,44 0 0 1 104,0 v44 Z" fill="#f6f0e1"/>
+              <path d="M196,111 v-30 a12,14 0 0 1 24,0 v30 M236,111 v-30 a12,14 0 0 1 24,0 v30" fill="#a06cc0"/>
+              <circle cx="232" cy="52" r="7" fill="#a06cc0"/>
+            </g>
+            <text x="152" y="40" text-anchor="middle" font-size="22">⚔️</text>
+          </svg>
+        </span>
+        <h3>Two Empires</h3>
         <p>Reveal the chains: from rock… to power.</p>
+        <span class="go">Trace the chains</span>
       </a>
-      <a class="card tile" href="quiz.html">
-        <div class="big-icon">🎯</div>
+
+      <a class="card tile-v2 tile-quiz" href="quiz.html">
+        <span class="tile-art" aria-hidden="true">
+          <svg viewBox="0 0 300 118" preserveAspectRatio="xMidYMax slice">
+            <g font-size="15" font-weight="800" font-family="Segoe UI, sans-serif" text-anchor="middle">
+              <rect x="30" y="30" width="70" height="34" rx="7" fill="#1a4f7e"/><text x="65" y="53" fill="#ffe9a8">100</text>
+              <rect x="115" y="30" width="70" height="34" rx="7" fill="#1a4f7e"/><text x="150" y="53" fill="#ffe9a8">200</text>
+              <rect x="200" y="30" width="70" height="34" rx="7" fill="#1a4f7e"/><text x="235" y="53" fill="#ffe9a8">300</text>
+              <rect x="30" y="72" width="70" height="34" rx="7" fill="#16374f"/><text x="65" y="95" fill="#ffe9a8">400</text>
+              <rect x="115" y="72" width="70" height="34" rx="7" fill="#fff"/><text x="150" y="95" fill="#b98a1f">★</text>
+              <rect x="200" y="72" width="70" height="34" rx="7" fill="#16374f"/><text x="235" y="95" fill="#ffe9a8">500</text>
+            </g>
+            <path class="sparkle" d="M282,18 l4,9 9,4 -9,4 -4,9 -4,-9 -9,-4 9,-4 Z" fill="#fff"/>
+            <path class="sparkle s2" d="M18,16 l3,7 7,3 -7,3 -3,7 -3,-7 -7,-3 7,-3 Z" fill="#fff"/>
+          </svg>
+        </span>
         <h3>Resource Rush!</h3>
         <p>The team review game.</p>
+        <span class="go">Play the game</span>
       </a>
     </div>
   </section>
 
+  <!-- teacher band -->
   <section class="section">
     <div class="teacher-band no-print">
-      <strong>📋 Teachers start here:</strong>
-      <a class="btn small" href="unit-plan.html">Two-week unit plan</a>
-      <a class="btn small" href="activities.html">Printables &amp; labs</a>
-      <a class="btn small" href="standards.html">Idaho standards alignment</a>
-      <span class="small muted">10 lessons · grades 5–6 · leads into your ancient Greece &amp; Rome unit</span>
+      <span class="medallion" aria-hidden="true">📋</span>
+      <div>
+        <strong style="font-size:1.05rem">Teachers start here</strong><br>
+        <span class="small muted">10 lessons · grades 5–6 · leads into your ancient Greece &amp; Rome unit</span>
+      </div>
+      <span style="flex:1"></span>
+      <a class="btn small" href="unit-plan.html">📘 Two-week unit plan</a>
+      <a class="btn small" href="activities.html">🖨️ Printables &amp; labs</a>
+      <a class="btn small" href="standards.html">📋 Idaho standards</a>
     </div>
   </section>
 

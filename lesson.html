@@ -30,13 +30,15 @@
 
 <main class="container">
 
-  <div class="page-title" style="padding-bottom:10px">
+  <div class="page-title" style="padding:18px 22px 14px; margin:18px 0 10px; --emblem:'🎬'">
     <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px">
       <h1 style="font-size:1.6rem; margin:0">🎬 Lesson 1 · The Case of the Two Empires</h1>
       <span class="muted small">Day 1 launch · ~45 min · nothing needed but this screen</span>
       <span class="muted small no-print" style="margin-left:auto">⌨️ ←/→ to move · F11 fullscreen · 🎓 = teacher notes</span>
     </div>
   </div>
+
+  <div class="lesson-progress no-print" aria-hidden="true"><div class="fill" id="lesson-fill"></div></div>
 
   <div class="lesson-stage" id="stage">
     <div id="slides-host" style="width:100%; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center"></div>
@@ -267,9 +269,17 @@ function build(i) {
 }
 
 function go(i) {
+  const prev = idx;
   idx = Math.max(0, Math.min(SLIDES.length - 1, i));
   if (!built[idx]) { built[idx] = build(idx); host.appendChild(built[idx]); }
   Object.entries(built).forEach(([k, elx]) => elx.classList.toggle("hidden", +k !== idx));
+  if (idx !== prev || !built[idx].dataset.shown) {
+    built[idx].dataset.shown = "1";
+    built[idx].classList.remove("slide-anim");
+    void built[idx].offsetWidth;        // restart the entrance animation
+    built[idx].classList.add("slide-anim");
+  }
+  document.getElementById("lesson-fill").style.width = ((idx + 1) / SLIDES.length * 100) + "%";
   dots.querySelectorAll("button").forEach((d, j) => {
     d.setAttribute("aria-current", j === idx ? "step" : "false");
     if (j < idx) d.classList.add("seen");
