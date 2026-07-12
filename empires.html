@@ -30,7 +30,7 @@
 
 <main class="container">
 
-  <div class="page-title">
+  <div class="page-title" style="--emblem:'🏛️'">
     <h1>🏛️ From Rock to Power</h1>
     <p class="lede">Pick a chain. <strong>Predict the next card</strong> — then reveal it.</p>
   </div>
@@ -47,23 +47,41 @@
     </div>
   </section>
 
-  <!-- ==================== COMPARE TABLE ==================== -->
+  <!-- ==================== VERSUS BOARD ==================== -->
   <section class="section" id="compare">
-    <div class="section-title"><h2>Same sea, different cards</h2></div>
-    <div class="table-wrap">
-      <table class="nice" style="font-size:1.02rem">
-        <thead>
-          <tr><th style="width:18%"></th><th>🏺 Greece</th><th>🦅 Rome</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="code">Land</td><td>⛰️ 80% mountains, endless coastline</td><td>🌋 volcanic plains + river valleys</td></tr>
-          <tr><td class="code">Soil</td><td>thin &amp; stony → olives 🫒 &amp; grapes 🍇</td><td>deep ash soil → wheat surplus 🌾</td></tr>
-          <tr><td class="code">Stone</td><td>marble 🏛️ → temples &amp; statues</td><td>tuff + <strong>concrete</strong> 🏗️ → domes &amp; aqueducts</td></tr>
-          <tr><td class="code">Metal</td><td>Laurion silver → coins → navy ⚓</td><td>iron + Spanish silver → legions 🛡️</td></tr>
-          <tr><td class="code">Food plan</td><td>trade oil &amp; wine <em>for</em> grain ships</td><td>farm it — then <em>conquer</em> more of it</td></tr>
-          <tr><td class="code">Result</td><td>sailors &amp; separate <strong>city-states</strong></td><td>farmers &amp; one expanding <strong>empire</strong></td></tr>
-        </tbody>
-      </table>
+    <div class="section-title"><h2>Same sea, different cards</h2><span class="kicker">head to head</span></div>
+    <div class="versus">
+      <div class="vs-grid">
+        <div class="vs-head greece">🏺 GREECE<span class="sub">the sailors</span></div>
+        <div class="vs-badge" aria-hidden="true">⚔️<span class="b-lbl">vs</span></div>
+        <div class="vs-head rome">🦅 ROME<span class="sub">the farmers</span></div>
+
+        <div class="vs-cell greece">80% mountains, endless coastline<span class="big">⛰️</span></div>
+        <div class="vs-badge">🗺️<span class="b-lbl">Land</span></div>
+        <div class="vs-cell rome"><span class="big">🌋</span>volcanic plains + river valleys</div>
+
+        <div class="vs-cell greece">thin &amp; stony → olives &amp; grapes<span class="big">🫒</span></div>
+        <div class="vs-badge">🌱<span class="b-lbl">Soil</span></div>
+        <div class="vs-cell rome"><span class="big">🌾</span>deep ash soil → wheat surplus</div>
+
+        <div class="vs-cell greece">marble → temples &amp; statues<span class="big">🏛️</span></div>
+        <div class="vs-badge">🪨<span class="b-lbl">Stone</span></div>
+        <div class="vs-cell rome"><span class="big">🏗️</span>tuff + <strong>concrete</strong> → domes &amp; aqueducts</div>
+
+        <div class="vs-cell greece">Laurion silver → coins → navy<span class="big">⚓</span></div>
+        <div class="vs-badge">⛏️<span class="b-lbl">Metal</span></div>
+        <div class="vs-cell rome"><span class="big">🛡️</span>iron + Spanish silver → legions</div>
+
+        <div class="vs-cell greece">trade oil &amp; wine <em>for</em> grain ships<span class="big">⛵</span></div>
+        <div class="vs-badge">🍞<span class="b-lbl">Food</span></div>
+        <div class="vs-cell rome"><span class="big">⚔️</span>farm it — then <em>conquer</em> more of it</div>
+
+        <div class="vs-cell greece">sailors &amp; separate <strong>city-states</strong><span class="big">🏙️</span></div>
+        <div class="vs-badge">👑<span class="b-lbl">Result</span></div>
+        <div class="vs-cell rome"><span class="big">🦅</span>farmers &amp; one expanding <strong>empire</strong></div>
+
+        <div class="vs-verdict">Same sea. Same sky. <strong>Different rocks — different destinies.</strong></div>
+      </div>
     </div>
   </section>
 
@@ -71,9 +89,9 @@
   <section class="section" id="whatif">
     <div class="section-title"><h2>🔮 What if…?</h2><span class="kicker">talk it out</span></div>
     <div class="grid cols-3">
-      <div class="card"><div class="big-icon">⛏️❌</div><p class="big-cap" style="font-size:1.1rem"><strong>No silver at Laurion.</strong><br>No navy in 480 BCE. Does Persia win?</p></div>
-      <div class="card"><div class="big-icon">🌋❌</div><p style="font-size:1.1rem"><strong>No pozzolana ash.</strong><br>No concrete. Which famous buildings vanish?</p></div>
-      <div class="card"><div class="big-icon">🔄</div><p style="font-size:1.1rem"><strong>Swap the lands.</strong><br>Greeks get the volcano plains, Romans get the mountains. Who becomes the sailors now?</p></div>
+      <div class="card accent center"><div class="big-icon" style="font-size:2.8rem">⛏️❌</div><p style="font-size:1.1rem"><strong>No silver at Laurion.</strong><br>No navy in 480 BCE. Does Persia win?</p></div>
+      <div class="card accent rome center"><div class="big-icon" style="font-size:2.8rem">🌋❌</div><p style="font-size:1.1rem"><strong>No pozzolana ash.</strong><br>No concrete. Which famous buildings vanish?</p></div>
+      <div class="card accent gold center"><div class="big-icon" style="font-size:2.8rem">🔄</div><p style="font-size:1.1rem"><strong>Swap the lands.</strong><br>Greeks get the volcano plains, Romans get the mountains. Who becomes the sailors now?</p></div>
     </div>
   </section>
 
